@@ -80,6 +80,7 @@ export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks, f
   });
 
   r.post("/placement/skip", (_req, res) => {
+    getProgress(db, sid(res));
     updateProgress(db, sid(res), { level: 1, placed: 1, placement_round: 1 });
     res.json({ ok: true });
   });

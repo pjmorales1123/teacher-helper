@@ -34,6 +34,13 @@
   skill heatmap, per-student detail, can override a level, and can write or
   AI-draft new quests. Grammar Rush, a timed fill-the-blank grammar game
   with a 240-sentence leveled bank, lives on the same screen. See `docs/levels.md`.
+- **Grammar Foundations** (in LEVELS): grammar placement, story-first lessons
+  with explicit rules, three drill levels per topic (pass 4 of 5), spaced
+  review, Checkpoints and stage Challenges, one combined rank with reading,
+  offline practice that syncs on reconnect, and a teacher view with weak
+  topics, common mistakes, stuck students and integrity flags. Starter bank:
+  23 topics (Starter, Warrior, Elite), AI-drafted for teacher review. See
+  `docs/foundations.md`. School LAN setup: `docs/lan-setup.md`.
 
 ## Run
 Requirements: Node 22.13 or newer (uses the built-in SQLite driver, no native build).

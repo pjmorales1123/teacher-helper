@@ -203,3 +203,61 @@ nav.tabs.sub button { padding: 6px 12px; border-radius: 999px; border: 1px solid
 .rush-choice:hover:not(:disabled) { border-color: var(--accent); } .rush-choice.correct { background: #dafbe1; border-color: var(--ok); } .rush-choice.wrong { background: #ffebe9; border-color: var(--bad); }
 .topic-bars .topic-name { min-width: 180px; } .topic-bars .row { gap: 8px; margin-top: 4px; }
 @media (max-width: 640px) { .rush-choices { grid-template-columns: 1fr; } .rush-sentence { font-size: 1.15rem; } }
+
+/* ============================================================
+   Grammar Foundations (student): path card, items, lesson, tests
+   ============================================================ */
+.lf-card { border-color: #6d28d9; background: linear-gradient(180deg, #f5f3ff, var(--card)); }
+.lf-card > .notice { margin: 8px 0; }
+button.lf-big { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: 10px 0; padding: 12px 16px; font-size: 1.1rem; font-weight: 700; text-align: left; }
+button.lf-big .lf-next { color: #dbe7ff; letter-spacing: 1px; font-weight: 700; font-size: .75rem; }
+.lf-path { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 6px; margin: 8px 0; }
+.lf-node { display: grid; grid-template-columns: 26px 1fr; grid-template-rows: auto auto; column-gap: 6px; align-items: center; text-align: left; padding: 8px 10px; width: 100%; }
+.lf-node .lf-ico { grid-row: span 2; font-size: 1.15rem; text-align: center; }
+.lf-node .lf-node-title { font-weight: 600; }
+.lf-node.mastered { border-color: #b7e0c2; background: #f0fdf4; } .lf-node.mastered .lf-ico { color: var(--ok); }
+.lf-node.learning, .lf-node.story { border-color: var(--accent); background: #e7f0ff; }
+.lf-node.practice { border-color: #a78bfa; background: #f5f3ff; }
+.lf-node.shaky { border-color: #f59e0b; background: #fffbeb; } .lf-node.shaky .lf-ico { color: #b45309; }
+.lf-extras { display: grid; gap: 8px; margin-top: 6px; } .lf-extras .lf-node { margin-top: 4px; }
+.lf-actions:empty { display: none; }
+button.lf-check { border-color: #f59e0b; background: #fffbeb; }
+.lf-offline { margin: 8px 0; }
+.lf-tag { font-size: .75rem; padding: 1px 8px; margin-bottom: 6px; background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+/* Items */
+.lf-item .prompt { margin-bottom: 10px; }
+.lf-choices { display: grid; gap: 8px; }
+button.lf-choice { text-align: left; padding: 11px 14px; font-size: 1rem; }
+button.lf-choice.picked, button.lf-word.picked, button.lf-group.picked { border-color: var(--accent); background: #e7f0ff; font-weight: 600; }
+button.lf-choice.correct, button.lf-word.correct, button.lf-group.correct { border-color: var(--ok); background: #dafbe1; opacity: 1; }
+button.lf-choice.wrong, button.lf-word.wrong { border-color: var(--bad); background: #ffebe9; opacity: 1; }
+.lf-words { display: flex; flex-wrap: wrap; gap: 6px; font-size: 1.1rem; }
+button.lf-word { padding: 6px 10px; }
+.lf-line, .lf-bank { display: flex; flex-wrap: wrap; gap: 6px; min-height: 48px; padding: 8px; border-radius: 8px; }
+.lf-line { border: 2px dashed var(--line); background: var(--bg); margin-bottom: 8px; }
+.lf-line.correct { border-color: var(--ok); background: #dafbe1; } .lf-line.wrong { border-color: var(--bad); background: #ffebe9; }
+button.lf-chip { padding: 7px 12px; border-radius: 999px; font-weight: 600; }
+.lf-sort-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 8px; }
+.lf-sort-row.correct { background: #dafbe1; } .lf-sort-row.wrong { background: #ffebe9; }
+.lf-card-text { font-weight: 600; } .lf-groups { display: flex; flex-wrap: wrap; gap: 6px; } button.lf-group { padding: 5px 10px; font-size: .9rem; }
+.lf-step { font-weight: 600; color: var(--muted); margin: 10px 0 6px; font-size: .9rem; }
+button:disabled.correct, button:disabled.wrong, button:disabled.picked { cursor: default; }
+.lf-q .feedback p { margin: 6px 0 0; } .lf-say { color: #6d28d9; }
+.lf-dots { display: inline-flex; gap: 5px; } .lf-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); }
+.lf-dots i.now { border-color: var(--accent); box-shadow: 0 0 0 2px #e7f0ff; } .lf-dots i.done { background: var(--accent); border-color: var(--accent); }
+.lf-dots i.good { background: var(--ok); border-color: var(--ok); } .lf-dots i.bad { background: #f59e0b; border-color: #d97706; }
+.lf-run > .row { margin-bottom: 8px; }
+/* Lesson and flow screens */
+.lf-steps { display: flex; gap: 4px; margin-bottom: 10px; } .lf-steps span { flex: 1; text-align: center; font-size: .78rem; padding: 4px; border-radius: 6px; background: var(--bg); color: var(--muted); }
+.lf-steps span.done { background: #dafbe1; color: var(--ok); } .lf-steps span.now { background: var(--accent); color: #fff; font-weight: 700; }
+.lf-rule { font-size: 1.08rem; line-height: 1.6; }
+.lf-tip { margin: 8px 0; padding: 8px 12px; border-radius: 8px; background: #fffbe6; border: 1px solid #f5d76e; }
+.lf-tip summary, details.lf-lesson > summary, details.lf-story > summary { cursor: pointer; font-weight: 600; }
+.lf-examples { margin: 4px 0 10px; padding-left: 20px; } .lf-examples li { margin-bottom: 4px; }
+.lf-pair { display: grid; gap: 6px; margin-top: 6px; }
+.lf-right { padding: 8px 12px; border-radius: 8px; background: #dafbe1; } .lf-wrong { padding: 8px 12px; border-radius: 8px; background: #ffebe9; text-decoration: line-through; text-decoration-color: rgba(207,34,46,.5); }
+.lf-almost { border-color: #f59e0b; background: #fffbeb; } .lf-says { padding-left: 18px; margin: 8px 0; } .lf-says li { list-style: none; margin-bottom: 6px; }
+.lf-missions { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: #f5f3ff; border: 1px solid #ddd6fe; } .lf-missions ul { margin: 6px 0 0; }
+.lf-error { color: var(--bad); font-weight: 600; } input.lf-pin { max-width: 180px; font-size: 1.2rem; letter-spacing: 4px; }
+.lf-dark { color: var(--text); }
+.lf-item button:disabled { opacity: 1; cursor: default; } .lf-item button:disabled:not(.correct):not(.wrong):not(.picked) { opacity: .6; }

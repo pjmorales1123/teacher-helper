@@ -22,7 +22,8 @@ import { levelsTeacherRoutes } from "./levels/teacher-routes.ts";
 import { loadBanks } from "./levels/grammar/bank.ts";
 import { loadFoundations, withStoryItems } from "./levels/foundations/bank.ts";
 import { initSessions } from "./services/auth.ts";
-import { seedDemo } from "./demo/seed.ts";
+import { addDemoSeeder, seedDemo } from "./demo/seed.ts";
+import { seedFoundationsDemo } from "./levels/foundations/demo.ts";
 import { setupRoutes } from "./lan/setup-routes.ts";
 import { pwaRoutes } from "./features/pwa-routes.ts";
 
@@ -40,11 +41,14 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
   app.disable("x-powered-by");
   if (config.demo) app.set("trust proxy", true); // hosted demo sits behind an HTTPS proxy
   initSessions(db);
-  if (config.demo) seedDemo(db);
   app.use(express.json({ limit: "12mb" }));
   const banks = loadBanks();
   const fbank = loadFoundations(banks);
   const content = createContentStore(db, withStoryItems(loadBuiltIn(), fbank));
+  if (config.demo) {
+    addDemoSeeder((d) => seedFoundationsDemo(d, fbank));
+    seedDemo(db);
+  }
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, aiBackend: config.aiBackend, passwordIsDefault: config.teacherPasswordIsDefault, demo: config.demo });

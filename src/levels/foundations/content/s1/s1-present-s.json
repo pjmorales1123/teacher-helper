@@ -144,15 +144,15 @@
       ] },
     { "id": "fill-base", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
       "prompt": "Type the right form of the verb in brackets: \"{s} ___ ({base}) {rest}\"",
-      "accept": ["{v}"], "wrongs": [ { "t": "{base}", "m": "{bm}" } ],
+      "accept": ["{v}"], "wrongs": [ { "t": "{w}", "m": "{bm}" } ],
       "why": "{note}",
       "vars": [
-        { "s": "Nico", "base": "fix", "rest": "bikes in his garage.", "v": "fixes", "bm": "base-form", "note": "Nico is one person, and fix ends in x, so add -es: fixes." },
-        { "s": "My mother", "base": "cook", "rest": "adobo on Sundays.", "v": "cooks", "bm": "base-form", "note": "My mother is one person, so add -s: cooks." },
-        { "s": "The twins", "base": "sing", "rest": "in the church choir.", "v": "sing", "bm": "s-on-plural", "note": "The twins are two people, so no -s: sing." },
-        { "s": "He", "base": "study", "rest": "for the quiz at night.", "v": "studies", "bm": "base-form", "note": "He is one person; study ends in consonant + y, so it becomes studies." },
-        { "s": "The rooster", "base": "crow", "rest": "at four in the morning.", "v": "crows", "bm": "base-form", "note": "The rooster is one animal, so add -s: crows." },
-        { "s": "They", "base": "ride", "rest": "a jeepney to the city.", "v": "ride", "bm": "s-on-plural", "note": "They means more than one, so no -s: ride." }
+        { "s": "Nico", "base": "fix", "rest": "bikes in his garage.", "v": "fixes", "w": "fix", "bm": "base-form", "note": "Nico is one person, and fix ends in x, so add -es: fixes." },
+        { "s": "My mother", "base": "cook", "rest": "adobo on Sundays.", "v": "cooks", "w": "cook", "bm": "base-form", "note": "My mother is one person, so add -s: cooks." },
+        { "s": "The twins", "base": "sing", "rest": "in the church choir.", "v": "sing", "w": "sings", "bm": "s-on-plural", "note": "The twins are two people, so no -s: sing." },
+        { "s": "He", "base": "study", "rest": "for the quiz at night.", "v": "studies", "w": "study", "bm": "base-form", "note": "He is one person; study ends in consonant + y, so it becomes studies." },
+        { "s": "The rooster", "base": "crow", "rest": "at four in the morning.", "v": "crows", "w": "crow", "bm": "base-form", "note": "The rooster is one animal, so add -s: crows." },
+        { "s": "They", "base": "ride", "rest": "a jeepney to the city.", "v": "ride", "w": "rides", "bm": "s-on-plural", "note": "They means more than one, so no -s: ride." }
       ] },
     { "id": "fix-sentence", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
       "prompt": "Fix the verb. Type the whole sentence correctly: \"{wrong}\"",

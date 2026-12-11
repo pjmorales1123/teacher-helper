@@ -58,7 +58,8 @@ export async function playQuest(id, goHome) {
       next.hidden = false;
       next.focus();
     }) }, "Check");
-    slot.replaceChildren(h("div", { class: "card" }, view.el, feedback, h("div", { class: "row", style: "margin-top:10px" }, check, next)));
+    const tag = String(item.skill ?? "").startsWith("g:") ? h("span", { class: "chip lf-tag" }, "Grammar") : null;
+    slot.replaceChildren(h("div", { class: "card" }, tag, view.el, feedback, h("div", { class: "row", style: "margin-top:10px" }, check, next)));
   }
 
   async function finish() {

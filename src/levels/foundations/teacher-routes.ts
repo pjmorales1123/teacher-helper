@@ -11,6 +11,8 @@ import { addPart, getState, saveTopic, setState, topicRow } from "./repo.ts";
 import { grammarOverview, grammarStudent } from "./teacher-report.ts";
 import { bankList, bankTopic, setTopicStatus } from "./teacher-bank.ts";
 
+const TEST_FLAGS = new Set(["ability-jump", "speed-change", "shared-wrong", "pass-then-miss", "rapid"]);
+
 export function foundationsTeacherRoutes(db: Db, bank: FBank): Router {
   const r = Router();
   const student = (id: unknown) => {
@@ -46,12 +48,12 @@ export function foundationsTeacherRoutes(db: Db, bank: FBank): Router {
     res.json({ ok: true });
   });
   r.post("/flags/:id/:action", (req, res) => {
-    const flag = db.prepare("SELECT * FROM lf_flags WHERE id = ?").get(Number(req.params.id)) as { id: number; student_id: string; stage: number | null } | undefined;
+    const flag = db.prepare("SELECT * FROM lf_flags WHERE id = ?").get(Number(req.params.id)) as { id: number; student_id: string; kind: string; stage: number | null } | undefined;
     if (!flag) notFound("Flag not found.");
     const action = String(req.params.action);
     if (action === "dismiss") db.prepare("UPDATE lf_flags SET status = 'dismissed' WHERE id = ?").run(flag.id);
     else if (action === "resit") {
-      if (flag.stage === null) bad("This flag is not about a test.");
+      if (flag.stage === null || !TEST_FLAGS.has(flag.kind)) bad("Only a flag about a Challenge or Checkpoint can be re-sat.");
       db.prepare("DELETE FROM lf_rank_parts WHERE student_id = ? AND rank = ? AND part = 'grammar' AND how = 'test'").run(flag.student_id, flag.stage);
       if (getState(db, flag.student_id).stage > flag.stage) setState(db, flag.student_id, { stage: flag.stage });
       db.prepare("UPDATE lf_flags SET status = 'resit' WHERE id = ?").run(flag.id);

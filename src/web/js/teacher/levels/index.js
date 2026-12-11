@@ -5,6 +5,7 @@ import { withSection } from "../../section.js";
 import { rankEl } from "../../levels-art/index.js";
 import { renderContent } from "./content.js";
 import { renderGrammarTeacher } from "./grammar.js";
+import { renderFoundations } from "../foundations/index.js";
 import { renderLevelsStudent } from "./student.js";
 
 export function heat(accuracy, total) {
@@ -16,12 +17,20 @@ function tile(label, value, hint) {
   return h("div", { class: "card" }, h("div", { class: "stat" }, value), h("div", {}, label), hint && h("div", { class: "muted small" }, hint));
 }
 
+// Remembers the Grammar sub-view so a section change re-opens it instead of Class progress.
+let lastView = "progress";
+
 export async function renderLevelsTeacher() {
   const root = h("div");
   const swap = (p) => Promise.resolve(p).then((n) => root.replaceChildren(n)).catch((e) => root.replaceChildren(h("p", { class: "muted" }, e.message)));
-  const home = () => swap(renderProgress(swap, home));
-  await home();
+  const home = () => { lastView = "progress"; return swap(renderProgress(swap, home)); };
+  await (lastView === "foundations" ? openFoundations(swap, home) : home());
   return root;
+}
+
+function openFoundations(swap, home) {
+  lastView = "foundations";
+  return swap(renderFoundations(subnav("foundations", swap, home)));
 }
 
 function subnav(active, swap, home) {
@@ -29,7 +38,8 @@ function subnav(active, swap, home) {
     h("nav", { class: "tabs sub" },
       h("button", { class: active === "progress" ? "active" : "", onclick: home }, "Class progress"),
       h("button", { class: active === "content" ? "active" : "", onclick: () => swap(renderContent(swap, home)) }, "Quests & content"),
-      h("button", { class: active === "grammar" ? "active" : "", onclick: () => swap(renderGrammarTeacher(subnav("grammar", swap, home))) }, "Grammar Rush")));
+      h("button", { class: active === "foundations" ? "active" : "", onclick: () => openFoundations(swap, home) }, "Grammar"),
+      h("button", { class: active === "grammar" ? "active" : "", onclick: () => { lastView = "progress"; swap(renderGrammarTeacher(subnav("grammar", swap, home))); } }, "Grammar Rush")));
 }
 
 async function renderProgress(swap, home) {

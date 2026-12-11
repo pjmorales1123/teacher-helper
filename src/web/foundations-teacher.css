@@ -1,0 +1,37 @@
+/* Teacher Grammar Foundations views (LEVELS tab > Grammar). Uses the variables from app.css. */
+.fhead { margin: 4px 0 12px; }
+.fhead h3 { margin: 0; }
+
+.fchip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 600;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); white-space: nowrap; }
+.fchip.new { color: var(--muted); }
+.fchip.learning { background: #ddf4ff; color: #0550ae; border-color: #b6e3ff; }
+.fchip.mastered { background: #dafbe1; color: var(--ok); border-color: #b7e0c2; }
+.fchip.shaky { background: #ffebe9; color: var(--bad); border-color: #f5c2c0; white-space: normal; }
+.fchip.mission { background: #fff8c5; color: var(--warn); border-color: #e8d77a; }
+
+.fflags { display: grid; gap: 8px; }
+.fflag { border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; padding: 8px 10px; }
+.fflag.dismissed, .fflag.resit { border-left-color: var(--line); opacity: .75; }
+.fflag .row { gap: 8px; }
+
+.ftopic-group { margin-bottom: 12px; }
+.ftopic-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 4px 0; border-bottom: 1px solid var(--line); }
+.ftopic-row .row { gap: 4px; }
+
+.fgroup summary { cursor: pointer; }
+.fitems { padding-left: 22px; margin: 10px 0 0; }
+.fitem { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.fitem .row { gap: 8px; }
+.fprompt { margin: 4px 0; font-weight: 600; }
+.fwhy { margin-top: 4px; color: var(--muted); }
+.fchoices { list-style: none; padding: 0; margin: 2px 0; font-size: .875rem; }
+.fchoices li { padding: 1px 0; }
+.fchoices li.ok, .fpair .ok { color: var(--ok); font-weight: 600; }
+.fchoices li.bad, .fpair .bad { color: var(--bad); }
+.fchoices li.bad .muted { font-weight: 400; }
+.fpair { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+.fitem mark { background: #fff8c5; padding: 0 2px; border-radius: 3px; }
+@media print { .fgroup:not([open]) { display: none; } }
+.fsort .fchip { margin: 2px 4px 2px 0; font-weight: 400; }

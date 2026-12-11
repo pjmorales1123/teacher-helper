@@ -141,6 +141,9 @@ case/punctuation-insensitively against `accept`).
   (per level), Word Keeper (10 words in box 5), Reviewer (10 review sessions),
   Flawless Challenge.
 
+## Grammar Foundations (grammar strand)
+Placement, explicit grammar lessons with three drill levels, spaced review, Checkpoints and stage Challenges. Since December 2026 a rank goes up only when both the reading part and the grammar part of its Challenge are passed (teacher setting "Rank needs both reading and grammar"). Reading quests that have grammar questions carry them as mc items with skill `g:<topic>`. Full rules and API: `docs/foundations.md`.
+
 ## Grammar Rush (grammar game)
 
 A fast fill-in-the-blank game that lives on the LEVELS home screen. Each run

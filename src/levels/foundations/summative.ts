@@ -7,7 +7,7 @@ import { levelMeta } from "../meta.ts";
 import type { FBank } from "./bank.ts";
 import { answerOf } from "./grade.ts";
 import { checkRapid, checkTest } from "./integrity.ts";
-import { stageName } from "./meta.ts";
+import { GLOBAL_MISTAKES, stageName } from "./meta.ts";
 import { recordPart } from "./rank.ts";
 import { getState, saveTopic, seenKeys, setState, topicRow, topicRows } from "./repo.ts";
 import { CHALLENGE, CHECKPOINT, XP_F } from "./rules.ts";
@@ -87,7 +87,7 @@ export function finishTest(db: Db, bank: FBank, sid: string, id: number, answers
   const xp = payXp(db, sid, passed ? (row.kind === "challenge" ? XP_F.challenge : XP_F.checkpoint) : 0);
   checkRapid(db, sid, scored, `the ${stageName(row.stage)} ${row.kind}`);
   checkTest(db, sid, getStudent(db, sid)?.section ?? "", row.stage, `${stageName(row.stage)} ${row.kind === "challenge" ? "Challenge" : "Checkpoint"}`, scored);
-  const say = (code: string | null, topic: string) => (code ? bank.topic(topic)?.mistakes[code]?.say ?? null : null);
+  const say = (code: string | null, topic: string) => (code ? bank.topic(topic)?.mistakes[code]?.say ?? GLOBAL_MISTAKES[code]?.say ?? null : null);
   return {
     kind: row.kind, stage: row.stage, stageName: stageName(row.stage), score, total: row.total, passed, xp, missions,
     rankUp, rankName: rankUp ? levelMeta(rankUp).name : null, nextStage: getState(db, sid).stage,

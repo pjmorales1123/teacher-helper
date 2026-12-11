@@ -1,4 +1,4 @@
-// LEVELS home: level path, quest map, challenge, word review, badges.
+// LEVELS home: level path, grammar path, quest map, challenge, word review, badges.
 import { get } from "../../api.js";
 import { append, h } from "../../ui.js";
 import { logoEl, strandEl } from "../../levels-art/index.js";
@@ -9,6 +9,8 @@ import { renderPlacement } from "./placement.js";
 import { playQuest } from "./play.js";
 import { rememberBadges } from "./result.js";
 import { renderReview } from "./review.js";
+import { grammarCard, offlineLevels } from "../foundations/home.js";
+import { isOffline, loadHome } from "../foundations/store.js";
 
 /** The LEVELS tab: one persistent container whose content is swapped between screens. */
 export async function renderLevels() {
@@ -21,7 +23,13 @@ export async function renderLevels() {
 
 async function renderHome(swap, home) {
   const root = h("div");
-  const d = await get("/api/student/levels/home");
+  let d, grammar;
+  try {
+    [d, grammar] = await Promise.all([get("/api/student/levels/home"), loadHome()]);
+  } catch (e) {
+    if (isOffline(e)) return offlineLevels(swap, home);
+    throw e;
+  }
   rememberBadges(d.badges);
   if (!d.placed) {
     append(root, h("div", { class: "toolbar" }, h("h2", {}, "LEVELS")),
@@ -58,6 +66,7 @@ async function renderHome(swap, home) {
         h("span", { class: "muted small right" }, `${d.todayXp} / ${d.dailyGoal} XP today`)),
       h("div", { class: "bar" }, h("div", { class: `fill ${goalPct >= 100 ? "full" : ""}`, style: `width:${goalPct}%` }))),
     heroCard(d, play),
+    grammar ? grammarCard(grammar.data, { swap, home, levelName: d.levelName, offline: grammar.offline }) : null,
     h("div", { class: "cols-2" }, skillsCard(map, d.skills), h("div", {}, h("h3", {}, "Rank path"), rankPath(d.levels, d.level))),
     await rushCard(swap, home),
     h("div", { class: "row", style: "margin-top:14px" }, h("h3", {}, `${map.name} stories`),

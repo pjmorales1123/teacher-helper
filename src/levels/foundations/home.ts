@@ -40,7 +40,7 @@ export function grammarHome(db: Db, bank: FBank, sid: string) {
 function nextStep(placed: boolean, reviewDue: number, checkpoint: number | null, shaky: { id: string; title: string }[], missions: { id: string; title: string }[],
   topics: { id: string; title: string; state: string }[], practising: boolean, challengeOpen: boolean): NextStep {
   if (!placed) return { kind: "placement", label: "Find your grammar starting point" };
-  if (reviewDue) return { kind: "review", label: `Quick review: ${Math.min(reviewDue, 5)} items` };
+  if (reviewDue) return { kind: "review", label: `Quick review: ${Math.min(reviewDue, 5)} ${Math.min(reviewDue, 5) === 1 ? "item" : "items"}` };
   if (checkpoint !== null) return { kind: "checkpoint", label: `${stageName(checkpoint)} Checkpoint` };
   if (shaky[0]) return { kind: "keep-sharp", topic: shaky[0].id, label: `Keep it sharp: ${shaky[0].title}` };
   if (missions[0]) return { kind: "mission", topic: missions[0].id, label: `Foundation mission: ${missions[0].title}` };
