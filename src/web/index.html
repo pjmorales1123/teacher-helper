@@ -6,11 +6,19 @@
 <title>Teacher Helper</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/app.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1f6feb">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LEVELS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <main class="login">
   <h1>Teacher Helper</h1>
   <p class="muted">Never miss student effort.</p>
+  <section id="demo" class="card notice" hidden></section>
   <div class="cols-2">
     <section class="card">
       <h2>Student sign-in</h2>
@@ -29,7 +37,9 @@
     </section>
   </div>
   <p id="msg" class="small" role="alert"></p>
+  <p class="small muted"><a href="/setup">Set up this app on a phone or laptop</a></p>
 </main>
 <script type="module" src="/js/login.js"></script>
+<script type="module" src="/js/pwa.js"></script>
 </body>
 </html>

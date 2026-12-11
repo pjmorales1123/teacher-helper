@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Helper · Phone setup</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .setup { max-width: 760px; margin: 4vh auto; padding: 0 16px 48px; }
+  .setup ol { padding-left: 22px; margin: 0 0 8px; } .setup li { margin-bottom: 6px; }
+  .setup details { margin-bottom: 10px; } .setup summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+  .urls a { display: inline-block; font-size: 1.15rem; font-weight: 600; margin: 4px 0; word-break: break-all; }
+  .setup .step { display: inline-block; min-width: 1.6em; height: 1.6em; border-radius: 999px; text-align: center;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main class="setup">
+  <h1>Set up Teacher Helper on your phone</h1>
+  <p class="muted">Do this once. Afterwards the app opens from your home screen, keeps you signed in for weeks, and still opens when you are away from the class Wi-Fi.</p>
+
+  <section class="card">
+    <h2><span class="step">1</span>Download the class certificate</h2>
+    <p>This lets your phone trust the teacher's laptop. It only works for this classroom app.</p>
+    <div class="row" id="ca-links">
+      <a class="btn primary" href="/setup/ca.crt">Download certificate</a>
+      <a class="small" href="/setup/ca.pem">Other format (.pem)</a>
+    </div>
+    <p id="ca-missing" class="small" hidden>The secure (HTTPS) address is turned off on this laptop, so skip to "No certificate?" below.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Install the certificate</h2>
+    <details open><summary>Android phone</summary><ol>
+      <li>Open <b>Settings</b> &gt; <b>Security</b> (or <b>Security &amp; privacy</b>) &gt; <b>More security settings</b> &gt; <b>Encryption &amp; credentials</b>.</li>
+      <li>Tap <b>Install a certificate</b> &gt; <b>CA certificate</b> &gt; <b>Install anyway</b>.</li>
+      <li>Pick <b>teacher-helper-ca.crt</b> from <b>Downloads</b>. Your phone may ask for your screen lock PIN.</li>
+    </ol><p class="small muted">The wording differs by phone brand. If you cannot find it, search Settings for "certificate".</p></details>
+    <details><summary>iPhone or iPad</summary><ol>
+      <li>Open this page in <b>Safari</b> and tap <b>Download certificate</b>, then <b>Allow</b>.</li>
+      <li>Open <b>Settings</b> &gt; <b>General</b> &gt; <b>VPN &amp; Device Management</b>, tap <b>Teacher Helper Local CA</b> and <b>Install</b>.</li>
+      <li>Then <b>Settings</b> &gt; <b>General</b> &gt; <b>About</b> &gt; <b>Certificate Trust Settings</b>: turn <b>on</b> full trust for <b>Teacher Helper Local CA</b>.</li>
+    </ol></details>
+    <details><summary>Windows laptop (Chrome or Edge)</summary><ol>
+      <li>Open the downloaded <b>teacher-helper-ca.crt</b> (double-click) and choose <b>Install Certificate</b>.</li>
+      <li>Choose <b>Current User</b>, then <b>Place all certificates in the following store</b> &gt; <b>Browse</b> &gt; <b>Trusted Root Certification Authorities</b>.</li>
+      <li>Finish, say <b>Yes</b> to the warning, then close and reopen the browser.</li>
+    </ol></details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span>Open the secure address and install the app</h2>
+    <div class="urls" id="https-urls"><p class="muted">Looking up addresses…</p></div>
+    <ol>
+      <li><b>Android (Chrome):</b> sign in, then tap <b>Install app</b> (or menu ⋮ &gt; <b>Add to Home screen</b> / <b>Install app</b>).</li>
+      <li><b>iPhone (Safari):</b> sign in, then tap <b>Share</b> &gt; <b>Add to Home Screen</b>.</li>
+      <li><b>Laptop (Chrome/Edge):</b> click the install icon in the address bar.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>No certificate?</h2>
+    <p>If your phone will not install the certificate, you can still use the app in the browser at:</p>
+    <div class="urls" id="http-urls"></div>
+    <p class="small muted">This works for class work, but the app cannot be installed, will not work offline, and some browsers limit the camera on "not secure" pages (picking a photo from the gallery still works).</p>
+  </section>
+
+  <section class="card">
+    <h2>For the teacher</h2>
+    <ul>
+      <li><b>Use Windows Mobile Hotspot</b> (Settings &gt; Network &amp; internet &gt; Mobile hotspot). The laptop is then always <b id="hotspot">192.168.137.1</b>, so the address never changes. School Wi-Fi also works, but its address can change.</li>
+      <li>The first time you run <code>npm start</code>, Windows asks about the firewall: tick <b>Private networks</b> and click <b>Allow</b>. If you missed it: Windows Security &gt; Firewall &amp; network protection &gt; Allow an app through firewall &gt; tick <b>Node.js</b> for Private.</li>
+      <li>Make sure the hotspot or Wi-Fi is set to a <b>Private</b> network in Windows.</li>
+      <li>Keep the laptop plugged in, and set sleep to <b>Never</b> while plugged in (Settings &gt; System &gt; Power).</li>
+      <li>Installed phones can still open the app without Wi-Fi; anything that needs the laptop waits until they rejoin the class Wi-Fi.</li>
+    </ul>
+  </section>
+  <p class="small"><a href="/">Back to sign-in</a></p>
+</main>
+<script type="module" src="/js/setup.js"></script>
+</body>
+</html>

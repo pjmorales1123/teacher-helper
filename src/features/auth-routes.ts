@@ -1,9 +1,10 @@
 // Sign-in endpoints for the teacher (password) and students (ID + PIN).
 import { Router } from "express";
-import type { Config } from "../config.ts";
+import { DEMO_PASSWORD, type Config } from "../config.ts";
 import type { Db } from "../db/connection.ts";
 import { str } from "../lib/http.ts";
-import { currentSession, endSession, safeEqual, startSession } from "../services/auth.ts";
+import { currentSession, endSession, refreshSession, safeEqual, startSession } from "../services/auth.ts";
+import { demoLogins } from "../demo/seed.ts";
 import { getStudent } from "./students/repo.ts";
 
 export function authRoutes(db: Db, config: Config): Router {
@@ -11,7 +12,18 @@ export function authRoutes(db: Db, config: Config): Router {
 
   r.get("/session", (req, res) => {
     const s = currentSession(req);
+    if (s) refreshSession(req, res);
     res.json(s ? { role: s.role, studentId: s.studentId } : { role: null });
+  });
+
+  /** Demo mode only: the sign-in page shows the teacher password and demo students. */
+  r.get("/demo", (_req, res) => {
+    if (!config.demo) {
+      res.json({ demo: false });
+      return;
+    }
+    const teacherPassword = config.teacherPassword === DEMO_PASSWORD ? DEMO_PASSWORD : null;
+    res.json({ demo: true, teacherPassword, students: demoLogins(db) });
   });
 
   r.post("/teacher", (req, res) => {

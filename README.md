@@ -44,8 +44,12 @@ npm install
 npm start                # http://localhost:3000
 ```
 
-Students on the same LAN open `http://<teacher-pc-ip>:3000`. For remote
-access use Cloudflare Tunnel or Tailscale pointed at that port.
+Students on the same LAN open `http://<teacher-pc-ip>:3000`, or, to install
+the app on their phones and use it offline, `https://<teacher-pc-ip>:3443`
+after installing the class certificate from `http://<teacher-pc-ip>:3000/setup`.
+Step-by-step for a Windows laptop: `docs/lan-setup.md`. A demo copy can run on
+Vercel: `docs/deploy-vercel.md`. For remote access use Cloudflare Tunnel or
+Tailscale pointed at the HTTP port.
 
 `npm run check` runs the type check and the unit tests.
 
@@ -57,7 +61,11 @@ src/config.ts            .env loading (no secrets in code)
 src/db/                  SQLite connection and schema
 src/lib/                 grade engine, presets, shared types, http helpers
 src/services/ai/         prompt builder + CLI runner (claude / codex)
-src/services/auth.ts     cookie sessions: teacher password, student ID + PIN
+src/services/auth.ts     cookie sessions (stored in SQLite): teacher password, student ID + PIN
+src/lan/                 local CA + HTTPS certificate (node:crypto only), /setup routes
+src/demo/                demo seed for DEMO=1
+scripts/                 icon generator, Vercel build step
+index.ts                 Vercel entry (demo mode)
 src/services/storage.ts  image uploads under DATA_DIR/uploads
 src/features/            students, activities, submissions, grading, effort-claims, grades
 src/levels/              LEVELS: content (JSON quests), validator, engine, progression, routes
@@ -67,6 +75,7 @@ docs/                    brief and architecture notes
 Every file stays under 150 lines.
 
 ## Data
-Everything lives in `DATA_DIR` (default `./data`): `teacher-helper.db` and
-`uploads/`. The Overview tab's backup button downloads the database; copy the
+Everything lives in `DATA_DIR` (default `./data`): `teacher-helper.db`,
+`uploads/` and `tls/` (the local certificate authority; keep `ca.key.pem`
+private, and do not delete `tls/` or every phone must reinstall the certificate). The Overview tab's backup button downloads the database; copy the
 `uploads/` folder separately to keep submitted photos.

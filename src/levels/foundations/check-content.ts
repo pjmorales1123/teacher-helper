@@ -8,7 +8,7 @@ import type { Topic } from "./types.ts";
 
 const dir = join(fileURLToPath(new URL(".", import.meta.url)), "content");
 const files = process.argv.slice(2).length ? process.argv.slice(2)
-  : readdirSync(dir).flatMap((s) => readdirSync(join(dir, s)).filter((f) => f.endsWith(".json")).map((f) => join(dir, s, f)));
+  : readdirSync(dir).filter((d) => /^s\d$/.test(d)).flatMap((s) => readdirSync(join(dir, s)).filter((f) => f.endsWith(".json")).map((f) => join(dir, s, f)));
 let bad = 0;
 for (const f of files) {
   let t: Topic;

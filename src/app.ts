@@ -20,6 +20,10 @@ import { createContentStore, loadBuiltIn } from "./levels/content.ts";
 import { levelsStudentRoutes } from "./levels/student-routes.ts";
 import { levelsTeacherRoutes } from "./levels/teacher-routes.ts";
 import { loadBanks } from "./levels/grammar/bank.ts";
+import { initSessions } from "./services/auth.ts";
+import { seedDemo } from "./demo/seed.ts";
+import { setupRoutes } from "./lan/setup-routes.ts";
+import { pwaRoutes } from "./features/pwa-routes.ts";
 
 export interface AppDeps {
   config: Config;
@@ -28,17 +32,20 @@ export interface AppDeps {
   storage: Storage;
 }
 
-const WEB_DIR = join(dirname(fileURLToPath(import.meta.url)), "web");
+export const WEB_DIR = join(dirname(fileURLToPath(import.meta.url)), "web");
 
 export function createApp({ config, db, ai, storage }: AppDeps): express.Express {
   const app = express();
   app.disable("x-powered-by");
+  if (config.demo) app.set("trust proxy", true); // hosted demo sits behind an HTTPS proxy
+  initSessions(db);
+  if (config.demo) seedDemo(db);
   app.use(express.json({ limit: "12mb" }));
   const content = createContentStore(db, loadBuiltIn());
   const banks = loadBanks();
 
   app.get("/api/health", (_req, res) => {
-    res.json({ ok: true, aiBackend: config.aiBackend, passwordIsDefault: config.teacherPasswordIsDefault });
+    res.json({ ok: true, aiBackend: config.aiBackend, passwordIsDefault: config.teacherPasswordIsDefault, demo: config.demo });
   });
   app.use("/api/auth", authRoutes(db, config));
   app.use("/api/students", studentRoutes(db));
@@ -55,6 +62,8 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
     res.status(404).json({ error: "Unknown API route." });
   });
 
+  app.use("/setup", setupRoutes(config));
+  app.use(pwaRoutes(WEB_DIR));
   app.use(express.static(WEB_DIR, { extensions: ["html"] }));
 
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

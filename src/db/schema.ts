@@ -129,6 +129,13 @@ CREATE TABLE IF NOT EXISTS lv_grammar_runs (
   results    TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash TEXT PRIMARY KEY,
+  role       TEXT NOT NULL CHECK (role IN ('teacher','student')),
+  student_id TEXT REFERENCES students(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
 CREATE INDEX IF NOT EXISTS idx_lv_grammar_student ON lv_grammar_runs(student_id);
 CREATE INDEX IF NOT EXISTS idx_lv_attempts_student ON lv_attempts(student_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_student ON submissions(student_id);

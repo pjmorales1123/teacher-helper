@@ -10,3 +10,4 @@ data/
 uploads/
 dist/
 .DS_Store
+public/

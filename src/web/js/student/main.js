@@ -27,7 +27,12 @@ tabs.addEventListener("click", (e) => {
 document.getElementById("logout").addEventListener("click", logout);
 
 await requireRole("student");
-const me = await get("/api/student/me");
-document.getElementById("who").firstChild.textContent = me.name + " ";
-document.getElementById("section").textContent = `${me.id} · ${me.section}`;
+try {
+  const me = await get("/api/student/me");
+  document.getElementById("who").firstChild.textContent = me.name + " ";
+  document.getElementById("section").textContent = `${me.id} · ${me.section}`;
+} catch (err) {
+  if (!err.offline) throw err;
+  document.getElementById("section").textContent = "Offline";
+}
 show("work");

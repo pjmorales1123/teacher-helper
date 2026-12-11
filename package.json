@@ -10,7 +10,9 @@
     "dev": "node --watch --disable-warning=ExperimentalWarning src/server.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --disable-warning=ExperimentalWarning --test \"src/**/*.test.ts\"",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "icons": "node scripts/make-icons.ts",
+    "vercel-build": "node scripts/build-public.ts"
   },
   "dependencies": {
     "express": "^5.1.0"
