@@ -15,6 +15,8 @@ import { classOverview, studentDetail } from "./teacher-report.ts";
 import { validateQuest } from "./validate.ts";
 import type { Banks } from "./grammar/bank.ts";
 import { grammarTeacherRoutes } from "./grammar/teacher-routes.ts";
+import type { FBank } from "./foundations/bank.ts";
+import { foundationsTeacherRoutes } from "./foundations/teacher-routes.ts";
 
 interface CustomRow {
   id: string;
@@ -26,10 +28,11 @@ interface CustomRow {
   updated_at: string;
 }
 
-export function levelsTeacherRoutes(db: Db, store: ContentStore, config: Config, banks: Banks): Router {
+export function levelsTeacherRoutes(db: Db, store: ContentStore, config: Config, banks: Banks, fbank?: FBank): Router {
   const r = Router();
   r.use(requireTeacher);
   r.use("/grammar", grammarTeacherRoutes(db, banks));
+  if (fbank) r.use("/foundations", foundationsTeacherRoutes(db, fbank));
 
   r.get("/meta", (_req, res) => res.json({ levels: LEVELS, skills: SKILLS, leaderboard: getSetting(db, "lv_leaderboard", "1") === "1" }));
   r.put("/settings", (req, res) => {

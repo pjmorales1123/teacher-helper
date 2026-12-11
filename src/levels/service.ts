@@ -13,6 +13,9 @@ import { isEvidence, passesSkill, type SkillMastery } from "./mastery.ts";
 import { masteryFor } from "./view.ts";
 import { addWords, applyReview, countMastered } from "./words.ts";
 import { logXp } from "./xp-log.ts";
+import type { FBank } from "./foundations/bank.ts";
+import { recordPart } from "./foundations/rank.ts";
+import { recordQuestGrammar } from "./foundations/quest-grammar.ts";
 
 export interface QuestFinish extends GradeOutcome {
   stars: number;
@@ -20,6 +23,7 @@ export interface QuestFinish extends GradeOutcome {
   combo: number;
   firstPass: boolean;
   leveledUp: boolean;
+  grammarPartNeeded: boolean; // passed the reading part of the rank Challenge; the grammar part is still to do
   level: number;
   levelName: string;
   newBadges: string[];
@@ -47,7 +51,7 @@ function questsForSkill(store: ContentStore, level: number, skill: string, excep
     .map((q) => ({ id: q.id, title: q.title }));
 }
 
-export function finishQuest(db: Db, store: ContentStore, studentId: string, quest: Quest, answers: Record<string, unknown>): QuestFinish {
+export function finishQuest(db: Db, store: ContentStore, studentId: string, quest: Quest, answers: Record<string, unknown>, fbank?: FBank): QuestFinish {
   const today = todayLocal();
   const outcome = gradeQuest(quest, answers);
   const bests = bestByQuest(db, studentId);
@@ -60,9 +64,14 @@ export function finishQuest(db: Db, store: ContentStore, studentId: string, ques
   const masteryAfter = masteryFor(db, store, studentId, quest.level);
 
   const xp = practiceRun ? 0 : xpFor(quest.kind, outcome, firstPass);
-  const leveledUp = quest.kind === "challenge" && outcome.passed && quest.level === p.level && p.level < MAX_LEVEL;
-  const level = leveledUp ? p.level + 1 : p.level;
-  updateProgress(db, studentId, { xp: p.xp + xp, level, streak: nextStreak(p, today), last_active: today });
+  const rankPass = quest.kind === "challenge" && outcome.passed && quest.level === p.level && p.level < MAX_LEVEL;
+  updateProgress(db, studentId, { xp: p.xp + xp, streak: nextStreak(p, today), last_active: today });
+  if (fbank && !practiceRun) recordQuestGrammar(db, fbank, studentId, quest, answers);
+  let leveledUp = false;
+  if (rankPass && fbank) leveledUp = recordPart(db, fbank, studentId, p.level, "reading") !== null;
+  else if (rankPass) { updateProgress(db, studentId, { level: p.level + 1 }); leveledUp = true; }
+  const level = getProgress(db, studentId).level;
+  const grammarPartNeeded = rankPass && !leveledUp;
   logXp(db, studentId, today, xp);
   if (quest.kind === "quest") addWords(db, studentId, quest.words, today);
 
@@ -92,7 +101,7 @@ export function finishQuest(db: Db, store: ContentStore, studentId: string, ques
   });
   return {
     ...outcome, stars: quest.kind === "quest" ? stars(outcome.score, outcome.total) : (outcome.passed ? 3 : 0),
-    xp, combo: comboBonus(outcome.results), firstPass, leveledUp, level, levelName: levelMeta(level).name, newBadges, review, practice,
+    xp, combo: comboBonus(outcome.results), firstPass, leveledUp, grammarPartNeeded, level, levelName: levelMeta(level).name, newBadges, review, practice,
     practiceRun, evidence, allMastered: masteryAfter.every((m) => m.mastered),
   };
 }

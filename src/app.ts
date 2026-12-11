@@ -20,6 +20,7 @@ import { createContentStore, loadBuiltIn } from "./levels/content.ts";
 import { levelsStudentRoutes } from "./levels/student-routes.ts";
 import { levelsTeacherRoutes } from "./levels/teacher-routes.ts";
 import { loadBanks } from "./levels/grammar/bank.ts";
+import { loadFoundations, withStoryItems } from "./levels/foundations/bank.ts";
 import { initSessions } from "./services/auth.ts";
 import { seedDemo } from "./demo/seed.ts";
 import { setupRoutes } from "./lan/setup-routes.ts";
@@ -41,8 +42,9 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
   initSessions(db);
   if (config.demo) seedDemo(db);
   app.use(express.json({ limit: "12mb" }));
-  const content = createContentStore(db, loadBuiltIn());
   const banks = loadBanks();
+  const fbank = loadFoundations(banks);
+  const content = createContentStore(db, withStoryItems(loadBuiltIn(), fbank));
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, aiBackend: config.aiBackend, passwordIsDefault: config.teacherPasswordIsDefault, demo: config.demo });
@@ -55,8 +57,8 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
   app.use("/api/grades", gradeRoutes(db));
   app.use("/api/overview", overviewRoutes(db));
   app.use("/api/backup", backupRoutes(db, config.dbPath));
-  app.use("/api/levels", levelsTeacherRoutes(db, content, config, banks));
-  app.use("/api/student/levels", levelsStudentRoutes(db, content, banks));
+  app.use("/api/levels", levelsTeacherRoutes(db, content, config, banks, fbank));
+  app.use("/api/student/levels", levelsStudentRoutes(db, content, banks, fbank));
   app.use("/api/student", studentApiRoutes(db, storage));
   app.use("/api", (_req, res) => {
     res.status(404).json({ error: "Unknown API route." });

@@ -18,11 +18,13 @@ import { finishReview } from "./service.ts";
 import { studentPlayRoutes } from "./student-play.ts";
 import type { Banks } from "./grammar/bank.ts";
 import { grammarStudentRoutes } from "./grammar/student-routes.ts";
+import type { FBank } from "./foundations/bank.ts";
+import { foundationsStudentRoutes } from "./foundations/student-routes.ts";
 import { buildReview, countDue, dueWords, listWords } from "./words.ts";
 
 const pendingReviews = new Map<string, Map<number, number>>(); // studentId -> wordId -> correct choice
 
-export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks): Router {
+export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks, fbank?: FBank): Router {
   const r = Router();
   r.use(requireStudent);
   const sid = (res: { locals: Record<string, unknown> }) => res.locals.studentId as string;
@@ -103,6 +105,7 @@ export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks): 
   });
 
   r.use("/grammar", grammarStudentRoutes(db, banks));
-  r.use(studentPlayRoutes(db, store));
+  if (fbank) r.use("/foundations", foundationsStudentRoutes(db, fbank));
+  r.use(studentPlayRoutes(db, store, fbank));
   return r;
 }

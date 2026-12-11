@@ -9,9 +9,10 @@ import { allMastered } from "./mastery.ts";
 import { getProgress } from "./repo.ts";
 import { masteryFor } from "./view.ts";
 import { finishQuest } from "./service.ts";
+import type { FBank } from "./foundations/bank.ts";
 import type { Quest } from "./types.ts";
 
-export function studentPlayRoutes(db: Db, store: ContentStore): Router {
+export function studentPlayRoutes(db: Db, store: ContentStore, fbank?: FBank): Router {
   const r = Router();
 
   function playable(studentId: string, id: string): Quest {
@@ -47,7 +48,7 @@ export function studentPlayRoutes(db: Db, store: ContentStore): Router {
     const q = playable(studentId, String(req.params.id));
     const answers = (req.body as { answers?: Record<string, unknown> }).answers;
     if (!answers || typeof answers !== "object") bad("Answers are required.");
-    res.json(finishQuest(db, store, studentId, q, answers));
+    res.json(finishQuest(db, store, studentId, q, answers, fbank));
   });
 
   return r;

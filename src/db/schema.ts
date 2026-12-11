@@ -1,4 +1,6 @@
 // Database schema. Statements are idempotent so they can run on every start.
+import { FOUNDATIONS_SQL } from "../levels/foundations/schema.ts";
+
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS students (
   id         TEXT PRIMARY KEY,
@@ -140,4 +142,4 @@ CREATE INDEX IF NOT EXISTS idx_lv_grammar_student ON lv_grammar_runs(student_id)
 CREATE INDEX IF NOT EXISTS idx_lv_attempts_student ON lv_attempts(student_id);
 CREATE INDEX IF NOT EXISTS idx_submissions_student ON submissions(student_id);
 CREATE INDEX IF NOT EXISTS idx_claims_student ON effort_claims(student_id);
-`;
+` + FOUNDATIONS_SQL;
