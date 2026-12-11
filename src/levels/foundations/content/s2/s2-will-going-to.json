@@ -1,0 +1,197 @@
+{
+  "id": "s2-will-going-to",
+  "stage": 2,
+  "order": 3,
+  "title": "will and going to",
+  "deped": "Grade 4: express future actions with will and be going to",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Court Clean-Up",
+    "text": "Next Saturday, the barangay is going to hold a basketball league. Carlo and his team are going to play the first game.\nBut the court is dirty. \"Look at those dark clouds,\" said Carlo. \"It is going to rain, and the court will be muddy.\"\nNico grabbed a broom. \"I will sweep the court now,\" he said. \"Mika, will you help me?\"\n\"Sure, I will,\" Mika said. \"I am going to bring my speaker too. Music will make the work faster.\"\nKapitan Ramon walked by and smiled. \"You kids are amazing. I will buy merienda for everyone,\" he promised.\nAfter an hour, the court was clean. Carlo looked at the shiny floor. \"I think we will win on Saturday,\" he said.\n\"Maybe,\" Nico laughed. \"But first, we will eat that merienda!\"",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why did Carlo think the court will be muddy?", "choices": [
+        { "t": "He saw dark clouds, so it is going to rain.", "ok": true },
+        { "t": "Nico spilled water on the floor.", "m": "story-detail" },
+        { "t": "The team played there all night.", "m": "story-detail" } ],
+        "why": "Carlo said, \"Look at those dark clouds. It is going to rain, and the court will be muddy.\"" },
+      { "kind": "read", "type": "mc", "prompt": "What did Kapitan Ramon promise?", "choices": [
+        { "t": "He will buy merienda for everyone.", "ok": true },
+        { "t": "He will sweep the court.", "m": "story-detail" },
+        { "t": "He will play in the first game.", "m": "story-detail" } ],
+        "why": "Kapitan Ramon said, \"I will buy merienda for everyone.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Look at those dark clouds. It ___ rain.\"", "choices": [
+        { "t": "is going to", "ok": true }, { "t": "going to", "m": "missing-be" }, { "t": "will to", "m": "will-to" } ],
+        "why": "We can see the clouds, so use going to, with is before it: is going to rain." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"I will ___ merienda for everyone,\" he promised.", "choices": [
+        { "t": "buy", "ok": true }, { "t": "buys", "m": "will-form" }, { "t": "bought", "m": "will-form" } ],
+        "why": "After will, use the base verb: will buy." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"I ___ going to bring my speaker too.\"", "choices": [
+        { "t": "am", "ok": true }, { "t": "is", "m": "be-agree" }, { "t": "are", "m": "be-agree" } ],
+        "why": "The subject is I, so use am: I am going to bring." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use will + the base verb for something you decide right now, a promise, or a guess about the future. Use am, is or are + going to + the base verb for a plan you already made or something you can see coming. After will and going to, the verb has no -s, -ed or -ing.",
+    "filipino": "Gamitin ang will + base verb kapag nagpasya ka ngayon lang, nangangako, o nanghuhula tungkol sa hinaharap. Gamitin ang am, is o are + going to + base verb para sa planong naayos na o sa bagay na nakikita mong mangyayari. Pagkatapos ng will at going to, walang -s, -ed o -ing ang pandiwa.",
+    "examples": [
+      "Carlo and his team *are going to play* the first game.",
+      "It *is going to rain*, and the court *will be* muddy.",
+      "\"I *will buy* merienda for everyone,\" he promised.",
+      "Music *will make* the work faster."
+    ],
+    "pair": { "right": "Carlo is going to play on Saturday.", "wrong": "Carlo going to play on Saturday.", "note": "Going to needs am, is or are before it. Carlo is one person, so use is." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Tomorrow I will ___ my lola.", "choices": [
+        { "t": "visit", "ok": true }, { "t": "visits", "m": "will-form" } ],
+        "why": "After will, use the base verb: will visit." },
+      { "kind": "choose", "type": "mc", "prompt": "She ___ going to join the dance crew.", "choices": [
+        { "t": "is", "ok": true }, { "t": "are", "m": "be-agree" } ],
+        "why": "She is one person, so use is: she is going to join." }
+    ]
+  },
+  "mistakes": {
+    "will-form": { "say": "Look at the verb after will. It must be the base verb, with no -s, -ed or -ing: will go, will buy.", "stage": 1 },
+    "going-form": { "say": "Look at the verb after going to. It must be the base verb: going to go, not going to went or going to goes.", "stage": 2 },
+    "missing-be": { "say": "Going to needs am, is or are before it: I am going to, she is going to, they are going to.", "stage": 1 },
+    "will-to": { "say": "Will is followed right away by the verb. Do not put to after will: will help, not will to help.", "stage": 2 },
+    "be-agree": { "say": "Look at the subject. I goes with am; he, she, it or one person goes with is; we, you, they or more than one go with are.", "stage": 0 },
+    "plan-vs-now": { "say": "Ask: was it planned before, or can we see it coming? Use going to. Is it decided right now, a promise or a guess? Use will.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "I will text you after class.", "why": "Will + base verb is right: will text." },
+        { "s": "My ate is going to work in Dubai next year.", "why": "It is a plan, so is going to + base verb is right: is going to work." },
+        { "s": "Look at the sky. It is going to rain.", "why": "We can see it coming, so is going to rain is right." },
+        { "s": "Don't worry, I will help you with the dishes.", "why": "It is an offer made right now, so will help is right." },
+        { "s": "We are going to visit Lolo on Sunday.", "why": "We goes with are: we are going to visit." },
+        { "s": "I think our team will win the game.", "why": "It is a guess about the future, so will win is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Jomar will goes to the fiesta tomorrow.", "m": "will-form", "why": "After will, use the base verb: will go." },
+        { "s": "We going to watch the concert tonight.", "m": "missing-be", "why": "Going to needs are with we: we are going to watch." },
+        { "s": "I will to call you later.", "m": "will-to", "why": "Do not put to after will: I will call you later." },
+        { "s": "Mika is going to bought a new phone.", "m": "going-form", "why": "After going to, use the base verb: is going to buy." },
+        { "s": "They is going to paint the barangay hall.", "m": "be-agree", "why": "They goes with are: they are going to paint." },
+        { "s": "My tita will arrived from Canada on Friday.", "m": "will-form", "why": "After will, use the base verb: will arrive." },
+        { "s": "He going to sell banana cue at the plaza.", "m": "missing-be", "why": "Going to needs is with he: he is going to sell." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Tap the word that has the mistake.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{d}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "text": "Carlo will plays in the league next week.", "a": "plays", "d": "league", "why": "After will, use the base verb: will play." },
+        { "text": "My classmates are going to joined the clean-up drive.", "a": "joined", "d": "classmates", "why": "After going to, use the base verb: are going to join." },
+        { "text": "Lyka will to finish her project tonight.", "a": "to", "d": "project", "why": "Will is followed right away by the verb: will finish." },
+        { "text": "Kuya are going to fix the tricycle tomorrow.", "a": "are", "d": "tricycle", "why": "Kuya is one person, so use is: Kuya is going to fix." },
+        { "text": "I promise I will cleans my room later.", "a": "cleans", "d": "promise", "why": "After will, use the base verb: will clean." },
+        { "text": "The kids is going to sing at the program.", "a": "is", "d": "program", "why": "The kids are more than one, so use are: the kids are going to sing." }
+      ] },
+    { "id": "choose-form", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Tomorrow, I ___ my lola in Iloilo.", "r": "will visit", "w1": "will visits", "m1": "will-form", "w2": "will to visit", "m2": "will-to", "why": "Will + base verb: will visit." },
+        { "s": "Ella ___ going to sing at the fiesta.", "r": "is", "w1": "are", "m1": "be-agree", "w2": "am", "m2": "be-agree", "why": "Ella is one person, so use is: Ella is going to sing." },
+        { "s": "We are going to ___ a cake for Mama's birthday.", "r": "bake", "w1": "baked", "m1": "going-form", "w2": "bakes", "m2": "going-form", "why": "After going to, use the base verb: going to bake." },
+        { "s": "The phone is almost dead. It ___ off soon.", "r": "is going to turn", "w1": "going to turn", "m1": "missing-be", "w2": "will turns", "m2": "will-form", "why": "We can see it coming, so use is going to + base verb: is going to turn." },
+        { "s": "I ___ you with your project tomorrow, I promise.", "r": "will help", "w1": "will to help", "m1": "will-to", "w2": "will helped", "m2": "will-form", "why": "A promise uses will + base verb: will help." },
+        { "s": "My brothers ___ going to play in the league.", "r": "are", "w1": "is", "m1": "be-agree", "w2": "am", "m2": "be-agree", "why": "My brothers are more than one, so use are." },
+        { "s": "Bea and Lyka ___ to the mall later.", "r": "are going to go", "w1": "going to go", "m1": "missing-be", "w2": "are going to went", "m2": "going-form", "why": "Bea and Lyka are two people: are going to + base verb go." },
+        { "s": "Look out! That glass ___ fall!", "r": "is going to", "w1": "going to", "m1": "missing-be", "w2": "will to", "m2": "will-to", "why": "We can see it coming, so use is going to." },
+        { "s": "I think it ___ sunny tomorrow.", "r": "will be", "w1": "will is", "m1": "will-form", "w2": "will to be", "m2": "will-to", "why": "A guess uses will + base verb: will be." },
+        { "s": "He ___ his new bike to school on Monday.", "r": "is going to ride", "w1": "is going to rides", "m1": "going-form", "w2": "going to ride", "m2": "missing-be", "why": "He is one person: is going to + base verb ride." }
+      ] },
+    { "id": "why-meaning", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "plan-vs-now" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "\"I forgot my wallet!\" \"Don't worry, I ___ pay for your fare.\"", "a": "will", "b": "am going to", "bm": "plan-vs-now", "reason": "The speaker decides right now to help.", "wrongreason": "The speaker planned this last week." },
+        { "s": "\"Why did you buy paint?\" \"I ___ paint my room this weekend.\"", "a": "am going to", "b": "will", "bm": "plan-vs-now", "reason": "The speaker already made the plan and bought the paint.", "wrongreason": "The speaker decided just now." },
+        { "s": "Look at those dark clouds! It ___ rain.", "a": "is going to", "b": "will to", "bm": "will-to", "reason": "We can see the clouds, so we know it is coming.", "wrongreason": "It is a promise." },
+        { "s": "\"The water jug is empty.\" \"Oh, I ___ fill it now.\"", "a": "will", "b": "am going to", "bm": "plan-vs-now", "reason": "The speaker decides at this moment.", "wrongreason": "The speaker made the plan yesterday." },
+        { "s": "\"I ___ always be your friend,\" Mika told Bea.", "a": "will", "b": "will to", "bm": "will-to", "reason": "It is a promise.", "wrongreason": "It is a plan written on a calendar." },
+        { "s": "We already bought the tickets. We ___ watch the concert on Friday.", "a": "are going to", "b": "will", "bm": "plan-vs-now", "reason": "The plan was made before: they have the tickets.", "wrongreason": "They decided just now." }
+      ] },
+    { "id": "fix-pick", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version: \"{wrong}\"",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Lola will cooks pancit tomorrow.", "r": "Lola will cook pancit tomorrow.", "w1": "Lola will to cook pancit tomorrow.", "m1": "will-to", "w2": "Lola will cooked pancit tomorrow.", "m2": "will-form", "why": "After will, use the base verb: will cook." },
+        { "wrong": "I going to study for the quiz.", "r": "I am going to study for the quiz.", "w1": "I is going to study for the quiz.", "m1": "be-agree", "w2": "I am going to studied for the quiz.", "m2": "going-form", "why": "I goes with am: I am going to study." },
+        { "wrong": "They are going to moved to Davao.", "r": "They are going to move to Davao.", "w1": "They going to move to Davao.", "m1": "missing-be", "w2": "They will to move to Davao.", "m2": "will-to", "why": "After going to, use the base verb: going to move." },
+        { "wrong": "Nico will to bring the ball.", "r": "Nico will bring the ball.", "w1": "Nico will brings the ball.", "m1": "will-form", "w2": "Nico going to bring the ball.", "m2": "missing-be", "why": "Will is followed right away by the verb: will bring." },
+        { "wrong": "The players is going to practice at four.", "r": "The players are going to practice at four.", "w1": "The players is going to practices at four.", "m1": "missed-error", "w2": "The players going to practice at four.", "m2": "missing-be", "why": "The players are more than one, so use are." },
+        { "wrong": "My tito will sent money next week.", "r": "My tito will send money next week.", "w1": "My tito will sends money next week.", "m1": "will-form", "w2": "My tito will to send money next week.", "m2": "will-to", "why": "After will, use the base verb: will send." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Bea will goes to the clinic later.", "right": "Bea will go to the clinic later.", "alt": "Bea will go to the clinic later", "why": "After will, use the base verb: will go." },
+        { "wrong": "We going to clean the classroom after lunch.", "right": "We are going to clean the classroom after lunch.", "alt": "We're going to clean the classroom after lunch.", "why": "Going to needs are with we." },
+        { "wrong": "I will to text Mama when I get home.", "right": "I will text Mama when I get home.", "alt": "I'll text Mama when I get home.", "why": "Do not put to after will." },
+        { "wrong": "Carlo is going to played in the finals.", "right": "Carlo is going to play in the finals.", "alt": "Carlo's going to play in the finals.", "why": "After going to, use the base verb: going to play." },
+        { "wrong": "My cousins is going to stay with us.", "right": "My cousins are going to stay with us.", "alt": "My cousins are going to stay with us", "why": "My cousins are more than one, so use are." },
+        { "wrong": "She will bought a new uniform tomorrow.", "right": "She will buy a new uniform tomorrow.", "alt": "She'll buy a new uniform tomorrow.", "why": "After will, use the base verb: will buy." }
+      ] },
+    { "id": "fill-verb", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the right form of the verb in brackets: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Next week, Lyka will ___ (start) her part-time job.", "v": "start", "w1": "starts", "m1": "will-form", "w2": "started", "m2": "will-form", "why": "After will, use the base verb: will start." },
+        { "s": "We are going to ___ (eat) at the carinderia tonight.", "v": "eat", "w1": "ate", "m1": "going-form", "w2": "eats", "m2": "going-form", "why": "After going to, use the base verb: going to eat." },
+        { "s": "I think the jeepney will ___ (be) late today.", "v": "be", "w1": "is", "m1": "will-form", "w2": "was", "m2": "will-form", "why": "After will, use the base verb: will be." },
+        { "s": "Mama is going to ___ (buy) a new rice cooker.", "v": "buy", "w1": "bought", "m1": "going-form", "w2": "buys", "m2": "going-form", "why": "After going to, use the base verb: going to buy." },
+        { "s": "Don't worry, I will ___ (carry) your bag.", "v": "carry", "w1": "carries", "m1": "will-form", "w2": "carried", "m2": "will-form", "why": "After will, use the base verb: will carry." }
+      ] },
+    { "id": "fill-be", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type am, is or are: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "be-agree" }, { "t": "{w2}", "m": "be-agree" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "My friends ___ going to join the dance contest.", "v": "are", "w1": "is", "w2": "am", "why": "My friends are more than one, so use are." },
+        { "s": "I ___ going to wake up early tomorrow.", "v": "am", "w1": "is", "w2": "are", "why": "I always goes with am." },
+        { "s": "The barangay ___ going to fix the road next month.", "v": "is", "w1": "are", "w2": "am", "why": "The barangay is one place, so use is." },
+        { "s": "You ___ going to love this song.", "v": "are", "w1": "is", "w2": "am", "why": "You always goes with are." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "\"The phone is ringing.\" \"I ___ answer it.\"", "r": "will", "w1": "am going to", "m1": "plan-vs-now", "w2": "will to", "m2": "will-to", "why": "The speaker decides right now, so use will: I will answer it." },
+        { "s": "Ate Joy already has her plane ticket. She ___ work in Singapore next month.", "r": "is going to", "w1": "going to", "m1": "missing-be", "w2": "will to", "m2": "will-to", "why": "It is a plan made before, so use is going to." },
+        { "s": "My little brother is climbing the mango tree too fast. He ___ fall!", "r": "is going to", "w1": "are going to", "m1": "be-agree", "w2": "going to", "m2": "missing-be", "why": "We can see it coming, so use is going to with he." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Tomorrow the coach will announces the new team captain.", "right": "Tomorrow the coach will announce the new team captain.", "alt": "Tomorrow, the coach will announce the new team captain.", "why": "After will, use the base verb: will announce." },
+        { "wrong": "My parents going to open a sari-sari store next year.", "right": "My parents are going to open a sari-sari store next year.", "alt": "My parents are going to open a sari-sari store next year", "why": "My parents are more than one, so add are: are going to open." },
+        { "wrong": "I am going to sent the video to my tita in Japan.", "right": "I am going to send the video to my tita in Japan.", "alt": "I'm going to send the video to my tita in Japan.", "why": "After going to, use the base verb: going to send." }
+      ] }
+  ]
+}

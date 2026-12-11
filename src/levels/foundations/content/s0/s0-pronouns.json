@@ -1,0 +1,211 @@
+{
+  "id": "s0-pronouns",
+  "stage": 0,
+  "order": 5,
+  "title": "Subject pronouns",
+  "deped": "Grade 2: use subject pronouns (I, you, he, she, it, we, they) in place of names",
+  "status": "ai-draft",
+  "story": {
+    "title": "Ate Joy's Day Off",
+    "text": "Ate Joy works at a call center. She sleeps in the morning. Her brother, Jomar, is in Grade 9. He plays drums in the school band.\nOn Sunday, Ate Joy has a day off. She takes Jomar to the mall. They eat siopao. Jomar buys new earphones. They are blue.\nAt home, Lola waits at the door. \"We are home!\" Jomar shouts. \"I have siopao for you, Lola!\" She laughs. It is her favorite snack.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Where does Ate Joy work?", "choices": [
+        { "t": "At a call center", "ok": true },
+        { "t": "At the mall", "m": "story-detail" },
+        { "t": "At a school", "m": "story-detail" } ],
+        "why": "The story says: \"Ate Joy works at a call center.\"" },
+      { "kind": "read", "type": "mc", "prompt": "What does Jomar buy at the mall?", "choices": [
+        { "t": "New earphones", "ok": true },
+        { "t": "New drums", "m": "story-detail" },
+        { "t": "A blue shirt", "m": "story-detail" } ],
+        "why": "The story says: \"Jomar buys new earphones.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Her brother, Jomar, is in Grade 9. ___ plays drums in the school band.\"", "choices": [
+        { "t": "He", "ok": true },
+        { "t": "She", "m": "he-she" },
+        { "t": "They", "m": "number" } ],
+        "why": "Jomar is a boy, so use he." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Jomar buys new earphones. ___ are blue.\"", "choices": [
+        { "t": "They", "ok": true },
+        { "t": "It", "m": "number" },
+        { "t": "He", "m": "person-thing" } ],
+        "why": "Earphones are more than one thing, so use they." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the word that takes the place of \"Ate Joy\".", "text": "She takes Jomar to the mall.", "answer": "She",
+        "wrongs": [ { "t": "Jomar", "m": "not-pronoun" }, { "t": "mall", "m": "not-pronoun" } ],
+        "why": "She takes the place of Ate Joy, a woman." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use I, you, he, she, it, we and they in place of names. He is for a boy or man. She is for a girl or woman. It is for one thing or animal. They is for more than one.",
+    "filipino": "Gamitin ang I, you, he, she, it, we at they kapalit ng pangalan. He para sa lalaki at she para sa babae (pareho silang \"siya\" sa Filipino). It para sa isang bagay o hayop. They para sa higit sa isa.",
+    "examples": [
+      "*She* sleeps in the morning.",
+      "*He* plays drums in the school band.",
+      "*They* eat siopao.",
+      "*It* is her favorite snack."
+    ],
+    "pair": { "right": "Ate Joy works at night. She sleeps in the morning.", "wrong": "Ate Joy works at night. He sleeps in the morning.", "note": "Ate Joy is a woman, so use she. Siya in Filipino can be he or she in English." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Lolo is tired. ___ is sleeping.", "choices": [
+        { "t": "He", "ok": true },
+        { "t": "She", "m": "he-she" } ],
+        "why": "Lolo is a man, so use he." },
+      { "kind": "choose", "type": "mc", "prompt": "The phones are new. ___ are expensive.", "choices": [
+        { "t": "They", "ok": true },
+        { "t": "It", "m": "number" } ],
+        "why": "The phones are more than one thing, so use they." }
+    ]
+  },
+  "mistakes": {
+    "he-she": { "say": "Look at who the person is. Use he for a boy or man and she for a girl or woman. In Filipino, siya is both, but English has two words.", "stage": 0 },
+    "person-thing": { "say": "Look at the name. Use he or she for people. Use it for one thing or animal.", "stage": 0 },
+    "number": { "say": "Count who or what it is about. One thing is it. More than one person or thing is they.", "stage": 0 },
+    "we-they": { "say": "Look for I in the group. If you are part of the group, use we. If you are not, use they.", "stage": 0 },
+    "object-form": { "say": "Before the verb, use I, he, she, we or they. Words like me, him, her, us and them come after the verb.", "stage": 0 },
+    "double-subject": { "say": "Use the name or the pronoun, not both. Say \"My sister sings,\" not \"My sister she sings.\"", "stage": 0 },
+    "not-pronoun": { "say": "A pronoun is a small word like I, you, he, she, it, we or they. It takes the place of a name.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Lyka is my seatmate. She is very funny.", "note": "Lyka is a girl, so she is right." },
+        { "x": "Kuya Ben is a driver. He drives a jeepney.", "note": "Kuya Ben is a man, so he is right." },
+        { "x": "The jeepney is old. It is very slow.", "note": "The jeepney is one thing, so it is right." },
+        { "x": "Bea and Mika are sisters. They sing in the choir.", "note": "Bea and Mika are two people, so they is right." },
+        { "x": "My friends and I are hungry. We want pancit.", "note": "My friends and I includes me, so we is right." },
+        { "x": "Tito Rudy lives in Dubai. He works at a hotel.", "note": "Tito Rudy is a man, so he is right." },
+        { "x": "My cat is lazy. It sleeps all day.", "note": "My cat is one animal, so it is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Tita Rose is a nurse. He works in a hospital.", "m": "he-she", "note": "Tita Rose is a woman, so use she: She works in a hospital." },
+        { "x": "Carlo is my cousin. She plays basketball.", "m": "he-she", "note": "Carlo is a boy, so use he: He plays basketball." },
+        { "x": "The boys are late. He missed the jeepney.", "m": "number", "note": "The boys are more than one, so use they: They missed the jeepney." },
+        { "x": "Him is my best friend.", "m": "object-form", "note": "Before the verb, use he: He is my best friend." },
+        { "x": "My sister she dances every day.", "m": "double-subject", "note": "Use the name or the pronoun, not both: My sister dances every day." },
+        { "x": "My phone is broken. She does not turn on.", "m": "person-thing", "note": "A phone is a thing, so use it: It does not turn on." },
+        { "x": "Me and Nico went to the court.", "m": "object-form", "note": "Before the verb, use I: Nico and I went to the court." }
+      ] },
+    { "id": "part-pronoun", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that takes the place of a name.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "not-pronoun" } ],
+      "why": "{a} takes the place of {name}.",
+      "vars": [
+        { "text": "Carlo is tall. He plays center.", "a": "He", "other": "Carlo", "name": "Carlo" },
+        { "text": "Mika loves K-pop. She has many albums.", "a": "She", "other": "Mika", "name": "Mika" },
+        { "text": "The puppy is cute. It sleeps in a box.", "a": "It", "other": "puppy", "name": "the puppy" },
+        { "text": "Jomar and Lyka are late. They missed the bus.", "a": "They", "other": "Jomar", "name": "Jomar and Lyka" },
+        { "text": "Tita Nena sells fish. She wakes up at four.", "a": "She", "other": "Nena", "name": "Tita Nena" }
+      ] },
+    { "id": "sort-he-she", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the names: would you use he or she?",
+      "groups": ["he", "she"],
+      "cards": [
+        { "t": "Lolo", "g": 0 },
+        { "t": "Mika", "g": 1 },
+        { "t": "Kuya Ben", "g": 0 },
+        { "t": "Tita Rose", "g": 1 },
+        { "t": "Jomar", "g": 0 },
+        { "t": "Ate Joy", "g": 1 }
+      ],
+      "why": "He is for a boy or man. She is for a girl or woman." },
+    { "id": "sort-it-they", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words: would you use it or they?",
+      "groups": ["it", "they"],
+      "cards": [
+        { "t": "the jeepney", "g": 0 },
+        { "t": "the shoes", "g": 1 },
+        { "t": "my phone", "g": 0 },
+        { "t": "the players", "g": 1 },
+        { "t": "the cat", "g": 0 },
+        { "t": "the mangoes", "g": 1 }
+      ],
+      "why": "It is for one thing or animal. They is for more than one." },
+    { "id": "choose-pronoun", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Ate Liza is a teacher. ___ teaches English.", "ok": "She", "w1": "He", "m1": "he-she", "w2": "It", "m2": "person-thing", "note": "Ate Liza is a woman, so use she." },
+        { "s": "Nico is sick today. ___ has a fever.", "ok": "He", "w1": "She", "m1": "he-she", "w2": "They", "m2": "number", "note": "Nico is a boy, so use he." },
+        { "s": "The tricycle is broken. ___ needs a new tire.", "ok": "It", "w1": "He", "m1": "person-thing", "w2": "They", "m2": "number", "note": "The tricycle is one thing, so use it." },
+        { "s": "My cousins live in Cebu. ___ visit us in May.", "ok": "They", "w1": "He", "m1": "number", "w2": "We", "m2": "we-they", "note": "My cousins are more than one, and I am not in the group, so use they." },
+        { "s": "Lyka and I are partners. ___ made a poster.", "ok": "We", "w1": "They", "m1": "we-they", "w2": "Us", "m2": "object-form", "note": "Lyka and I includes me, so use we." },
+        { "s": "Tito Ramon is a fisherman. ___ goes out at night.", "ok": "He", "w1": "She", "m1": "he-she", "w2": "Him", "m2": "object-form", "note": "Tito Ramon is a man, and the word comes before the verb, so use he." },
+        { "s": "The cookies are hot. ___ are on the table.", "ok": "They", "w1": "It", "m1": "number", "w2": "She", "m2": "person-thing", "note": "The cookies are more than one thing, so use they." },
+        { "s": "Bea is my best friend. ___ lives near me.", "ok": "She", "w1": "He", "m1": "he-she", "w2": "Her", "m2": "object-form", "note": "Bea is a girl, and the word comes before the verb, so use she." },
+        { "s": "My brother and I play games. ___ play every night.", "ok": "We", "w1": "They", "m1": "we-they", "w2": "Us", "m2": "object-form", "note": "My brother and I includes me, so use we." },
+        { "s": "The karaoke next door is loud. ___ wakes up the baby.", "ok": "It", "w1": "She", "m1": "person-thing", "w2": "They", "m2": "number", "note": "The karaoke is one thing, so use it." },
+        { "s": "Mika and Carlo won the contest. ___ were very happy.", "ok": "They", "w1": "We", "m1": "we-they", "w2": "Them", "m2": "object-form", "note": "Mika and Carlo are two people, I am not one of them, and the word comes before the verb, so use they." },
+        { "s": "Kuya Jomar drives a tricycle. ___ drives fast.", "ok": "He", "w1": "She", "m1": "he-she", "w2": "It", "m2": "person-thing", "note": "Kuya Jomar is a man, so use he." }
+      ] },
+    { "id": "order-short", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "The pronoun comes first, then the verb: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "She", "b": "works", "c": "in", "d": "Dubai." },
+        { "a": "They", "b": "play", "c": "volleyball", "d": "together." },
+        { "a": "He", "b": "sells", "c": "taho", "d": "every morning." },
+        { "a": "We", "b": "are", "c": "in", "d": "Grade 8." },
+        { "a": "It", "b": "sleeps", "c": "under", "d": "the table." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the pronoun (I, you, he, she, it, we or they) for the gap: \"{s}\"",
+      "accept": ["{p}"],
+      "wrongs": [ { "t": "{x}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lola Nena is old, but ___ still cooks every day.", "p": "she", "x": "he", "m": "he-she", "note": "Lola Nena is a woman, so use she." },
+        { "s": "The basketball is flat. ___ needs air.", "p": "it", "x": "she", "m": "person-thing", "note": "The basketball is one thing, so use it." },
+        { "s": "Kuya Carlo is a nurse. ___ works at night.", "p": "he", "x": "she", "m": "he-she", "note": "Kuya Carlo is a man, so use he." },
+        { "s": "Jomar and Nico are twins. ___ look the same.", "p": "they", "x": "he", "m": "number", "note": "Jomar and Nico are two people, so use they." },
+        { "s": "My friends and I love mobile games. ___ play after school.", "p": "we", "x": "they", "m": "we-they", "note": "My friends and I includes me, so use we." },
+        { "s": "Tita Rose has a sari-sari store. ___ opens it at six.", "p": "she", "x": "he", "m": "he-she", "note": "Tita Rose is a woman, so use she." },
+        { "s": "The new phones are expensive. ___ cost a lot.", "p": "they", "x": "it", "m": "number", "note": "The new phones are more than one thing, so use they." },
+        { "s": "Our electric fan is old. ___ makes a loud noise.", "p": "it", "x": "she", "m": "person-thing", "note": "The electric fan is one thing, so use it." },
+        { "s": "Carlo and I are late. ___ missed the jeepney.", "p": "we", "x": "us", "m": "object-form", "note": "Carlo and I includes me, and the word comes before the verb, so use we." },
+        { "s": "The jeepney driver is my tito. ___ is very kind.", "p": "he", "x": "she", "m": "he-she", "note": "My tito is a man, so use he." }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "The pronoun comes first, then the verb, then the rest: \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "a": "She", "b": "takes", "c": "the jeepney", "d": "to", "e": "school." },
+        { "a": "They", "b": "eat", "c": "siomai", "d": "after", "e": "class." },
+        { "a": "He", "b": "fixes", "c": "phones", "d": "at", "e": "the mall." },
+        { "a": "We", "b": "watch", "c": "the game", "d": "on", "e": "TV." },
+        { "a": "It", "b": "sleeps", "c": "on", "d": "the", "e": "roof." },
+        { "a": "I", "b": "help", "c": "my lola", "d": "at", "e": "the store." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which one is right?",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "ok": "My sister sings in the choir.", "w1": "My sister she sings in the choir.", "m1": "double-subject", "w2": "Her sings in the choir.", "m2": "object-form", "note": "Use the name or the pronoun, not both, and use she (not her) before the verb." },
+        { "ok": "Nico and I play chess.", "w1": "Me and Nico play chess.", "m1": "object-form", "w2": "Nico and I we play chess.", "m2": "double-subject", "note": "Before the verb, use I, and do not add we after the names." },
+        { "ok": "Ate Joy and Kuya Ben are home. They are tired.", "w1": "Ate Joy and Kuya Ben are home. He is tired.", "m1": "number", "w2": "Ate Joy and Kuya Ben are home. We are tired.", "m2": "we-they", "note": "Ate Joy and Kuya Ben are two people, and I am not one of them, so use they." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type the pronoun (I, you, he, she, it, we or they) for the gap: \"{s}\"",
+      "accept": ["{p}"],
+      "wrongs": [ { "t": "{x}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "The girl in the red jacket is Lyka. ___ is my seatmate.", "p": "she", "x": "he", "m": "he-she", "note": "Lyka is a girl, so use she." },
+        { "s": "The boys in my section are noisy. ___ talk all day.", "p": "they", "x": "he", "m": "number", "note": "The boys are more than one, so use they." },
+        { "s": "Mang Lito's tricycle has a new motor. ___ runs very fast now.", "p": "it", "x": "he", "m": "person-thing", "note": "The tricycle is one thing, so use it." }
+      ] }
+  ]
+}

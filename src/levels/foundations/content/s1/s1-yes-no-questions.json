@@ -1,0 +1,203 @@
+{
+  "id": "s1-yes-no-questions",
+  "stage": 1,
+  "order": 8,
+  "title": "Yes/no questions with is and do",
+  "deped": "Grade 3: ask and answer yes/no questions using is, are, do and does",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Tryout",
+    "text": "Jomar wants a spot on the school basketball team. On the morning of the tryout, his friend Bea sends him a message.\n\"Are you ready?\"\n\"Yes, I am. Is the coach strict?\"\n\"Yes, he is. Do you have your new shoes?\"\n\"No, I don't. My old shoes have a hole. Does it matter?\"\n\"Maybe not. But does Coach Ramil like late players? No! Are you on your way?\"\nJomar grabs his bag and runs to the court. The coach looks at him. \"Do you play every day?\"\n\"Yes, I do, sir.\"\n\"Is your jump shot good?\"\nJomar smiles and shoots. The ball goes in.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What is wrong with Jomar's old shoes?", "choices": [
+        { "t": "They have a hole.", "ok": true },
+        { "t": "They are too small.", "m": "story-detail" },
+        { "t": "Bea has them.", "m": "story-detail" } ],
+        "why": "Jomar says, \"My old shoes have a hole.\"" },
+      { "kind": "read", "type": "mc", "prompt": "What happens when Jomar shoots?", "choices": [
+        { "t": "The ball goes in.", "ok": true },
+        { "t": "The ball hits the coach.", "m": "story-detail" },
+        { "t": "He misses and goes home.", "m": "story-detail" } ],
+        "why": "The last sentence says the ball goes in." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: Bea asks, \"___ you have your new shoes?\"", "choices": [
+        { "t": "Do", "ok": true }, { "t": "Are", "m": "be-with-verb" }, { "t": "Does", "m": "does-with-many" } ],
+        "why": "Have is an action word, and the subject is you, so the question starts with Do." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"___ the coach strict?\"", "choices": [
+        { "t": "Is", "ok": true }, { "t": "Does", "m": "do-with-adjective" }, { "t": "Are", "m": "be-agree" } ],
+        "why": "Strict is a describing word, not an action, and the coach is one person, so the question starts with Is." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"But does Coach Ramil ___ late players?\"", "choices": [
+        { "t": "like", "ok": true }, { "t": "likes", "m": "does-plus-s" } ],
+        "why": "Does already shows one person, so the verb after it has no -s: like." }
+    ]
+  },
+  "lesson": {
+    "rule": "To ask a yes/no question, put the helper word first, before the subject. Use is or are when there is no action word (Is she ready? Are they home?). Use do or does with an action word (Do you play? Does he play?). After does, the action word has no -s.",
+    "filipino": "Sa tanong na sinasagot ng oo o hindi, unahin ang helper word bago ang simuno. Gamitin ang is o are kung walang kilos (Is she ready?). Gamitin ang do o does kung may kilos (Do you play? Does he play?). Pagkatapos ng does, walang -s ang pandiwa.",
+    "examples": [
+      "*Are* you ready?",
+      "*Is* the coach strict?",
+      "*Do* you play every day?",
+      "But *does* Coach Ramil like late players?"
+    ],
+    "pair": { "right": "Is she ready?", "wrong": "She is ready?", "note": "In a question, is comes before the subject, not after it." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "___ your sister play volleyball?", "choices": [
+        { "t": "Does", "ok": true }, { "t": "Do", "m": "do-with-one" } ],
+        "why": "Your sister is one person, and play is an action word, so the question starts with Does." },
+      { "kind": "choose", "type": "mc", "prompt": "Which one is a correct question?", "choices": [
+        { "t": "Are they at home?", "ok": true }, { "t": "They are at home?", "m": "statement-order" } ],
+        "why": "In a question, are comes before the subject: Are they at home?" }
+    ]
+  },
+  "mistakes": {
+    "statement-order": { "say": "A question puts the helper word first. Move is, are, do or does before the subject: Is she ready?", "stage": 0 },
+    "be-agree": { "say": "Look at the subject. One person or thing uses is. You, we, they or more than one use are.", "stage": 0 },
+    "do-with-one": { "say": "Look at the subject. He, she, it or one person or thing uses does, not do.", "stage": 1 },
+    "does-with-many": { "say": "Look at the subject. I, you, we, they or more than one use do, not does.", "stage": 1 },
+    "does-plus-s": { "say": "Look at the verb after does. Does already has the -s, so the verb stays plain: Does he play?", "stage": 1 },
+    "be-with-verb": { "say": "Find the action word (play, like, eat). With an action word, use do or does, not is or are.", "stage": 1 },
+    "do-with-adjective": { "say": "Is there an action word? If not (ready, hungry, at home), use is, am or are, not do or does.", "stage": 1 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Is this question right or wrong? \"{q}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "q": "Is your kuya at home?", "note": "Is comes first, and your kuya is one person, so the question is right." },
+        { "q": "Do you like sinigang?", "note": "Like is an action word and the subject is you, so Do is right." },
+        { "q": "Does Lyka sell ice candy?", "note": "Lyka is one person, so Does is right, and sell has no -s after does." },
+        { "q": "Are the jeepneys full?", "note": "The jeepneys are more than one, so Are is right." },
+        { "q": "Does the store open on Sunday?", "note": "The store is one thing, so Does is right, and open has no -s after does." },
+        { "q": "Are you hungry?", "note": "Hungry is not an action word, so Are is right with you." },
+        { "q": "Do your parents work abroad?", "note": "Your parents are more than one, and work is an action word, so Do is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Is this question right or wrong? \"{q}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "q": "She is ready for the quiz?", "m": "statement-order", "note": "Is must come before the subject: Is she ready for the quiz?" },
+        { "q": "Does he plays Mobile Legends?", "m": "does-plus-s", "note": "After does, the verb has no -s: Does he play Mobile Legends?" },
+        { "q": "Do she cook rice every night?", "m": "do-with-one", "note": "She is one person, so use Does: Does she cook rice every night?" },
+        { "q": "Are you play basketball?", "m": "be-with-verb", "note": "Play is an action word, so use Do: Do you play basketball?" },
+        { "q": "Is they your cousins?", "m": "be-agree", "note": "They is more than one, so use Are: Are they your cousins?" },
+        { "q": "Do you ready for the dance contest?", "m": "do-with-adjective", "note": "Ready is not an action word, so use Are: Are you ready for the dance contest?" },
+        { "q": "Does your friends live near the plaza?", "m": "does-with-many", "note": "Your friends are more than one, so use Do: Do your friends live near the plaza?" },
+        { "q": "Your lola makes kakanin?", "m": "statement-order", "note": "Put Does first, and drop the -s: Does your lola make kakanin?" }
+      ] },
+    { "id": "part-subject", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the subject. It tells you which helper word to use.",
+      "text": "{q}", "answer": "{subj}",
+      "why": "The question is about \"{subj}\". {note}",
+      "vars": [
+        { "q": "Does Carlo sell load at school?", "subj": "Carlo", "note": "Carlo is one person, so the question uses Does." },
+        { "q": "Do they ride the jeepney to school?", "subj": "they", "note": "They is more than one, so the question uses Do." },
+        { "q": "Is Mika sick today?", "subj": "Mika", "note": "Mika is one person, so the question uses Is." },
+        { "q": "Are the mangoes ripe?", "subj": "mangoes", "note": "Mangoes are more than one, so the question uses Are." },
+        { "q": "Does it rain a lot in July?", "subj": "it", "note": "It is one thing, so the question uses Does." }
+      ] },
+    { "id": "choose-does", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "___ {rest}",
+      "choices": [ { "t": "Does", "ok": true }, { "t": "Do", "m": "do-with-one" }, { "t": "Is", "m": "be-with-verb" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "your mother work in Dubai?", "note": "Your mother is one person, and work is an action word, so: Does." },
+        { "rest": "Nico play the drums?", "note": "Nico is one person, and play is an action word, so: Does." },
+        { "rest": "the jeepney stop at the market?", "note": "The jeepney is one thing, and stop is an action word, so: Does." },
+        { "rest": "he know the answer?", "note": "He is one person, and know is an action word, so: Does." },
+        { "rest": "your tita sell barbecue?", "note": "Your tita is one person, and sell is an action word, so: Does." },
+        { "rest": "the baby sleep at night?", "note": "The baby is one person, and sleep is an action word, so: Does." }
+      ] },
+    { "id": "choose-do", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "___ {rest}",
+      "choices": [ { "t": "Do", "ok": true }, { "t": "Does", "m": "does-with-many" }, { "t": "Are", "m": "be-with-verb" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "your friends play Mobile Legends?", "note": "Your friends are more than one, and play is an action word, so: Do." },
+        { "rest": "you want some turon?", "note": "The subject is you, and want is an action word, so: Do." },
+        { "rest": "they practice every Saturday?", "note": "They is more than one, and practice is an action word, so: Do." },
+        { "rest": "the twins go to the same school?", "note": "The twins are two people, and go is an action word, so: Do." },
+        { "rest": "we need a permit for the fiesta?", "note": "We is more than one, and need is an action word, so: Do." }
+      ] },
+    { "id": "choose-be", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "___ {rest}",
+      "choices": [ { "t": "{be}", "ok": true }, { "t": "{other}", "m": "be-agree" }, { "t": "{do}", "m": "do-with-adjective" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "the canteen crowded today?", "be": "Is", "other": "Are", "do": "Does", "note": "Crowded is a describing word, and the canteen is one place, so: Is." },
+        { "rest": "your classmates nice?", "be": "Are", "other": "Is", "do": "Do", "note": "Nice is a describing word, and your classmates are more than one, so: Are." },
+        { "rest": "Lolo tired after work?", "be": "Is", "other": "Are", "do": "Does", "note": "Tired is a describing word, and Lolo is one person, so: Is." },
+        { "rest": "you busy tonight?", "be": "Are", "other": "Is", "do": "Do", "note": "Busy is a describing word, and the subject is you, so: Are." },
+        { "rest": "the new shoes expensive?", "be": "Are", "other": "Is", "do": "Do", "note": "Expensive is a describing word, and the shoes are more than one, so: Are." }
+      ] },
+    { "id": "fill-verb", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Word bank: {v} / {vs}. Fill the gap: \"Does {s} ___ {rest}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{vs}", "m": "does-plus-s" } ],
+      "why": "After does, the action word has no -s: Does {s} {v} {rest}",
+      "vars": [
+        { "s": "your kuya", "rest": "in a call center?", "v": "work", "vs": "works" },
+        { "s": "Bea", "rest": "TikTok videos?", "v": "make", "vs": "makes" },
+        { "s": "the bus", "rest": "at this corner?", "v": "stop", "vs": "stops" },
+        { "s": "she", "rest": "English on weekends?", "v": "teach", "vs": "teaches" },
+        { "s": "your dog", "rest": "at strangers?", "v": "bark", "vs": "barks" }
+      ] },
+    { "id": "fill-type", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the helper word (Is, Are, Do or Does): \"___ {rest}\"",
+      "accept": ["{ans}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "your cousins live in Manila?", "ans": "Do", "w1": "Does", "m1": "does-with-many", "w2": "Are", "m2": "be-with-verb", "note": "Your cousins are more than one, and live is an action word: Do." },
+        { "rest": "Jomar like spicy food?", "ans": "Does", "w1": "Do", "m1": "do-with-one", "w2": "Is", "m2": "be-with-verb", "note": "Jomar is one person, and like is an action word: Does." },
+        { "rest": "the water cold?", "ans": "Is", "w1": "Are", "m1": "be-agree", "w2": "Does", "m2": "do-with-adjective", "note": "Cold is a describing word, and water is one thing: Is." },
+        { "rest": "you afraid of the dark?", "ans": "Are", "w1": "Is", "m1": "be-agree", "w2": "Do", "m2": "do-with-adjective", "note": "Afraid is a describing word, and the subject is you: Are." },
+        { "rest": "your lolo watch the news?", "ans": "Does", "w1": "Do", "m1": "do-with-one", "w2": "Is", "m2": "be-with-verb", "note": "Your lolo is one person, and watch is an action word: Does." },
+        { "rest": "the players ready for the game?", "ans": "Are", "w1": "Is", "m1": "be-agree", "w2": "Do", "m2": "do-with-adjective", "note": "Ready is a describing word, and the players are more than one: Are." }
+      ] },
+    { "id": "order-q", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a question.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Helper word first, then the subject, then the rest: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "Does", "b": "your lola", "c": "sell", "d": "kakanin?" },
+        { "a": "Are", "b": "the boys", "c": "at", "d": "the court?" },
+        { "a": "Do", "b": "you", "c": "take", "d": "the tricycle?" },
+        { "a": "Is", "b": "your phone", "c": "on", "d": "silent?" },
+        { "a": "Does", "b": "Mika", "c": "dance", "d": "every Friday?" },
+        { "a": "Do", "b": "your parents", "c": "know", "d": "my tita?" }
+      ] },
+    { "id": "why-q", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "___ {rest}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{rm}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "rest": "Ella study at night?", "a": "Does", "b": "Is", "bm": "be-with-verb", "reason": "Study is an action word, and Ella is one person.", "wrongreason": "Ella is one person, so it is always Is.", "rm": "be-with-verb" },
+        { "rest": "the kids hungry?", "a": "Are", "b": "Do", "bm": "do-with-adjective", "reason": "Hungry is not an action word, and the kids are more than one.", "wrongreason": "The kids are more than one, so it is always Do.", "rm": "do-with-adjective" },
+        { "rest": "your brothers play the guitar?", "a": "Do", "b": "Does", "bm": "does-with-many", "reason": "Your brothers are more than one.", "wrongreason": "The guitar is one thing.", "rm": "does-with-many" },
+        { "rest": "the tricycle driver know our street?", "a": "Does", "b": "Do", "bm": "do-with-one", "reason": "The driver is one person.", "wrongreason": "A street is one place.", "rm": "do-with-one" }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which question is correct?",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "right": "Does Kuya Ben bake pandesal?", "w1": "Does Kuya Ben bakes pandesal?", "m1": "does-plus-s", "w2": "Kuya Ben bakes pandesal?", "m2": "statement-order", "note": "Does first, then the subject, then the verb with no -s." },
+        { "right": "Are you sure about the answer?", "w1": "Do you sure about the answer?", "m1": "do-with-adjective", "w2": "You are sure about the answer?", "m2": "statement-order", "note": "Sure is a describing word, so Are comes first." },
+        { "right": "Do your classmates use TikTok?", "w1": "Are your classmates use TikTok?", "m1": "be-with-verb", "w2": "Does your classmates use TikTok?", "m2": "does-with-many", "note": "Use is an action word and your classmates are more than one: Do." },
+        { "right": "Is the barangay hall far from here?", "w1": "Are the barangay hall far from here?", "m1": "be-agree", "w2": "Does the barangay hall far from here?", "m2": "do-with-adjective", "note": "Far is a describing word, and the hall is one place: Is." }
+      ] },
+    { "id": "ch-make", "level": 3, "pool": "challenge", "kind": "change", "type": "short",
+      "prompt": "Change the sentence into a yes/no question. Type the question: \"{s}\"",
+      "accept": ["{q}"], "wrongs": [ { "t": "{w}", "m": "{wm}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Your sister works in a bank.", "q": "Does your sister work in a bank?", "w": "Does your sister works in a bank?", "wm": "does-plus-s", "note": "Put Does first and drop the -s from works: Does your sister work in a bank?" },
+        { "s": "They are at the fiesta.", "q": "Are they at the fiesta?", "w": "They are at the fiesta?", "wm": "statement-order", "note": "Move are before the subject: Are they at the fiesta?" },
+        { "s": "You know the new teacher.", "q": "Do you know the new teacher?", "w": "Are you know the new teacher?", "wm": "be-with-verb", "note": "Know is an action word, so put Do first: Do you know the new teacher?" }
+      ] }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "s2-irregular-past",
+  "stage": 2,
+  "order": 1,
+  "title": "Irregular past",
+  "deped": "Grade 4: use the past form of irregular verbs correctly",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Longest Fiesta Day",
+    "text": "Last Saturday was the fiesta in Barangay San Roque. Early in the morning, Tita Lorna gave Lyka a list and five hundred pesos. Lyka took a tricycle to the palengke.\nShe bought pork, vegetables, and a big bag of rice. At the fish stall, she saw her classmate Nico. He said his band had a gig at the plaza that night.\nWhen Lyka came home, she brought the food to the kitchen. Lolo was already busy with the lechon, and he caught her before she could rest. \"Help me here,\" he said.\nThat afternoon, the whole family made pancit and leche flan. Lyka ran to the store twice for ice. In the evening, the visitors ate until their plates were empty, and everyone got a pack of food to take home.\nBefore she slept, Lyka wrote in her diary: \"Tired feet, happy heart.\"",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why did Lyka go to the palengke?", "choices": [
+        { "t": "Tita Lorna gave her a list and money for the fiesta food.", "ok": true },
+        { "t": "She wanted to watch Nico's band.", "m": "story-detail" },
+        { "t": "Lolo asked her to buy a new tricycle.", "m": "story-detail" } ],
+        "why": "Tita Lorna gave Lyka a list and five hundred pesos, and Lyka bought the food at the palengke." },
+      { "kind": "read", "type": "mc", "prompt": "Why did Lyka write \"Tired feet\" in her diary?", "choices": [
+        { "t": "She walked and ran a lot that day, even to the store twice.", "ok": true },
+        { "t": "Her new shoes were too small.", "m": "story-detail" },
+        { "t": "She danced all night with Nico's band.", "m": "story-detail" } ],
+        "why": "Lyka went to the palengke, helped all afternoon and ran to the store twice, so her feet were tired." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Lyka ___ a tricycle to the palengke.\"", "choices": [
+        { "t": "took", "ok": true }, { "t": "taked", "m": "regularized-ed" }, { "t": "take", "m": "present-in-past" } ],
+        "why": "Take is irregular. Its past form is took, not taked." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"She ___ pork, vegetables, and a big bag of rice.\"", "choices": [
+        { "t": "bought", "ok": true }, { "t": "brought", "m": "bought-brought" }, { "t": "buyed", "m": "regularized-ed" } ],
+        "why": "Buy becomes bought. Brought is the past of bring." },
+      { "kind": "error", "type": "tap", "prompt": "One verb in this sentence is wrong. Tap it.", "text": "When Lyka comed home, she brought the food to the kitchen.", "answer": "comed",
+        "wrongs": [ { "t": "brought", "m": "missed-error" } ],
+        "why": "Come is irregular: the past form is came. The story says, \"When Lyka came home.\"" }
+    ]
+  },
+  "lesson": {
+    "rule": "Many verbs do not take -ed in the past. They change their spelling instead: go becomes went, eat becomes ate, buy becomes bought. After did or didn't, use the base form (did go, didn't see).",
+    "filipino": "Maraming pandiwa sa English ang hindi nilalagyan ng -ed kapag nakaraan. Nag-iiba ang baybay nila: go → went, eat → ate, buy → bought. Pagkatapos ng did o didn't, gamitin ang base form (did go, didn't see).",
+    "examples": [
+      "Tita Lorna *gave* Lyka a list.",
+      "At the fish stall, she *saw* her classmate Nico.",
+      "Lyka *ran* to the store twice for ice.",
+      "Lyka *wrote* in her diary."
+    ],
+    "pair": { "right": "Yesterday we went to the mall.", "wrong": "Yesterday we goed to the mall.", "note": "Go does not take -ed. Its past form is went." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Last night, we ___ lechon at the fiesta.", "choices": [
+        { "t": "ate", "ok": true }, { "t": "eated", "m": "regularized-ed" } ],
+        "why": "Eat is irregular. Its past form is ate." },
+      { "kind": "choose", "type": "mc", "prompt": "Did you ___ the new episode last night?", "choices": [
+        { "t": "see", "ok": true }, { "t": "saw", "m": "did-plus-past" } ],
+        "why": "Did already shows the past, so the verb after it stays in the base form: see." }
+    ]
+  },
+  "mistakes": {
+    "regularized-ed": { "say": "This verb does not take -ed. It changes its spelling in the past: go → went, eat → ate, catch → caught.", "stage": 1 },
+    "present-in-past": { "say": "Look at the time words (yesterday, last week, last night). The action is finished, so the verb must be in the past form.", "stage": 0 },
+    "did-plus-past": { "say": "Look for did or didn't. Did already shows the past, so the verb after it stays in the base form: did go, didn't see.", "stage": 2 },
+    "double-past": { "say": "The past form already shows the past. Do not add -ed to it: went, not wented.", "stage": 1 },
+    "bought-brought": { "say": "Bought is the past of buy (pay money). Brought is the past of bring (carry something with you).", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "Yesterday, Carlo went to the mall with his cousins.", "note": "Went is the past form of go, so the sentence is right." },
+        { "sent": "We ate halo-halo after the game.", "note": "Ate is the past form of eat, so the sentence is right." },
+        { "sent": "My tito came home from Dubai last week.", "note": "Came is the past form of come, so the sentence is right." },
+        { "sent": "Bea wrote a long message to her mother in Qatar.", "note": "Wrote is the past form of write, so the sentence is right." },
+        { "sent": "Did you see the new TikTok dance?", "note": "After did, the verb stays in the base form: see. The sentence is right." },
+        { "sent": "Jomar caught the ball with one hand.", "note": "Caught is the past form of catch, so the sentence is right." },
+        { "sent": "The barangay captain said the road was closed.", "note": "Said is the past form of say, so the sentence is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "Last night, my lola eated three pieces of puto.", "m": "regularized-ed", "note": "Eat is irregular: the past form is ate." },
+        { "sent": "Yesterday, we go to the beach in Samal.", "m": "present-in-past", "note": "Yesterday is the past, so go must change to went." },
+        { "sent": "Did you went to the fiesta last Sunday?", "m": "did-plus-past", "note": "After did, use the base form: Did you go to the fiesta?" },
+        { "sent": "Mika buyed a new phone case at the mall.", "m": "regularized-ed", "note": "Buy is irregular: the past form is bought." },
+        { "sent": "Last week, Kuya brought a new jersey from an online shop for 300 pesos.", "m": "bought-brought", "note": "Paying for something is buy, so the past form is bought, not brought." },
+        { "sent": "Last week, our team wented to Davao for the meet.", "m": "double-past", "note": "Went is already past. Do not add -ed: went." },
+        { "sent": "She didn't saw the message from her teacher.", "m": "did-plus-past", "note": "After didn't, use the base form: didn't see." },
+        { "sent": "Two days ago, the tricycle driver take us to the terminal.", "m": "present-in-past", "note": "Two days ago is the past, so take must change to took." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "One verb in this sentence is wrong. Tap it.",
+      "text": "{sent}", "answer": "{bad}",
+      "wrongs": [ { "t": "{good}", "m": "missed-error" } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "Nico runned home when it started to rain.", "bad": "runned", "good": "started", "note": "Run is irregular: the past form is ran. Started is right because start is a regular verb." },
+        { "sent": "Lolo catched a big fish and cooked it for lunch.", "bad": "catched", "good": "cooked", "note": "Catch is irregular: the past form is caught. Cooked is right." },
+        { "sent": "I finished my project and then I goed to bed.", "bad": "goed", "good": "finished", "note": "Go is irregular: the past form is went. Finished is right." },
+        { "sent": "Ate Liza maked a cake and played music for the party.", "bad": "maked", "good": "played", "note": "Make is irregular: the past form is made. Played is right." },
+        { "sent": "The coach watched the game and sayed nothing.", "bad": "sayed", "good": "watched", "note": "Say is irregular: the past form is said. Watched is right." },
+        { "sent": "Last month, Carlo gets a part-time job and saved his money.", "bad": "gets", "good": "saved", "note": "Last month is the past, so get must change to got. Saved is right." }
+      ] },
+    { "id": "choose-past", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "{past}", "ok": true }, { "t": "{ed}", "m": "regularized-ed" }, { "t": "{base}", "m": "present-in-past" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "Last night, my tito", "b": "home from Dubai.", "past": "came", "ed": "comed", "base": "come", "note": "Last night is the past. Come is irregular: came." },
+        { "a": "Yesterday, the dance crew", "b": "to the city for the contest.", "past": "went", "ed": "goed", "base": "go", "note": "Yesterday is the past. Go is irregular: went." },
+        { "a": "Last Sunday, Lola", "b": "us money for our baon.", "past": "gave", "ed": "gived", "base": "give", "note": "Last Sunday is the past. Give is irregular: gave." },
+        { "a": "This morning, Jomar", "b": "a jeepney to school.", "past": "took", "ed": "taked", "base": "take", "note": "The action is finished. Take is irregular: took." },
+        { "a": "Last week, Bea", "b": "a poem for the school paper.", "past": "wrote", "ed": "writed", "base": "write", "note": "Last week is the past. Write is irregular: wrote." },
+        { "a": "Two hours ago, we", "b": "a huge snake near the creek.", "past": "saw", "ed": "seed", "base": "see", "note": "Two hours ago is the past. See is irregular: saw." },
+        { "a": "Last summer, Kuya", "b": "a job at a fast-food restaurant.", "past": "got", "ed": "getted", "base": "get", "note": "Last summer is the past. Get is irregular: got." },
+        { "a": "At the race yesterday, Lyka", "b": "faster than everyone.", "past": "ran", "ed": "runned", "base": "run", "note": "Yesterday is the past. Run is irregular: ran." }
+      ] },
+    { "id": "choose-did", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "{base}", "ok": true }, { "t": "{past}", "m": "did-plus-past" } ],
+      "why": "After {d}, the verb stays in the base form: {d} {base}.",
+      "vars": [
+        { "a": "Did you", "b": "the fireworks last night?", "base": "see", "past": "saw", "d": "did" },
+        { "a": "Nico didn't", "b": "to practice yesterday.", "base": "come", "past": "came", "d": "didn't" },
+        { "a": "Did your mother", "b": "pasalubong from Hong Kong?", "base": "bring", "past": "brought", "d": "did" },
+        { "a": "We didn't", "b": "anything at the canteen.", "base": "buy", "past": "bought", "d": "didn't" },
+        { "a": "Did the team", "b": "a lot of water after the game?", "base": "drink", "past": "drank", "d": "did" }
+      ] },
+    { "id": "why-past", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "{wm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{rm}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "a": "Yesterday, Mika", "b": "her cousin's birthday cake to the party.", "ok": "brought", "w": "bought", "wm": "bought-brought", "reason": "She carried the cake with her, so it is bring, and the past of bring is brought.", "wrongreason": "She paid money for the cake.", "rm": "bought-brought" },
+        { "a": "Did Lolo", "b": "the bus to Davao?", "ok": "take", "w": "took", "wm": "did-plus-past", "reason": "Did already shows the past, so the verb stays in the base form.", "wrongreason": "The trip was in the past, so the verb must be past too.", "rm": "did-plus-past" },
+        { "a": "Last week, the vendor", "b": "a thief at the palengke.", "ok": "caught", "w": "catched", "wm": "regularized-ed", "reason": "Catch is irregular, so its past form is caught.", "wrongreason": "All past verbs end in -ed.", "rm": "regularized-ed" },
+        { "a": "Yesterday, my friends", "b": "pizza at Jomar's house.", "ok": "ate", "w": "eat", "wm": "present-in-past", "reason": "Yesterday is finished, so the verb must be in the past: ate.", "wrongreason": "My friends are more than one, so the verb has no -s.", "rm": "present-in-past" },
+        { "a": "This morning, Kuya", "b": "new slippers at the market for 150 pesos.", "ok": "bought", "w": "brought", "wm": "bought-brought", "reason": "He paid money for them, so it is buy, and the past of buy is bought.", "wrongreason": "He carried them home, so it is bring.", "rm": "bought-brought" }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the verb. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "Yesterday Lyka goed to the palengke with Tita.", "right": "Yesterday Lyka went to the palengke with Tita.", "alt": "Yesterday, Lyka went to the palengke with Tita.", "note": "Go is irregular: went." },
+        { "wrong": "Last night we eat lechon at the fiesta.", "right": "Last night we ate lechon at the fiesta.", "alt": "Last night, we ate lechon at the fiesta.", "note": "Last night is the past, so eat becomes ate." },
+        { "wrong": "Did you saw the jeepney accident?", "right": "Did you see the jeepney accident?", "alt": "Did you see the jeepney accident?", "note": "After did, use the base form: see." },
+        { "wrong": "My cousin bringed his guitar to the party.", "right": "My cousin brought his guitar to the party.", "alt": "My cousin brought his guitar to the party.", "note": "Bring is irregular: brought." },
+        { "wrong": "The players drinked all the water.", "right": "The players drank all the water.", "alt": "The players drank all the water.", "note": "Drink is irregular: drank." },
+        { "wrong": "Ana didn't came to class on Monday.", "right": "Ana didn't come to class on Monday.", "alt": "Ana did not come to class on Monday.", "note": "After didn't, use the base form: come." }
+      ] },
+    { "id": "fix-mc", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version of this sentence: \"{wrong}\"",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "Last week, Nico writed a song for his band.", "right": "Last week, Nico wrote a song for his band.", "w1": "Last week, Nico wroted a song for his band.", "m1": "double-past", "w2": "Last week, Nico write a song for his band.", "m2": "present-in-past", "note": "Write is irregular: wrote." },
+        { "wrong": "We didn't ate breakfast this morning.", "right": "We didn't eat breakfast this morning.", "w1": "We didn't eated breakfast this morning.", "m1": "regularized-ed", "w2": "We did not ate breakfast this morning.", "m2": "did-plus-past", "note": "After didn't, use the base form: eat." },
+        { "wrong": "Yesterday, Bea buy a load card at the sari-sari store.", "right": "Yesterday, Bea bought a load card at the sari-sari store.", "w1": "Yesterday, Bea brought a load card at the sari-sari store.", "m1": "bought-brought", "w2": "Yesterday, Bea buyed a load card at the sari-sari store.", "m2": "regularized-ed", "note": "Yesterday is the past, and buy becomes bought." },
+        { "wrong": "The dog catched the ball in the air.", "right": "The dog caught the ball in the air.", "w1": "The dog catch the ball in the air.", "m1": "present-in-past", "w2": "The dog caughted the ball in the air.", "m2": "double-past", "note": "Catch is irregular: caught." },
+        { "wrong": "Lolo maked a kite for the kids last summer.", "right": "Lolo made a kite for the kids last summer.", "w1": "Lolo make a kite for the kids last summer.", "m1": "present-in-past", "w2": "Lolo maded a kite for the kids last summer.", "m2": "double-past", "note": "Make is irregular: made." }
+      ] },
+    { "id": "fill-type", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the past form of the verb in brackets: \"{a} ___ ({base}) {b}\"",
+      "accept": ["{past}"], "wrongs": [ { "t": "{ed}", "m": "regularized-ed" }, { "t": "{base}", "m": "present-in-past" } ],
+      "why": "The verb {base} is irregular. Its past form is {past}.",
+      "vars": [
+        { "a": "Yesterday, Bea", "base": "write", "b": "a letter to her mother in Qatar.", "past": "wrote", "ed": "writed" },
+        { "a": "Last Friday, the class", "base": "go", "b": "on a field trip to Samal.", "past": "went", "ed": "goed" },
+        { "a": "This morning, I", "base": "eat", "b": "two pandesal with coffee.", "past": "ate", "ed": "eated" },
+        { "a": "Last night, Carlo", "base": "see", "b": "a shooting star from the roof.", "past": "saw", "ed": "seed" },
+        { "a": "Last year, my sister", "base": "get", "b": "a scholarship.", "past": "got", "ed": "getted" },
+        { "a": "Yesterday, the tricycle driver", "base": "say", "b": "the fare was twenty pesos.", "past": "said", "ed": "sayed" },
+        { "a": "During the storm, the kids", "base": "run", "b": "into the barangay hall.", "past": "ran", "ed": "runned" }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is correct?",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "right": "Kuya bought a phone online and brought it to school.", "w1": "Kuya brought a phone online and bought it to school.", "m1": "bought-brought", "w2": "Kuya buyed a phone online and bringed it to school.", "m2": "regularized-ed", "note": "He paid for it (bought) and then carried it (brought)." },
+        { "right": "Did the twins come to your party last Saturday?", "w1": "Did the twins came to your party last Saturday?", "m1": "did-plus-past", "w2": "Did the twins comed to your party last Saturday?", "m2": "regularized-ed", "note": "After did, use the base form: come." },
+        { "right": "Last night, Mika took a photo and sent it to the group chat.", "w1": "Last night, Mika take a photo and send it to the group chat.", "m1": "present-in-past", "w2": "Last night, Mika taked a photo and sended it to the group chat.", "m2": "regularized-ed", "note": "Take becomes took, and send becomes sent." },
+        { "right": "When the rain came, the vendors ran to the waiting shed.", "w1": "When the rain comed, the vendors runned to the waiting shed.", "m1": "regularized-ed", "w2": "When the rain came, the vendors ranned to the waiting shed.", "m2": "double-past", "note": "Come becomes came, and run becomes ran." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Two verbs are wrong. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "Yesterday Jomar catched a cold because he swimmed in the rain.", "right": "Yesterday Jomar caught a cold because he swam in the rain.", "alt": "Yesterday, Jomar caught a cold because he swam in the rain.", "note": "Catch becomes caught, and swim becomes swam." },
+        { "wrong": "Last night my tita brought pizza at the mall and bring it home.", "right": "Last night my tita bought pizza at the mall and brought it home.", "alt": "Last night, my tita bought pizza at the mall and brought it home.", "note": "She paid for it (bought) and carried it home (brought)." },
+        { "wrong": "Lyka didn't went to the party because she feeled sick.", "right": "Lyka didn't go to the party because she felt sick.", "alt": "Lyka did not go to the party because she felt sick.", "note": "After didn't, use go. Feel becomes felt." }
+      ] }
+  ]
+}

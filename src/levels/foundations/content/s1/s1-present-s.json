@@ -1,0 +1,197 @@
+{
+  "id": "s1-present-s",
+  "stage": 1,
+  "order": 3,
+  "title": "Verbs with he, she, it",
+  "deped": "Grade 3: subject-verb agreement in the simple present",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Early Shift",
+    "text": "Every Saturday, Kuya Ben opens the bakery at five. He turns on the oven and mixes the dough.\nHis sister Joy helps him. She counts the coins and writes the orders in a notebook. Their dog, Bantay, sleeps by the door. It barks when a tricycle stops outside.\nAt six, the line gets long. Joy smiles at every customer. Ben works fast, but he never drops a tray.\nThe neighbors love the pandesal. They come back every morning, and they always ask for more.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What does Joy do at the bakery?", "choices": [
+        { "t": "She counts the coins and writes the orders.", "ok": true },
+        { "t": "She mixes the dough and turns on the oven.", "m": "story-detail" },
+        { "t": "She drives a tricycle to the market.", "m": "story-detail" } ],
+        "why": "The story says Joy counts the coins and writes the orders in a notebook." },
+      { "kind": "read", "type": "mc", "prompt": "Why do the neighbors come back every morning?", "choices": [
+        { "t": "They love the pandesal.", "ok": true },
+        { "t": "Bantay barks at them.", "m": "story-detail" },
+        { "t": "The bakery opens at noon.", "m": "story-detail" } ],
+        "why": "The neighbors love the pandesal, so they come back and ask for more." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Ben ___ fast, but he never drops a tray.\"", "choices": [
+        { "t": "works", "ok": true }, { "t": "work", "m": "base-form" }, { "t": "working", "m": "ing-alone" } ],
+        "why": "Ben is one person (he), so the verb takes -s: works." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"The neighbors love the pandesal. They ___ back every morning.\"", "choices": [
+        { "t": "come", "ok": true }, { "t": "comes", "m": "s-on-plural" }, { "t": "coming", "m": "ing-alone" } ],
+        "why": "They means more than one person, so the verb has no -s: come." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the verb that goes with \"It\".", "text": "It barks when a tricycle stops outside.", "answer": "barks",
+        "wrongs": [ { "t": "tricycle", "m": "not-a-verb" }, { "t": "stops", "m": "wrong-subject" } ],
+        "why": "\"Barks\" tells what it (Bantay) does. \"Stops\" goes with \"a tricycle\"." }
+    ]
+  },
+  "lesson": {
+    "rule": "When the subject is one person or thing (he, she, it, Ben, the dog), the verb in the present tense ends in -s or -es. When the subject is I, you, we, they or more than one, the verb has no -s.",
+    "filipino": "Kapag isang tao o bagay ang simuno (he, she, it, Ben), lagyan ng -s o -es ang pandiwa. Kapag I, you, we, they o marami, walang -s.",
+    "examples": [
+      "Kuya Ben *opens* the bakery at five.",
+      "She *counts* the coins.",
+      "Bantay *sleeps* by the door.",
+      "The neighbors *love* the pandesal."
+    ],
+    "pair": { "right": "She counts the coins.", "wrong": "She count the coins.", "note": "She is one person, so count needs -s." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "My brother ___ rice every night.", "choices": [
+        { "t": "cooks", "ok": true }, { "t": "cook", "m": "base-form" } ],
+        "why": "My brother is one person, so the verb takes -s: cooks." },
+      { "kind": "choose", "type": "mc", "prompt": "My friends ___ basketball after class.", "choices": [
+        { "t": "play", "ok": true }, { "t": "plays", "m": "s-on-plural" } ],
+        "why": "My friends means more than one, so the verb has no -s: play." }
+    ]
+  },
+  "mistakes": {
+    "base-form": { "say": "Look at the subject. It is one person or thing, so the verb needs -s or -es.", "stage": 0 },
+    "s-on-plural": { "say": "Look at the subject. It is more than one (or I, you, we, they), so the verb has no -s.", "stage": 1 },
+    "ing-alone": { "say": "A verb with -ing needs is, am or are before it. For things that happen every day, use the simple form.", "stage": 0 },
+    "es-spelling": { "say": "Verbs that end in s, sh, ch, x or o take -es (watches, goes). Verbs that end in a consonant + y change y to -ies (studies).", "stage": 1 },
+    "not-a-verb": { "say": "A verb is the action word: what someone or something does.", "stage": 0 },
+    "wrong-subject": { "say": "Find the subject first, then the verb that belongs to it.", "stage": 1 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s} {v} {rest}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{s} is one person or thing, so \"{v}\" with -s is right.",
+      "vars": [
+        { "s": "My lola", "v": "watches", "rest": "teleserye every night." },
+        { "s": "Carlo", "v": "sells", "rest": "fishball near the school gate." },
+        { "s": "The jeepney", "v": "leaves", "rest": "at six in the morning." },
+        { "s": "She", "v": "studies", "rest": "in the library after class." },
+        { "s": "Our coach", "v": "blows", "rest": "the whistle very loud." },
+        { "s": "He", "v": "fixes", "rest": "phones in the mall." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s} {v} {rest}\"",
+      "choices": [ { "t": "Right", "m": "base-form" }, { "t": "Wrong", "ok": true } ],
+      "why": "{s} is one person or thing, so the verb needs -s: {fix}.",
+      "vars": [
+        { "s": "My sister", "v": "dance", "rest": "with the crew every Friday.", "fix": "dances" },
+        { "s": "Jomar", "v": "drive", "rest": "a tricycle after school.", "fix": "drives" },
+        { "s": "The baby", "v": "cry", "rest": "when the karaoke starts.", "fix": "cries" },
+        { "s": "He", "v": "wash", "rest": "the dishes after dinner.", "fix": "washes" },
+        { "s": "Our teacher", "v": "check", "rest": "our notebooks on Monday.", "fix": "checks" },
+        { "s": "It", "v": "rain", "rest": "a lot in July.", "fix": "rains" }
+      ] },
+    { "id": "spot-plural", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s} {v} {rest}\"",
+      "choices": [ { "t": "Right", "m": "s-on-plural" }, { "t": "Wrong", "ok": true } ],
+      "why": "{s} is more than one, so the verb has no -s: {fix}.",
+      "vars": [
+        { "s": "The players", "v": "runs", "rest": "around the court twice.", "fix": "run" },
+        { "s": "My cousins", "v": "lives", "rest": "in Cebu.", "fix": "live" },
+        { "s": "They", "v": "eats", "rest": "lunch under the mango tree.", "fix": "eat" },
+        { "s": "We", "v": "walks", "rest": "home together.", "fix": "walk" },
+        { "s": "The girls", "v": "practices", "rest": "the dance every day.", "fix": "practice" }
+      ] },
+    { "id": "part-verb", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the verb that goes with \"{s}\".",
+      "text": "{s} {v} {rest}", "answer": "{v}",
+      "wrongs": [ { "t": "{noun}", "m": "not-a-verb" } ],
+      "why": "\"{v}\" is the action {s} does. It has -s because {s} is one person or thing.",
+      "vars": [
+        { "s": "Mika", "v": "plays", "rest": "the guitar at church.", "noun": "guitar" },
+        { "s": "Lolo", "v": "feeds", "rest": "the chickens at dawn.", "noun": "chickens" },
+        { "s": "Kuya", "v": "carries", "rest": "the water from the well.", "noun": "water" },
+        { "s": "The vendor", "v": "shouts", "rest": "the prices in the market.", "noun": "prices" },
+        { "s": "She", "v": "writes", "rest": "songs in her notebook.", "noun": "songs" }
+      ] },
+    { "id": "choose-one", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{base}", "m": "base-form" }, { "t": "{ing}", "m": "ing-alone" } ],
+      "why": "{s} is one person or thing, so the verb takes -s: {v}.",
+      "vars": [
+        { "s": "My tita", "rest": "in a call center at night.", "v": "works", "base": "work", "ing": "working" },
+        { "s": "Ella", "rest": "her homework before dinner.", "v": "finishes", "base": "finish", "ing": "finishing" },
+        { "s": "The bus", "rest": "at the corner every hour.", "v": "stops", "base": "stop", "ing": "stopping" },
+        { "s": "He", "rest": "to school by jeepney.", "v": "goes", "base": "go", "ing": "going" },
+        { "s": "Our dog", "rest": "at strangers.", "v": "barks", "base": "bark", "ing": "barking" },
+        { "s": "Ate Liza", "rest": "English to kids on weekends.", "v": "teaches", "base": "teach", "ing": "teaching" }
+      ] },
+    { "id": "choose-many", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{vs}", "m": "s-on-plural" }, { "t": "{ing}", "m": "ing-alone" } ],
+      "why": "{s} is more than one (or I, you, we, they), so the verb has no -s: {v}.",
+      "vars": [
+        { "s": "My classmates", "rest": "TikTok dances at recess.", "v": "make", "vs": "makes", "ing": "making" },
+        { "s": "We", "rest": "the plants every morning.", "v": "water", "vs": "waters", "ing": "watering" },
+        { "s": "The boys", "rest": "on the bench after practice.", "v": "rest", "vs": "rests", "ing": "resting" },
+        { "s": "I", "rest": "my lola on Sundays.", "v": "visit", "vs": "visits", "ing": "visiting" },
+        { "s": "You", "rest": "very fast in the race.", "v": "run", "vs": "runs", "ing": "running" }
+      ] },
+    { "id": "why-agree", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "wrong-subject" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "The girl", "rest": "rice cakes in the plaza.", "a": "sells", "b": "sell", "bm": "base-form", "reason": "The girl is one person.", "wrongreason": "Rice cakes are more than one." },
+        { "s": "The girls", "rest": "rice cakes in the plaza.", "a": "sell", "b": "sells", "bm": "s-on-plural", "reason": "The girls are more than one.", "wrongreason": "The plaza is one place." },
+        { "s": "My dog", "rest": "the neighbors' cats.", "a": "chases", "b": "chase", "bm": "base-form", "reason": "My dog is one animal.", "wrongreason": "The cats are more than one." },
+        { "s": "Our neighbors", "rest": "a sari-sari store.", "a": "own", "b": "owns", "bm": "s-on-plural", "reason": "Our neighbors are more than one.", "wrongreason": "A store is one thing." }
+      ] },
+    { "id": "fill-base", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the right form of the verb in brackets: \"{s} ___ ({base}) {rest}\"",
+      "accept": ["{v}"], "wrongs": [ { "t": "{base}", "m": "{bm}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Nico", "base": "fix", "rest": "bikes in his garage.", "v": "fixes", "bm": "base-form", "note": "Nico is one person, and fix ends in x, so add -es: fixes." },
+        { "s": "My mother", "base": "cook", "rest": "adobo on Sundays.", "v": "cooks", "bm": "base-form", "note": "My mother is one person, so add -s: cooks." },
+        { "s": "The twins", "base": "sing", "rest": "in the church choir.", "v": "sing", "bm": "s-on-plural", "note": "The twins are two people, so no -s: sing." },
+        { "s": "He", "base": "study", "rest": "for the quiz at night.", "v": "studies", "bm": "base-form", "note": "He is one person; study ends in consonant + y, so it becomes studies." },
+        { "s": "The rooster", "base": "crow", "rest": "at four in the morning.", "v": "crows", "bm": "base-form", "note": "The rooster is one animal, so add -s: crows." },
+        { "s": "They", "base": "ride", "rest": "a jeepney to the city.", "v": "ride", "bm": "s-on-plural", "note": "They means more than one, so no -s: ride." }
+      ] },
+    { "id": "fix-sentence", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the verb. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "My brother play mobile games all night.", "right": "My brother plays mobile games all night.", "note": "My brother is one person: plays." },
+        { "wrong": "The kids plays in the rain.", "right": "The kids play in the rain.", "note": "The kids are more than one: play." },
+        { "wrong": "She watch the news at six.", "right": "She watches the news at six.", "note": "She is one person, and watch ends in ch: watches." },
+        { "wrong": "Our cat sleep on the roof.", "right": "Our cat sleeps on the roof.", "note": "Our cat is one animal: sleeps." },
+        { "wrong": "We sells banana cue after school.", "right": "We sell banana cue after school.", "note": "We means more than one: sell." }
+      ] },
+    { "id": "order-s", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Who comes first, then the verb with -s, then the rest: \"{a} {b} {c} {d}\".",
+      "vars": [
+        { "a": "Lola", "b": "waters", "c": "her", "d": "plants." },
+        { "a": "The tricycle", "b": "waits", "c": "near", "d": "the gate." },
+        { "a": "My friend", "b": "draws", "c": "anime", "d": "characters." },
+        { "a": "He", "b": "brushes", "c": "his teeth", "d": "twice a day." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Every morning, the vendor", "rest": "taho on our street.", "v": "sells", "w1": "sell", "m1": "base-form", "w2": "selling", "m2": "ing-alone", "note": "The vendor is one person: sells." },
+        { "s": "Ana and her mother", "rest": "kakanin for the fiesta.", "v": "cook", "w1": "cooks", "m1": "s-on-plural", "w2": "cooking", "m2": "ing-alone", "note": "Ana and her mother are two people: cook." },
+        { "s": "The coach", "rest": "the team after every game.", "v": "teaches", "w1": "teachs", "m1": "es-spelling", "w2": "teach", "m2": "base-form", "note": "The coach is one person, and teach ends in ch: teaches." },
+        { "s": "My little brother", "rest": "when he loses a game.", "v": "cries", "w1": "crys", "m1": "es-spelling", "w2": "cry", "m2": "base-form", "note": "My little brother is one person; cry becomes cries." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the verb. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "The barangay captain visit our school every June.", "right": "The barangay captain visits our school every June.", "note": "The captain is one person: visits." },
+        { "wrong": "My friends always shares their baon.", "right": "My friends always share their baon.", "note": "My friends are more than one: share." }
+      ] }
+  ]
+}

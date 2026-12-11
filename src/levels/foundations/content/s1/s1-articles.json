@@ -1,0 +1,215 @@
+{
+  "id": "s1-articles",
+  "stage": 1,
+  "order": 1,
+  "title": "a, an, the",
+  "deped": "Grade 3: use the articles a, an and the correctly",
+  "status": "ai-draft",
+  "story": {
+    "title": "Lyka's Milk Tea Stall",
+    "text": "Lyka has a dream: her own milk tea stall at the fiesta.\nHer tita gives her an old table and an umbrella. Kuya Nico paints the sign for her.\nOn fiesta day, the plaza is full of people. A student in a uniform buys her first cup. Then Lola Ising comes. She waits for an hour, but she smiles. \"The milk tea is worth it,\" she says.\nAt night, Lyka counts her money. Now she can buy a new blender. Next fiesta, her stall will be bigger.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What does Lyka's tita give her?", "choices": [
+        { "t": "An old table and an umbrella.", "ok": true },
+        { "t": "A new blender and a sign.", "m": "story-detail" },
+        { "t": "A cup of milk tea.", "m": "story-detail" } ],
+        "why": "The story says her tita gives her an old table and an umbrella." },
+      { "kind": "read", "type": "mc", "prompt": "Why does Lola Ising smile after waiting so long?", "choices": [
+        { "t": "She thinks the milk tea is worth it.", "ok": true },
+        { "t": "She buys the first cup.", "m": "story-detail" },
+        { "t": "She paints the sign for Lyka.", "m": "story-detail" } ],
+        "why": "Lola Ising says, \"The milk tea is worth it.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Her tita gives her ___ old table and an umbrella.\"", "choices": [
+        { "t": "an", "ok": true }, { "t": "a", "m": "a-before-vowel" } ],
+        "why": "Old starts with a vowel sound, so we use an: an old table." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"A student in ___ uniform buys her first cup.\"", "choices": [
+        { "t": "a", "ok": true }, { "t": "an", "m": "sound-not-letter" } ],
+        "why": "Uniform starts with a \"yu\" sound, a consonant sound, so we use a: a uniform." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"She waits for ___ hour, but she smiles.\"", "choices": [
+        { "t": "an", "ok": true }, { "t": "a", "m": "sound-not-letter" } ],
+        "why": "The h in hour is silent, so hour starts with a vowel sound: an hour." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use a before a word that starts with a consonant sound (a bike, a uniform). Use an before a word that starts with a vowel sound (an egg, an hour). Use the when we already know which one, or when there is only one (the sun).",
+    "filipino": "Gamitin ang a kung katinig ang unang tunog ng salita (a bike), at an kung patinig ang unang tunog (an egg, an hour). Gamitin ang the kung alam na natin kung alin, o iisa lang ito (the sun).",
+    "examples": [
+      "Her tita gives her *an* old table and *an* umbrella.",
+      "*A* student in *a* uniform buys her first cup.",
+      "She waits for *an* hour, but she smiles.",
+      "*The* milk tea is worth it."
+    ],
+    "pair": { "right": "Nico ate an apple.", "wrong": "Nico ate a apple.", "note": "Apple starts with a vowel sound, so use an." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Mika ate ___ egg for breakfast.", "choices": [
+        { "t": "an", "ok": true }, { "t": "a", "m": "a-before-vowel" } ],
+        "why": "Egg starts with a vowel sound, so we use an: an egg." },
+      { "kind": "choose", "type": "mc", "prompt": "Lolo has ___ cat named Muning.", "choices": [
+        { "t": "a", "ok": true }, { "t": "an", "m": "an-before-consonant" } ],
+        "why": "Cat starts with a consonant sound, so we use a: a cat." }
+    ]
+  },
+  "mistakes": {
+    "a-before-vowel": { "say": "Look at the first sound of the next word. It is a vowel sound (a, e, i, o, u), so use an.", "stage": 0 },
+    "an-before-consonant": { "say": "Look at the first sound of the next word. It is a consonant sound, so use a.", "stage": 1 },
+    "sound-not-letter": { "say": "Listen to the first sound, not the first letter. Hour starts with an \"ow\" sound (an hour). Uniform starts with a \"yu\" sound (a uniform).", "stage": 1 },
+    "missing-article": { "say": "Look at the noun. It is one thing, so it needs a word before it: a, an or the (a bike, not bike).", "stage": 0 },
+    "a-for-known": { "say": "Look: we already know which one, or there is only one. Use the.", "stage": 1 },
+    "the-for-new": { "say": "Look: this is the first time we hear about it, and it is one of many. Use a or an.", "stage": 1 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Jomar bought an umbrella at the palengke.", "note": "Umbrella starts with a vowel sound, so an umbrella is right." },
+        { "s": "My tita works in a hospital in Dubai.", "note": "Hospital starts with a consonant sound (h), so a hospital is right." },
+        { "s": "Bea waited an hour for the jeepney.", "note": "The h in hour is silent, so an hour is right." },
+        { "s": "Carlo wears a uniform to his part-time job.", "note": "Uniform starts with a \"yu\" sound, a consonant sound, so a uniform is right." },
+        { "s": "Lola gave me an orange and a banana.", "note": "Orange starts with a vowel sound (an); banana starts with a consonant sound (a)." },
+        { "s": "The sun is very hot at noon.", "note": "There is only one sun, so we use the." },
+        { "s": "Mika has a new phone. The phone has a pink case.", "note": "We first meet the phone with a. Then we know which phone, so we use the." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Nico ate a apple during recess.", "m": "a-before-vowel", "note": "Apple starts with a vowel sound, so it should be an apple." },
+        { "s": "Jomar has bike for his delivery job.", "m": "missing-article", "note": "Bike is one thing, so it needs a: Jomar has a bike." },
+        { "s": "My kuya is a engineer in Qatar.", "m": "a-before-vowel", "note": "Engineer starts with a vowel sound, so it should be an engineer." },
+        { "s": "Lyka waited a hour for her turn.", "m": "sound-not-letter", "note": "The h in hour is silent, so it should be an hour." },
+        { "s": "Every player gets an uniform for the league.", "m": "sound-not-letter", "note": "Uniform starts with a \"yu\" sound, so it should be a uniform." },
+        { "s": "Mika bought an new phone case.", "m": "an-before-consonant", "note": "New starts with a consonant sound, so it should be a new phone case." },
+        { "s": "Carlo found a wallet. A wallet had no ID inside.", "m": "a-for-known", "note": "We already know which wallet, so the second one should be the wallet." }
+      ] },
+    { "id": "part-an", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that \"an\" goes with.",
+      "text": "{text}", "answer": "{ans}",
+      "wrongs": [ { "t": "{w}", "m": "{wm}" } ],
+      "why": "\"{ans}\" starts with a vowel sound, so it takes an. \"{w}\" takes a.",
+      "vars": [
+        { "text": "Nico ate an egg and a banana for breakfast.", "ans": "egg", "w": "banana", "wm": "an-before-consonant" },
+        { "text": "Bea waited an hour for a tricycle.", "ans": "hour", "w": "tricycle", "wm": "an-before-consonant" },
+        { "text": "Kuya wore a uniform and an old cap.", "ans": "old", "w": "uniform", "wm": "sound-not-letter" },
+        { "text": "Lolo planted an avocado tree near a well.", "ans": "avocado", "w": "well", "wm": "an-before-consonant" },
+        { "text": "Tita sells a mango shake and an iced coffee.", "ans": "iced", "w": "mango", "wm": "an-before-consonant" }
+      ] },
+    { "id": "part-the", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that shows we already know which one.",
+      "text": "{text}", "answer": "The",
+      "wrongs": [ { "t": "a", "m": "a-for-known" } ],
+      "why": "We first meet the {n} with a. Now we know which {n}, so we use the.",
+      "vars": [
+        { "text": "Bea found a puppy. The puppy was wet and hungry.", "n": "puppy" },
+        { "text": "Lolo bought a radio. The radio plays old songs.", "n": "radio" },
+        { "text": "Mika joined a dance crew. The crew practices every night.", "n": "crew" },
+        { "text": "Carlo ordered a pizza. The pizza came late.", "n": "pizza" },
+        { "text": "Tita Rose has a sari-sari store. The store opens at six.", "n": "store" }
+      ] },
+    { "id": "choose-a-an", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Ate Liza works as ___ nurse in Saudi Arabia.", "ok": "a", "bad": "an", "m": "an-before-consonant", "note": "Nurse starts with a consonant sound, so we use a." },
+        { "s": "Jomar wants to be ___ engineer someday.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Engineer starts with a vowel sound, so we use an." },
+        { "s": "The basketball game lasted ___ hour.", "ok": "an", "bad": "a", "m": "sound-not-letter", "note": "The h in hour is silent, so we use an." },
+        { "s": "Lyka got ___ email from her adviser.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Email starts with a vowel sound, so we use an." },
+        { "s": "Carlo needs ___ uniform for his new job.", "ok": "a", "bad": "an", "m": "sound-not-letter", "note": "Uniform starts with a \"yu\" sound, a consonant sound, so we use a." },
+        { "s": "Mika bought ___ ice candy after practice.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Ice starts with a vowel sound, so we use an." },
+        { "s": "Nico rides ___ motorcycle to work.", "ok": "a", "bad": "an", "m": "an-before-consonant", "note": "Motorcycle starts with a consonant sound, so we use a." },
+        { "s": "Bea's lola is ___ honest woman.", "ok": "an", "bad": "a", "m": "sound-not-letter", "note": "The h in honest is silent, so we use an." }
+      ] },
+    { "id": "choose-the", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "I bought a shirt and a cap. ___ shirt is too big.", "ok": "The", "bad": "A", "m": "a-for-known", "note": "We already know which shirt, so we use the." },
+        { "s": "Look at ___ moon tonight! It is so bright.", "ok": "the", "bad": "a", "m": "a-for-known", "note": "There is only one moon, so we use the." },
+        { "s": "Jomar has ___ new phone. He got it for his birthday.", "ok": "a", "bad": "the", "m": "the-for-new", "note": "This is the first time we hear about the phone, so we use a." },
+        { "s": "My tita sent me a box from Dubai. ___ box was full of chocolates.", "ok": "The", "bad": "A", "m": "a-for-known", "note": "We already know which box, so we use the." },
+        { "s": "Lyka wants ___ puppy for Christmas. Any puppy is fine.", "ok": "a", "bad": "the", "m": "the-for-new", "note": "Any puppy is fine, so it is one of many: a puppy." },
+        { "s": "Carlo is ___ best player on our team.", "ok": "the", "bad": "a", "m": "a-for-known", "note": "There is only one best player, so we use the." },
+        { "s": "Our barangay has ___ new basketball court.", "ok": "a", "bad": "the", "m": "the-for-new", "note": "This is the first time we hear about the court, so we use a." }
+      ] },
+    { "id": "fill-bank", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Fill the gap. Word box: a, an, the. \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "There is ___ ant on your arm!", "ok": "an", "w1": "a", "m1": "a-before-vowel", "w2": "the", "m2": "the-for-new", "note": "Ant starts with a vowel sound, and it is one of many ants: an ant." },
+        { "s": "There is ___ jeepney outside the school.", "ok": "a", "w1": "an", "m1": "an-before-consonant", "w2": "the", "m2": "the-for-new", "note": "Jeepney starts with a consonant sound, and we hear about it for the first time: a jeepney." },
+        { "s": "Look at ___ sky. It is so orange!", "ok": "the", "w1": "a", "m1": "a-for-known", "w2": "an", "m2": "a-for-known", "note": "There is only one sky, so we use the." },
+        { "s": "I want to be ___ artist someday.", "ok": "an", "w1": "a", "m1": "a-before-vowel", "w2": "the", "m2": "the-for-new", "note": "Artist starts with a vowel sound, and it is one of many artists: an artist." },
+        { "s": "There was ___ hour left before the show.", "ok": "an", "w1": "a", "m1": "sound-not-letter", "w2": "the", "m2": "the-for-new", "note": "The h in hour is silent, so we use an." },
+        { "s": "Mika is ___ tallest girl in our class.", "ok": "the", "w1": "a", "m1": "a-for-known", "w2": "an", "m2": "a-for-known", "note": "Only one girl can be the tallest, so we use the." },
+        { "s": "There is ___ new student in our class.", "ok": "a", "w1": "an", "m1": "an-before-consonant", "w2": "the", "m2": "the-for-new", "note": "New starts with a consonant sound, and we hear about the student for the first time: a." },
+        { "s": "Bea got a text and a call. ___ text was from her mom.", "ok": "The", "w1": "A", "m1": "a-for-known", "w2": "An", "m2": "a-for-known", "note": "We already know which text, so we use the." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type a or an: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lolo wakes up ___ hour before sunrise.", "ok": "an", "bad": "a", "m": "sound-not-letter", "note": "The h in hour is silent, so we use an." },
+        { "s": "Bea is saving money for ___ laptop.", "ok": "a", "bad": "an", "m": "an-before-consonant", "note": "Laptop starts with a consonant sound, so we use a." },
+        { "s": "Jomar brought ___ egg sandwich for baon.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Egg starts with a vowel sound, so we use an." },
+        { "s": "My cousin is ___ OFW in Hong Kong.", "ok": "an", "bad": "a", "m": "sound-not-letter", "note": "We say OFW as \"oh-ef-double-u\", so it starts with a vowel sound: an OFW." },
+        { "s": "Carlo got ___ university scholarship.", "ok": "a", "bad": "an", "m": "sound-not-letter", "note": "University starts with a \"yu\" sound, a consonant sound, so we use a." },
+        { "s": "Tita opened ___ online shop.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Online starts with a vowel sound, so we use an." },
+        { "s": "Nico found ___ empty bottle near the court.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Empty starts with a vowel sound, so we use an." },
+        { "s": "We need ___ umbrella today because it is raining.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Umbrella starts with a vowel sound, so we use an." }
+      ] },
+    { "id": "order-art", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "{note}",
+      "vars": [
+        { "a": "Mika", "b": "ate", "c": "an", "d": "orange.", "note": "An goes right before orange, a word with a vowel sound: \"Mika ate an orange.\"" },
+        { "a": "Kuya", "b": "drives", "c": "a", "d": "tricycle.", "note": "A goes right before tricycle, a word with a consonant sound: \"Kuya drives a tricycle.\"" },
+        { "a": "We", "b": "waited", "c": "an", "d": "hour.", "note": "An goes right before hour because the h is silent: \"We waited an hour.\"" },
+        { "a": "Bea", "b": "wears", "c": "a", "d": "uniform to work.", "note": "A goes right before uniform because it starts with a \"yu\" sound: \"Bea wears a uniform to work.\"" },
+        { "a": "The", "b": "phone", "c": "is", "d": "on the table.", "note": "The article comes before its noun: \"The phone is on the table.\"" },
+        { "a": "Tita", "b": "bought", "c": "an", "d": "old sewing machine.", "note": "An goes before old, a word with a vowel sound: \"Tita bought an old sewing machine.\"" }
+      ] },
+    { "id": "why-art", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{m}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Jomar waited ___ hour for his order.", "ok": "an", "bad": "a", "m": "sound-not-letter", "reason": "The h in hour is silent, so hour starts with a vowel sound.", "wrongreason": "Hour starts with the letter h, a consonant." },
+        { "s": "Carlo needs ___ uniform for the fiesta parade.", "ok": "a", "bad": "an", "m": "sound-not-letter", "reason": "Uniform starts with a \"yu\" sound, a consonant sound.", "wrongreason": "Uniform starts with the letter u, a vowel." },
+        { "s": "I have a red bag and a blue bag. ___ red bag is new.", "ok": "The", "bad": "A", "m": "a-for-known", "reason": "We already know which bag: the red one.", "wrongreason": "Red starts with a consonant sound, so use a." },
+        { "s": "Lyka wants to be ___ actress.", "ok": "an", "bad": "a", "m": "a-before-vowel", "reason": "Actress starts with a vowel sound.", "wrongreason": "Actress is a job, and every job takes a." },
+        { "s": "There is ___ new milk tea shop near the plaza.", "ok": "a", "bad": "the", "m": "the-for-new", "reason": "We hear about this shop for the first time.", "wrongreason": "We already know which shop." },
+        { "s": "Look at ___ moon! It is full tonight.", "ok": "the", "bad": "a", "m": "a-for-known", "reason": "There is only one moon.", "wrongreason": "Moon starts with a consonant sound, so use a." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Jomar sent me ___ video. ___ video was so funny.", "ok": "a / The", "w1": "the / A", "m1": "the-for-new", "w2": "an / The", "m2": "an-before-consonant", "note": "First we hear about a video. Then we know which video: the video." },
+        { "s": "Nico is ___ only boy in the dance crew.", "ok": "the", "w1": "a", "m1": "a-for-known", "w2": "an", "m2": "a-for-known", "note": "Only one boy in the crew fits, so we use the: the only boy." },
+        { "s": "My tita works for ___ European company.", "ok": "a", "w1": "an", "m1": "sound-not-letter", "w2": "the", "m2": "the-for-new", "note": "European starts with a \"yu\" sound, a consonant sound, so we use a." },
+        { "s": "Carlo got ___ A in English.", "ok": "an", "w1": "a", "m1": "sound-not-letter", "w2": "the", "m2": "the-for-new", "note": "We say the letter A as \"ay\", a vowel sound, so we use an." },
+        { "s": "My lolo is ___ honorable man in our barangay.", "ok": "an", "w1": "a", "m1": "sound-not-letter", "w2": "the", "m2": "the-for-new", "note": "The h in honorable is silent, so we use an." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type a, an or the: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "I have ___ idea for our TikTok video.", "ok": "an", "bad": "a", "m": "a-before-vowel", "note": "Idea starts with a vowel sound, and it is one of many ideas: an idea." },
+        { "s": "Lyka saw a cat and a dog. ___ cat was black.", "ok": "the", "bad": "a", "m": "a-for-known", "note": "We already know which cat, so we use the." },
+        { "s": "Mika bought ___ useful bag for school.", "ok": "a", "bad": "an", "m": "sound-not-letter", "note": "Useful starts with a \"yu\" sound, a consonant sound, so we use a." }
+      ] }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "s1-place-prepositions",
+  "stage": 1,
+  "order": 7,
+  "title": "in, on, under",
+  "deped": "Grade 3: use prepositions of place (in, on, under) correctly",
+  "status": "ai-draft",
+  "story": {
+    "title": "Where Is the Music?",
+    "text": "Mika's dance crew practices at eight. At seven, she cannot find her phone, and the music for their dance is in her phone!\nShe looks in her bag. She finds a towel, a fan, and her baon, but no phone. She looks on the table. There is only a plate of pandesal on it. She looks under the bed and sees dust and an old shoe.\nHer little brother Nico points at her pillow. \"Ate, check under your pillow!\" Mika lifts the pillow. The phone is there, with the battery at five percent. She puts the charger in her bag and runs to the jeepney stop.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why does Mika need her phone?", "choices": [
+        { "t": "The music for the dance is in her phone.", "ok": true },
+        { "t": "She wants to call her little brother.", "m": "story-detail" },
+        { "t": "She needs to order pandesal.", "m": "story-detail" } ],
+        "why": "The story says the music for their dance is in her phone." },
+      { "kind": "read", "type": "mc", "prompt": "Where is the phone?", "choices": [
+        { "t": "Under her pillow.", "ok": true },
+        { "t": "On the table, next to the pandesal.", "m": "story-detail" },
+        { "t": "In her bag, under the towel.", "m": "story-detail" } ],
+        "why": "Nico tells her to check under her pillow, and the phone is there." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"She finds a towel, a fan, and her baon\" when she looks ___ her bag.", "choices": [
+        { "t": "in", "ok": true }, { "t": "on", "m": "on-for-in" }, { "t": "at", "m": "at-overuse" } ],
+        "why": "The towel and fan are inside the bag, so we say in her bag." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"There is only a plate of pandesal ___ it.\" (it = the table)", "choices": [
+        { "t": "on", "ok": true }, { "t": "in", "m": "in-for-on" }, { "t": "under", "m": "under-mixup" } ],
+        "why": "The plate is on top of the table, so we say on." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the word that tells where the dust is.", "text": "She looks under the bed and sees dust.", "answer": "under",
+        "wrongs": [ { "t": "bed", "m": "not-a-preposition" } ],
+        "why": "\"Under\" tells where: below the bed. \"Bed\" is a thing, not a place word." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use in when something is inside a thing, like a bag, a box or a room. Use on when something is on top of a thing or touching its surface, like a table, a wall or the floor. Use under when something is below a thing.",
+    "filipino": "Ang Filipino ay may isang salita lang: \"sa\". Sa English, gamitin ang in kapag nasa loob (bag, kahon, kuwarto), on kapag nasa ibabaw o nakadikit (mesa, pader, sahig), at under kapag nasa ilalim.",
+    "examples": [
+      "The music for their dance is *in* her phone.",
+      "There is only a plate of pandesal *on* it.",
+      "She looks *under* the bed.",
+      "She puts the charger *in* her bag."
+    ],
+    "pair": { "right": "The plate is on the table.", "wrong": "The plate is in the table.", "note": "The plate is on top of the table, not inside it, so use on." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "The coins are inside the jar. The coins are ___ the jar.", "choices": [
+        { "t": "in", "ok": true }, { "t": "on", "m": "on-for-in" } ],
+        "why": "The coins are inside the jar, so we say in." },
+      { "kind": "choose", "type": "mc", "prompt": "The dog sleeps below the table. The dog sleeps ___ the table.", "choices": [
+        { "t": "under", "ok": true }, { "t": "on", "m": "under-mixup" } ],
+        "why": "The dog is below the table, so we say under." }
+    ]
+  },
+  "mistakes": {
+    "on-for-in": { "say": "Look at the place. Is the thing inside it (a bag, a box, a room, a pocket)? Then use in.", "stage": 1 },
+    "in-for-on": { "say": "Look at the place. Is the thing on top of it or touching its surface (a table, a wall, the floor)? Then use on.", "stage": 1 },
+    "under-mixup": { "say": "Look for the clue: is the thing below something? Then use under. If it is on top, use on.", "stage": 1 },
+    "at-overuse": { "say": "At is for a point or a spot (at the gate, at school). For inside, on top or below, use in, on or under.", "stage": 1 },
+    "not-a-preposition": { "say": "Find the small word before the place (in, on, under). That word tells where.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "The keys are in the drawer.", "note": "The keys are inside the drawer, so in is right." },
+        { "sent": "There is a K-pop poster on the wall.", "note": "The poster touches the wall, so on is right." },
+        { "sent": "Our cat sleeps under the jeepney.", "note": "The cat is below the jeepney, so under is right." },
+        { "sent": "Lola keeps her money in a tin can.", "note": "The money is inside the can, so in is right." },
+        { "sent": "The rice cooker is on the counter.", "note": "The rice cooker is on top of the counter, so on is right." },
+        { "sent": "The boys rest under the mango tree.", "note": "The boys sit below the branches of the tree, so under is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "The plate of pancit is in the table.", "m": "in-for-on", "note": "The plate is on top of the table, so it should be on the table." },
+        { "sent": "My load card is on my wallet.", "m": "on-for-in", "note": "The card is inside the wallet, so it should be in my wallet." },
+        { "sent": "The fish swim on the water.", "m": "on-for-in", "note": "Fish are inside the water, so it should be in the water." },
+        { "sent": "My phone is at my pocket.", "m": "at-overuse", "note": "The phone is inside the pocket, so it should be in my pocket." },
+        { "sent": "Kuya's shoes are in the floor.", "m": "in-for-on", "note": "The shoes are on the surface of the floor, so it should be on the floor." },
+        { "sent": "We sit on the big umbrella to stay out of the rain.", "m": "under-mixup", "note": "You stay below an umbrella to keep dry, so it should be under the big umbrella." },
+        { "sent": "The soup is at the bowl.", "m": "at-overuse", "note": "The soup is inside the bowl, so it should be in the bowl." }
+      ] },
+    { "id": "part-prep", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that tells where.",
+      "text": "{sent}", "answer": "{p}",
+      "wrongs": [ { "t": "{noun}", "m": "not-a-preposition" } ],
+      "why": "\"{p}\" tells where. {note}",
+      "vars": [
+        { "sent": "Jomar keeps his cards in a small box.", "p": "in", "noun": "box", "note": "The cards are inside the box." },
+        { "sent": "The rooster stands on the roof.", "p": "on", "noun": "roof", "note": "The rooster is on top of the roof." },
+        { "sent": "A tricycle waits under the acacia tree.", "p": "under", "noun": "tree", "note": "The tricycle is below the tree." },
+        { "sent": "Bea writes her name on the board.", "p": "on", "noun": "board", "note": "The name is on the surface of the board." },
+        { "sent": "The puppies sleep under the stairs.", "p": "under", "noun": "stairs", "note": "The puppies are below the stairs." }
+      ] },
+    { "id": "choose-in", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "in", "ok": true }, { "t": "on", "m": "on-for-in" }, { "t": "at", "m": "at-overuse" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "Tita puts the leftover adobo", "b": "the fridge.", "note": "The adobo goes inside the fridge, so we say in." },
+        { "a": "Carlo has fifty pesos", "b": "his pocket.", "note": "The money is inside the pocket, so we say in." },
+        { "a": "The kids swim", "b": "the river every summer.", "note": "They are inside the water of the river, so we say in." },
+        { "a": "There are ten pencils", "b": "the box.", "note": "The pencils are inside the box, so we say in." },
+        { "a": "During hide-and-seek, my little cousin hides", "b": "the closet.", "note": "The closet is the hiding place, and my cousin is inside it, so we say in." },
+        { "a": "Lyka keeps her photos", "b": "an old album.", "note": "The photos are inside the album, so we say in." }
+      ] },
+    { "id": "choose-on", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "on", "ok": true }, { "t": "in", "m": "in-for-on" }, { "t": "at", "m": "at-overuse" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "Mama puts the hot pot", "b": "the table.", "note": "The pot sits on top of the table, so we say on." },
+        { "a": "There is a calendar", "b": "the wall.", "note": "The calendar touches the wall, so we say on." },
+        { "a": "Nico sits", "b": "the floor and plays his game.", "note": "Nico sits on the surface of the floor, so we say on." },
+        { "a": "The birds rest", "b": "the electric wire.", "note": "The birds are on top of the wire, so we say on." },
+        { "a": "Please put your bag", "b": "the chair.", "note": "The bag sits on top of the chair, so we say on." },
+        { "a": "There is a sticker", "b": "my laptop.", "note": "The sticker is on the surface of the laptop, so we say on." }
+      ] },
+    { "id": "choose-under", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "under", "ok": true }, { "t": "on", "m": "under-mixup" }, { "t": "at", "m": "at-overuse" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "The ball rolls", "b": "the car, and Jomar cannot reach it.", "note": "The ball goes below the car, so we say under." },
+        { "a": "The vendors stay", "b": "a big umbrella when it rains.", "note": "They stay below the umbrella, so we say under." },
+        { "a": "A boat passes", "b": "the bridge.", "note": "The boat goes below the bridge, so we say under." },
+        { "a": "The dog naps", "b": "the parked jeepney, where it is shady.", "note": "The shady spot is below the jeepney, so we say under." }
+      ] },
+    { "id": "fill-bank", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "{clue} Word bank: in / on / under. Fill the gap: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{p}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "clue": "The towel is inside the bag.", "a": "The towel is", "b": "the bag.", "p": "in", "w1": "on", "m1": "on-for-in", "w2": "under", "m2": "under-mixup", "note": "Inside means in." },
+        { "clue": "The speaker sits on top of the cabinet.", "a": "The speaker is", "b": "the cabinet.", "p": "on", "w1": "in", "m1": "in-for-on", "w2": "under", "m2": "under-mixup", "note": "On top means on." },
+        { "clue": "The slippers are below the chair.", "a": "The slippers are", "b": "the chair.", "p": "under", "w1": "on", "m1": "under-mixup", "w2": "in", "m2": "on-for-in", "note": "Below means under." },
+        { "clue": "The milk tea is inside the cup.", "a": "The milk tea is", "b": "the cup.", "p": "in", "w1": "on", "m1": "on-for-in", "w2": "under", "m2": "under-mixup", "note": "Inside means in." }
+      ] },
+    { "id": "fill-type", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type in, on or under. Clue: {clue}. \"{a} ___ {b}\"",
+      "accept": ["{p}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "at", "m": "at-overuse" } ],
+      "why": "{note}",
+      "vars": [
+        { "clue": "inside", "a": "Ate keeps her make-up", "b": "a small pouch.", "p": "in", "w1": "on", "m1": "on-for-in", "note": "The make-up is inside the pouch: in." },
+        { "clue": "on top", "a": "The laptop is", "b": "Kuya's desk.", "p": "on", "w1": "in", "m1": "in-for-on", "note": "The laptop sits on top of the desk: on." },
+        { "clue": "below", "a": "The kittens sleep", "b": "the sofa.", "p": "under", "w1": "on", "m1": "under-mixup", "note": "The kittens are below the sofa: under." },
+        { "clue": "inside", "a": "The kids play", "b": "the gym when it rains.", "p": "in", "w1": "on", "m1": "on-for-in", "note": "They are inside the gym: in." },
+        { "clue": "touching the surface", "a": "There is a map", "b": "the classroom wall.", "p": "on", "w1": "in", "m1": "in-for-on", "note": "The map touches the surface of the wall: on." },
+        { "clue": "below", "a": "Mang Tony fixes the pipe", "b": "the sink.", "p": "under", "w1": "in", "m1": "under-mixup", "note": "The pipe is below the sink: under." },
+        { "clue": "on top", "a": "A big bowl of halo-halo is", "b": "the tray.", "p": "on", "w1": "in", "m1": "in-for-on", "note": "The bowl sits on top of the tray: on." }
+      ] },
+    { "id": "order-place", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Who or what, then the verb, then the place word, then the place: \"{a} {b} {c} {d}\".",
+      "vars": [
+        { "a": "The dog", "b": "sleeps", "c": "under", "d": "the bench." },
+        { "a": "Mika", "b": "puts her phone", "c": "in", "d": "her bag." },
+        { "a": "The tray of puto", "b": "is", "c": "on", "d": "the table." },
+        { "a": "My tita", "b": "waits", "c": "under", "d": "the waiting shed." },
+        { "a": "Lolo", "b": "hangs the calendar", "c": "on", "d": "the wall." }
+      ] },
+    { "id": "why-place", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{a} ___ {b}",
+      "choices": [ { "t": "{p}", "ok": true }, { "t": "{w}", "m": "{wm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{rm}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "a": "The ice candy is", "b": "the freezer.", "p": "in", "w": "on", "wm": "on-for-in", "reason": "The ice candy is inside the freezer.", "wrongreason": "The ice candy is on top of the freezer.", "rm": "on-for-in" },
+        { "a": "The ball rolls", "b": "the sofa, and Nico cannot reach it.", "p": "under", "w": "on", "wm": "under-mixup", "reason": "The ball goes below the sofa, so it is hard to reach.", "wrongreason": "The ball is on top of the sofa.", "rm": "under-mixup" },
+        { "a": "There are two cups of coffee", "b": "the table.", "p": "on", "w": "in", "wm": "in-for-on", "reason": "The cups are on top of the table.", "wrongreason": "The cups are inside the table.", "rm": "in-for-on" },
+        { "a": "Jomar's phone is", "b": "his pocket.", "p": "in", "w": "at", "wm": "at-overuse", "reason": "The phone is inside the pocket.", "wrongreason": "A pocket is a point or a spot.", "rm": "at-overuse" }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is correct?",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "right": "The charger is in my bag.", "w1": "The charger is on my bag.", "m1": "on-for-in", "w2": "The charger is at my bag.", "m2": "at-overuse", "note": "The charger is inside the bag: in." },
+        { "right": "There is a picture of Lolo on the wall.", "w1": "There is a picture of Lolo in the wall.", "m1": "in-for-on", "w2": "There is a picture of Lolo at the wall.", "m2": "at-overuse", "note": "The picture touches the wall: on." },
+        { "right": "The dog hides under the table during the storm.", "w1": "The dog hides on the table during the storm.", "m1": "under-mixup", "w2": "The dog hides at the table during the storm.", "m2": "at-overuse", "note": "The dog goes below the table to hide: under." },
+        { "right": "The cat sleeps under the car to stay cool.", "w1": "The cat sleeps on the car to stay cool.", "m1": "under-mixup", "w2": "The cat sleeps at the car to stay cool.", "m2": "at-overuse", "note": "Below the car it is shady and cool, so the cat sleeps under it." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type in, on or under: \"{a} ___ {b}\"",
+      "accept": ["{p}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "at", "m": "at-overuse" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "The tricycle driver parks", "b": "the big acacia tree for shade.", "p": "under", "w1": "on", "m1": "under-mixup", "note": "The branches of the tree are above the tricycle, so it is parked under the tree." },
+        { "a": "Ate Liza writes the price of each item", "b": "a piece of cardboard.", "p": "on", "w1": "in", "m1": "in-for-on", "note": "The writing goes on the surface of the cardboard: on." },
+        { "a": "There is a lizard", "b": "the empty bottle.", "p": "in", "w1": "on", "m1": "on-for-in", "note": "The lizard is inside the bottle: in." }
+      ] }
+  ]
+}

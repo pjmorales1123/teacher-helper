@@ -1,0 +1,239 @@
+{
+  "id": "s0-sentence",
+  "stage": 0,
+  "order": 1,
+  "title": "Sentence or not",
+  "deped": "Grade 2: distinguish sentences from non-sentences",
+  "status": "ai-draft",
+  "story": {
+    "title": "Fiesta Day",
+    "text": "Today is the barangay fiesta. Bea wakes up early. Her lola cooks pancit in a big pan. Kuya Jomar hangs colorful banderitas on the street.\nAt nine, a red jeepney stops near the court. The band jumps out. The drums are loud! Bea and her dance crew perform in the plaza. People clap and cheer.\nAt night, the whole family eats together. Bea is tired but happy.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Who cooks pancit?", "choices": [
+        { "t": "Her lola", "ok": true },
+        { "t": "Kuya Jomar", "m": "story-detail" },
+        { "t": "The band", "m": "story-detail" } ],
+        "why": "The story says: \"Her lola cooks pancit in a big pan.\"" },
+      { "kind": "read", "type": "mc", "prompt": "Where do Bea and her dance crew perform?", "choices": [
+        { "t": "In the plaza", "ok": true },
+        { "t": "On the jeepney", "m": "story-detail" },
+        { "t": "In the kitchen", "m": "story-detail" } ],
+        "why": "The story says: \"Bea and her dance crew perform in the plaza.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "Which of these from the story is a whole sentence?", "choices": [
+        { "t": "A red jeepney stops near the court.", "ok": true },
+        { "t": "A red jeepney.", "m": "no-action" },
+        { "t": "Near the court.", "m": "only-place-time" } ],
+        "why": "\"A red jeepney stops near the court\" tells what (a red jeepney) and what it does (stops)." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the word that tells what Kuya Jomar does.", "text": "Kuya Jomar hangs colorful banderitas on the street.", "answer": "hangs",
+        "wrongs": [ { "t": "banderitas", "m": "wrong-part" }, { "t": "Jomar", "m": "wrong-part" } ],
+        "why": "\"Hangs\" is the action. It tells what Kuya Jomar does." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Bea wakes up early.\" Which part tells WHO?", "choices": [
+        { "t": "Bea", "ok": true },
+        { "t": "wakes up", "m": "wrong-part" },
+        { "t": "early", "m": "wrong-part" } ],
+        "why": "Bea is the person the sentence is about. \"Wakes up\" tells what she does." }
+    ]
+  },
+  "lesson": {
+    "rule": "A sentence tells a whole thought. It tells who or what, and what they do or are. Words like \"the red jeepney\" or \"ran to the store\" are only part of a thought, so they are not sentences.",
+    "filipino": "Ang pangungusap ay buong kaisipan. Sinasabi nito kung sino o ano, at kung ano ang ginagawa o kalagayan nito. Ang \"the red jeepney\" o \"ran to the store\" ay bahagi lang, kaya hindi pa pangungusap.",
+    "examples": [
+      "*Her lola* *cooks* pancit in a big pan.",
+      "*The band* *jumps* out.",
+      "*The drums* *are* loud!",
+      "*Bea* *is* tired but happy."
+    ],
+    "pair": { "right": "The red jeepney stops near the court.", "wrong": "The red jeepney near the court.", "note": "The wrong one names a thing but does not say what the jeepney does. Add the action word: stops." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Which one is a whole sentence?", "choices": [
+        { "t": "Carlo plays basketball.", "ok": true },
+        { "t": "Plays basketball.", "m": "no-who" } ],
+        "why": "\"Carlo plays basketball\" tells who (Carlo) and what he does (plays)." },
+      { "kind": "choose", "type": "mc", "prompt": "Which one is a whole sentence?", "choices": [
+        { "t": "My new phone is pink.", "ok": true },
+        { "t": "My new phone.", "m": "no-action" } ],
+        "why": "\"My new phone is pink\" tells what (my new phone) and what it is (pink)." }
+    ]
+  },
+  "mistakes": {
+    "no-who": { "say": "Look for who or what the sentence is about. These words tell an action, but they do not say who does it.", "stage": 0 },
+    "no-action": { "say": "Look for what the person or thing does or is. These words name someone or something, but they tell nothing about it yet.", "stage": 0 },
+    "only-place-time": { "say": "These words only tell where or when. A sentence also needs who or what, and what they do or are.", "stage": 0 },
+    "wrong-part": { "say": "The who part is the person or thing the sentence is about. The doing part is the action word that tells what they do.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-yes", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? This is a whole sentence: \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "It tells who or what ({who}) and what they do or are ({does}).",
+      "vars": [
+        { "x": "Mika sells banana cue after class.", "who": "Mika", "does": "sells" },
+        { "x": "My tita works in Dubai.", "who": "my tita", "does": "works" },
+        { "x": "The basketball court is very hot.", "who": "the basketball court", "does": "is very hot" },
+        { "x": "Nico plays mobile games at night.", "who": "Nico", "does": "plays" },
+        { "x": "The tricycle waits near the gate.", "who": "the tricycle", "does": "waits" },
+        { "x": "Lolo feeds the chickens.", "who": "Lolo", "does": "feeds" },
+        { "x": "The palengke is busy on Sunday.", "who": "the palengke", "does": "is busy" }
+      ] },
+    { "id": "spot-no", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? This is a whole sentence: \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "The new basketball.", "m": "no-action", "note": "It names a thing, but it does not say what the basketball does or is." },
+        { "x": "Ran to the sari-sari store.", "m": "no-who", "note": "It tells an action, but it does not say who ran." },
+        { "x": "After school on Friday.", "m": "only-place-time", "note": "It only tells when. It does not say who or what they do." },
+        { "x": "My cousin from Cebu.", "m": "no-action", "note": "It names a person, but it does not say what my cousin does or is." },
+        { "x": "Dances with her crew every Saturday.", "m": "no-who", "note": "It tells an action, but it does not say who dances." },
+        { "x": "Under the mango tree.", "m": "only-place-time", "note": "It only tells where. It does not say who or what they do." },
+        { "x": "The loud karaoke next door.", "m": "no-action", "note": "It names a thing, but it does not say what the karaoke does or is." }
+      ] },
+    { "id": "part-who", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that tells WHO the sentence is about.",
+      "text": "{text}", "answer": "{who}",
+      "wrongs": [ { "t": "{other}", "m": "wrong-part" } ],
+      "why": "{who} is the person the sentence is about. \"{does}\" tells what {who} does.",
+      "vars": [
+        { "text": "Carlo fixes old phones.", "who": "Carlo", "other": "phones", "does": "fixes" },
+        { "text": "Lyka reads comics on the bus.", "who": "Lyka", "other": "bus", "does": "reads" },
+        { "text": "Jomar drives a tricycle.", "who": "Jomar", "other": "tricycle", "does": "drives" },
+        { "text": "Lola waters her plants every morning.", "who": "Lola", "other": "plants", "does": "waters" }
+      ] },
+    { "id": "part-does", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that tells what {who} does.",
+      "text": "{text}", "answer": "{does}",
+      "wrongs": [ { "t": "{other}", "m": "wrong-part" } ],
+      "why": "\"{does}\" is the action. It tells what {who} does.",
+      "vars": [
+        { "text": "Mika draws anime in her notebook.", "who": "Mika", "does": "draws", "other": "notebook" },
+        { "text": "Kuya Ben opens the bakery at five.", "who": "Kuya Ben", "does": "opens", "other": "bakery" },
+        { "text": "The rooster crows at dawn.", "who": "the rooster", "does": "crows", "other": "rooster" },
+        { "text": "My classmate practices in the gym.", "who": "my classmate", "does": "practices", "other": "gym" }
+      ] },
+    { "id": "sort-fiesta", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the fiesta lines: is each one a sentence or not?",
+      "groups": ["sentence", "not a sentence"],
+      "cards": [
+        { "t": "The band plays.", "g": 0 },
+        { "t": "The loud drums.", "g": 1 },
+        { "t": "People dance in the street.", "g": 0 },
+        { "t": "Under the big tent.", "g": 1 },
+        { "t": "Lola cooks lechon.", "g": 0 },
+        { "t": "Hangs the banderitas.", "g": 1 }
+      ],
+      "why": "A sentence tells who or what, and what they do or are." },
+    { "id": "sort-school", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the school lines: is each one a sentence or not?",
+      "groups": ["sentence", "not a sentence"],
+      "cards": [
+        { "t": "The bell rings.", "g": 0 },
+        { "t": "After the long quiz.", "g": 1 },
+        { "t": "Mika eats her baon.", "g": 0 },
+        { "t": "Our new teacher.", "g": 1 },
+        { "t": "Runs to the canteen.", "g": 1 },
+        { "t": "The canteen is full.", "g": 0 }
+      ],
+      "why": "A sentence tells who or what, and what they do or are." },
+    { "id": "choose-whole", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which one is a whole sentence?",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" }, { "t": "{c}", "m": "{cm}" } ],
+      "why": "\"{a}\" tells who or what, and what they do or are.",
+      "vars": [
+        { "a": "Jomar plays basketball after school.", "b": "Plays basketball after school.", "bm": "no-who", "c": "Jomar after school.", "cm": "no-action" },
+        { "a": "The jeepney is full.", "b": "The full jeepney.", "bm": "no-action", "c": "Is full.", "cm": "no-who" },
+        { "a": "My kuya works at the mall.", "b": "Works at the mall.", "bm": "no-who", "c": "At the mall.", "cm": "only-place-time" },
+        { "a": "Lyka buys load at the sari-sari store.", "b": "Lyka at the sari-sari store.", "bm": "no-action", "c": "Buys load.", "cm": "no-who" },
+        { "a": "The puppy sleeps under the table.", "b": "The little puppy.", "bm": "no-action", "c": "Under the table.", "cm": "only-place-time" },
+        { "a": "Our team wins the game.", "b": "Our team.", "bm": "no-action", "c": "Wins the game.", "cm": "no-who" },
+        { "a": "Tita Rose sends money every month.", "b": "Every month.", "bm": "only-place-time", "c": "Sends money every month.", "cm": "no-who" }
+      ] },
+    { "id": "choose-action", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which words make a whole sentence? \"{s} ___\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "no-action" }, { "t": "{w2}", "m": "no-action" } ],
+      "why": "\"{s} {ok}\" tells who or what, and what they do.",
+      "vars": [
+        { "s": "The tricycle", "ok": "stops at the corner.", "w1": "at the corner.", "w2": "with a loud horn." },
+        { "s": "My best friend", "ok": "lives in Davao.", "w1": "from Davao.", "w2": "in a blue house." },
+        { "s": "The players", "ok": "run around the court.", "w1": "around the court.", "w2": "in their new shoes." },
+        { "s": "Lola", "ok": "makes kakanin for the fiesta.", "w1": "for the fiesta.", "w2": "in her kitchen." }
+      ] },
+    { "id": "choose-who", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which words make a whole sentence? \"___ {rest}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "no-who" }, { "t": "{w2}", "m": "no-who" } ],
+      "why": "A sentence needs who or what. \"{ok}\" tells who.",
+      "vars": [
+        { "rest": "sells taho every morning.", "ok": "Mang Lito", "w1": "Very early", "w2": "Near our house" },
+        { "rest": "is my favorite cousin.", "ok": "Bea", "w1": "In Cebu", "w2": "Last summer" },
+        { "rest": "fixes bikes in the garage.", "ok": "My tito", "w1": "On Saturday", "w2": "With a big wrench" },
+        { "rest": "barks at strangers.", "ok": "Our dog", "w1": "At night", "w2": "Behind the gate" }
+      ] },
+    { "id": "order-short", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Who comes first, then what they do: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "Bea", "b": "dances", "c": "with", "d": "her crew." },
+        { "a": "The jeepney", "b": "stops", "c": "at", "d": "the plaza." },
+        { "a": "Lolo", "b": "feeds", "c": "the", "d": "chickens." },
+        { "a": "My tita", "b": "cooks", "c": "adobo", "d": "on Sunday." },
+        { "a": "Carlo", "b": "plays", "c": "mobile", "d": "games." }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a whole sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "Who comes first, then what they do, then the rest: \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "a": "Mika", "b": "sells", "c": "banana cue", "d": "near", "e": "the gate." },
+        { "a": "The vendor", "b": "shouts", "c": "the prices", "d": "in", "e": "the palengke." },
+        { "a": "My lolo", "b": "tells", "c": "stories", "d": "about", "e": "the war." },
+        { "a": "The dance crew", "b": "practices", "c": "every", "d": "Friday", "e": "after class." },
+        { "a": "Our neighbor", "b": "sings", "c": "karaoke", "d": "until", "e": "midnight." },
+        { "a": "Jomar", "b": "rides", "c": "a jeepney", "d": "to", "e": "school." }
+      ] },
+    { "id": "fill-bank", "level": 3, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Pick the word or words that make a whole sentence: \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lyka ___ her baon at recess.", "ok": "eats", "w1": "red", "w2": "with", "m": "no-action", "note": "The sentence needs an action word: Lyka eats her baon." },
+        { "s": "The bus ___ at the terminal.", "ok": "waits", "w1": "big", "w2": "and", "m": "no-action", "note": "The sentence needs an action word: the bus waits." },
+        { "s": "___ cooks rice for the family.", "ok": "My mother", "w1": "Every day", "w2": "In the kitchen", "m": "no-who", "note": "The sentence needs who: my mother cooks." },
+        { "s": "My friends ___ TikTok videos.", "ok": "make", "w1": "funny", "w2": "for", "m": "no-action", "note": "The sentence needs an action word: my friends make videos." },
+        { "s": "___ rings at noon.", "ok": "The bell", "w1": "At school", "w2": "Very loud", "m": "no-who", "note": "The sentence needs what: the bell rings." },
+        { "s": "The baby ___ in the hammock.", "ok": "sleeps", "w1": "small", "w2": "on", "m": "no-action", "note": "The sentence needs an action word: the baby sleeps." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the action word that makes a whole sentence. Use one word from the box ({bank}): \"{s}\"",
+      "accept": ["{v}"],
+      "why": "The sentence needs what {who} does: {v}.",
+      "vars": [
+        { "bank": "sleeps, rings, sells", "s": "The cat ___ on the roof.", "v": "sleeps", "who": "the cat" },
+        { "bank": "rings, sells, sleeps", "s": "Aling Nena ___ fish at the palengke.", "v": "sells", "who": "Aling Nena" },
+        { "bank": "sells, sleeps, rings", "s": "The school bell ___ at seven.", "v": "rings", "who": "the school bell" },
+        { "bank": "drives, studies, barks", "s": "My kuya ___ a jeepney.", "v": "drives", "who": "my kuya" },
+        { "bank": "barks, drives, studies", "s": "Bea ___ for the test.", "v": "studies", "who": "Bea" },
+        { "bank": "studies, barks, drives", "s": "The dog ___ at night.", "v": "barks", "who": "the dog" }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which one is a whole sentence?",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" }, { "t": "{c}", "m": "{cm}" } ],
+      "why": "\"{a}\" tells who or what, and what they do or are.",
+      "vars": [
+        { "a": "The boy in the red shirt is my cousin.", "b": "The boy in the red shirt.", "bm": "no-action", "c": "In the red shirt.", "cm": "only-place-time" },
+        { "a": "After class, Nico runs to the court.", "b": "After class, to the court.", "bm": "only-place-time", "c": "Nico after class.", "cm": "no-action" },
+        { "a": "My sister and I walk home.", "b": "My sister and I.", "bm": "no-action", "c": "Walk home together.", "cm": "no-who" },
+        { "a": "The rain is heavy today.", "b": "The heavy rain today.", "bm": "no-action", "c": "Is heavy today.", "cm": "no-who" }
+      ] },
+    { "id": "ch-order", "level": 3, "pool": "challenge", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a whole sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "\"{a} {b} {c} {d} {e}\" tells who or what, and what they do.",
+      "vars": [
+        { "a": "The girl", "b": "with the pink phone", "c": "sings", "d": "in", "e": "our choir." },
+        { "a": "Every Sunday,", "b": "my family", "c": "eats", "d": "at", "e": "Lola's house." }
+      ] }
+  ]
+}

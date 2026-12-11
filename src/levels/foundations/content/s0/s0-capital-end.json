@@ -1,0 +1,248 @@
+{
+  "id": "s0-capital-end",
+  "stage": 0,
+  "order": 2,
+  "title": "Capital letter and end mark",
+  "deped": "Grade 2: use capital letters and end marks (period, question mark, exclamation point) correctly",
+  "status": "ai-draft",
+  "story": {
+    "title": "Sunday Video Call",
+    "text": "Mika lives in Tagum City. Her mother works in Dubai. Every Sunday, they talk on a video call.\nHer mother asks, \"Did you eat lunch?\" Mika says, \"Yes, I ate with Lola Nena.\"\nThen Mika shows her new dance. She learned it from Carlo and Bea. Her mother claps. \"You are so good!\"\nIn December, her mother will fly home to Davao. Mika cannot wait!",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Where does Mika's mother work?", "choices": [
+        { "t": "In Dubai", "ok": true },
+        { "t": "In Tagum City", "m": "story-detail" },
+        { "t": "In Davao", "m": "story-detail" } ],
+        "why": "The story says: \"Her mother works in Dubai.\"" },
+      { "kind": "read", "type": "mc", "prompt": "When will Mika's mother fly home?", "choices": [
+        { "t": "In December", "ok": true },
+        { "t": "Every Sunday", "m": "story-detail" },
+        { "t": "In June", "m": "story-detail" } ],
+        "why": "The story says: \"In December, her mother will fly home to Davao.\"" }
+    ],
+    "grammar": [
+      { "kind": "part", "type": "tap", "prompt": "Tap the place name. Names of places start with a capital letter.", "text": "Her mother works in Dubai.", "answer": "Dubai",
+        "wrongs": [ { "t": "mother", "m": "extra-capital" } ],
+        "why": "Dubai is the name of a place, so it starts with a capital D." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: Her mother asks, \"Did you eat lunch___\" Which end mark goes there?", "choices": [
+        { "t": "?", "ok": true },
+        { "t": ".", "m": "wrong-end-mark" },
+        { "t": ",", "m": "no-end-mark" } ],
+        "why": "\"Did you eat lunch\" asks something, so it ends with a question mark." },
+      { "kind": "choose", "type": "mc", "prompt": "In the story, one word in this sentence has a capital letter because it is a place name. Which one? \"In December, her mother will fly home to Davao.\"", "choices": [
+        { "t": "Davao", "ok": true },
+        { "t": "mother", "m": "extra-capital" },
+        { "t": "home", "m": "extra-capital" } ],
+        "why": "Davao is the name of a place, so it starts with a capital D. Mother and home are not names." }
+    ]
+  },
+  "lesson": {
+    "rule": "Start every sentence with a capital letter. End it with a period (.), a question mark (?) or an exclamation point (!). Names of people and places always start with a capital letter.",
+    "filipino": "Simulan ang bawat pangungusap sa malaking titik. Tapusin ito sa tuldok (.), tandang pananong (?) o tandang padamdam (!). Laging nagsisimula sa malaking titik ang pangalan ng tao at lugar.",
+    "examples": [
+      "*Mika* lives in *Tagum City*.",
+      "*Her* mother works in *Dubai*.",
+      "Did you eat lunch*?*",
+      "Mika cannot wait*!*"
+    ],
+    "pair": { "right": "My tita lives in Cebu.", "wrong": "my tita lives in cebu", "note": "Start with a capital M, give the place name Cebu a capital C, and end with a period." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Which one is written correctly?", "choices": [
+        { "t": "Jomar is my classmate.", "ok": true },
+        { "t": "Jomar is my classmate", "m": "no-end-mark" } ],
+        "why": "A telling sentence ends with a period." },
+      { "kind": "choose", "type": "mc", "prompt": "Which word needs a capital letter? \"We live in iloilo.\"", "choices": [
+        { "t": "iloilo", "ok": true },
+        { "t": "live", "m": "extra-capital" } ],
+        "why": "Iloilo is the name of a place, so it starts with a capital I." }
+    ]
+  },
+  "mistakes": {
+    "no-capital": { "say": "Look at the first word. Every sentence starts with a capital letter.", "stage": 0 },
+    "no-end-mark": { "say": "Look at the end. Every sentence ends with a period (.), a question mark (?) or an exclamation point (!). A comma does not end a sentence.", "stage": 0 },
+    "name-capital": { "say": "Look for names of people and places, like Carlo or Davao. A name always starts with a capital letter, even in the middle of a sentence.", "stage": 0 },
+    "extra-capital": { "say": "Only the first word and names of people and places get a capital letter. This word is not a name, so it starts with a small letter.", "stage": 0 },
+    "wrong-end-mark": { "say": "Look at what the sentence does. A sentence that asks ends with ?. A sentence that tells ends with a period.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? Check the capital letters and the end mark: \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Carlo works at a bakery in Cebu.", "note": "It starts with a capital, the names Carlo and Cebu have capitals, and it ends with a period." },
+        { "x": "Is Lyka at the court?", "note": "It starts with a capital, the name Lyka has a capital, and it asks, so it ends with ?." },
+        { "x": "We won the game!", "note": "It starts with a capital and ends with ! to show a strong feeling." },
+        { "x": "My lola sells kakanin in Davao City.", "note": "It starts with a capital, the place Davao City has capitals, and it ends with a period." },
+        { "x": "Jomar and Bea ride the jeepney to school.", "note": "It starts with a capital, the names Jomar and Bea have capitals, and it ends with a period." },
+        { "x": "Where is my charger?", "note": "It starts with a capital and asks something, so it ends with ?." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? Check the capital letters and the end mark: \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "my kuya plays the guitar.", "m": "no-capital", "note": "The first word needs a capital: My kuya plays the guitar." },
+        { "x": "Nico lives in Iloilo", "m": "no-end-mark", "note": "The sentence needs an end mark: Nico lives in Iloilo." },
+        { "x": "Our coach is from manila.", "m": "name-capital", "note": "Manila is a place name, so it needs a capital M." },
+        { "x": "Lyka buys load at the sari-sari store", "m": "no-end-mark", "note": "The sentence needs a period at the end." },
+        { "x": "the tricycle is outside.", "m": "no-capital", "note": "The first word needs a capital: The tricycle is outside." },
+        { "x": "I text mika every night.", "m": "name-capital", "note": "Mika is a name, so it needs a capital M." },
+        { "x": "Where is the bus terminal.", "m": "wrong-end-mark", "note": "The sentence asks something, so it ends with ?: Where is the bus terminal?" }
+      ] },
+    { "id": "part-capital", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that needs a capital letter.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "extra-capital" } ],
+      "why": "{note}",
+      "vars": [
+        { "text": "We watched the game with carlo.", "a": "carlo", "other": "game", "note": "Carlo is a name, so it needs a capital C." },
+        { "text": "My aunt works in a hotel in dubai.", "a": "dubai", "other": "hotel", "note": "Dubai is a place name, so it needs a capital D." },
+        { "text": "The new girl in class is lyka.", "a": "lyka", "other": "girl", "note": "Lyka is a name, so it needs a capital L." },
+        { "text": "Our team flew to cebu for the game.", "a": "cebu", "other": "team", "note": "Cebu is a place name, so it needs a capital C." },
+        { "text": "My best friend is jomar.", "a": "jomar", "other": "friend", "note": "Jomar is a name, so it needs a capital J." },
+        { "text": "the jeepney is full.", "a": "the", "other": "jeepney", "note": "The first word of a sentence needs a capital: The jeepney is full." }
+      ] },
+    { "id": "sort-names", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words. Which ones always need a capital letter, even in the middle of a sentence?",
+      "groups": ["needs a capital letter", "no capital letter"],
+      "cards": [
+        { "t": "manila", "g": 0 },
+        { "t": "jeepney", "g": 1 },
+        { "t": "bea", "g": 0 },
+        { "t": "market", "g": 1 },
+        { "t": "cebu", "g": 0 },
+        { "t": "school", "g": 1 }
+      ],
+      "why": "Names of people and places (Manila, Bea, Cebu) always need a capital letter." },
+    { "id": "sort-poster", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words from a fiesta poster. Which ones always need a capital letter?",
+      "groups": ["needs a capital letter", "no capital letter"],
+      "cards": [
+        { "t": "carlo", "g": 0 },
+        { "t": "barangay", "g": 1 },
+        { "t": "davao", "g": 0 },
+        { "t": "plaza", "g": 1 },
+        { "t": "mika", "g": 0 },
+        { "t": "drums", "g": 1 }
+      ],
+      "why": "Names of people and places (Carlo, Davao, Mika) always need a capital letter." },
+    { "id": "choose-end", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which one is written correctly?",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "no-end-mark" }, { "t": "{c}", "m": "wrong-end-mark" } ],
+      "why": "{note}",
+      "vars": [
+        { "a": "Bea dances at the fiesta.", "b": "Bea dances at the fiesta", "c": "Bea dances at the fiesta?", "note": "It tells something, so it ends with a period." },
+        { "a": "Do you like halo-halo?", "b": "Do you like halo-halo", "c": "Do you like halo-halo.", "note": "It asks something, so it ends with ?." },
+        { "a": "Jomar texts Lyka every night.", "b": "Jomar texts Lyka every night", "c": "Jomar texts Lyka every night?", "note": "It tells something, so it ends with a period." },
+        { "a": "Where is Carlo?", "b": "Where is Carlo", "c": "Where is Carlo.", "note": "It asks something, so it ends with ?." },
+        { "a": "My cousin lives in Batangas.", "b": "My cousin lives in Batangas", "c": "My cousin lives in Batangas?", "note": "It tells something, so it ends with a period." },
+        { "a": "Is the bus late?", "b": "Is the bus late", "c": "Is the bus late.", "note": "It asks something, so it ends with ?." }
+      ] },
+    { "id": "choose-capital", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which word needs a capital letter? \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "extra-capital" }, { "t": "{w2}", "m": "extra-capital" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Bea dances at the fiesta in tagum.", "ok": "tagum", "w1": "dances", "w2": "fiesta", "note": "Tagum is a place name, so it needs a capital T." },
+        { "s": "My cousin lives in batangas.", "ok": "batangas", "w1": "cousin", "w2": "lives", "note": "Batangas is a place name, so it needs a capital B." },
+        { "s": "do you like halo-halo?", "ok": "do", "w1": "like", "w2": "halo-halo", "note": "Do is the first word of the sentence, so it needs a capital D." },
+        { "s": "our team won the game!", "ok": "our", "w1": "team", "w2": "game", "note": "Our is the first word of the sentence, so it needs a capital O." },
+        { "s": "Jomar texts lyka every night.", "ok": "lyka", "w1": "texts", "w2": "night", "note": "Lyka is a name, so it needs a capital L." },
+        { "s": "The bus leaves for manila at six.", "ok": "manila", "w1": "bus", "w2": "six", "note": "Manila is a place name, so it needs a capital M." },
+        { "s": "Where is carlo now?", "ok": "carlo", "w1": "is", "w2": "now", "note": "Carlo is a name, so it needs a capital C." }
+      ] },
+    { "id": "choose-mark", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which end mark goes at the end? \"{s}___\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "wrong-end-mark" }, { "t": ",", "m": "no-end-mark" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Mika eats her baon at recess", "ok": ".", "w": "?", "note": "It tells something, so it ends with a period." },
+        { "s": "Is the canteen open", "ok": "?", "w": ".", "note": "It asks something, so it ends with a question mark." },
+        { "s": "Where do you live", "ok": "?", "w": ".", "note": "It asks something, so it ends with a question mark." },
+        { "s": "Lolo plants rice in June", "ok": ".", "w": "?", "note": "It tells something, so it ends with a period." },
+        { "s": "Wow, we won", "ok": "!", "w": "?", "note": "It shows a strong feeling, so it ends with an exclamation point." },
+        { "s": "Can you fix my phone", "ok": "?", "w": ".", "note": "It asks something, so it ends with a question mark." }
+      ] },
+    { "id": "order-marks", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence. Use the capital letter and the end mark to help you.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "The sentence starts with a capital letter and ends with the end mark: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "Carlo", "b": "lives", "c": "in", "d": "Davao." },
+        { "a": "Is", "b": "Bea", "c": "at", "d": "home?" },
+        { "a": "We", "b": "love", "c": "the", "d": "fiesta!" },
+        { "a": "My tita", "b": "flies", "c": "to", "d": "Dubai." },
+        { "a": "Where", "b": "is", "c": "the", "d": "terminal?" }
+      ] },
+    { "id": "fix-typed", "level": 3, "pool": "drill", "kind": "fix", "type": "short", "strict": true,
+      "prompt": "Fix the capital letters and the end mark. Type the whole sentence: \"{wrong}\"",
+      "accept": ["{right}"],
+      "wrongs": [ { "t": "{wrong}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "my brother plays basketball.", "right": "My brother plays basketball.", "m": "no-capital", "note": "The first word needs a capital: My." },
+        { "wrong": "We visit Lola in iloilo.", "right": "We visit Lola in Iloilo.", "m": "name-capital", "note": "Iloilo is a place name, so it needs a capital I." },
+        { "wrong": "Nico sells fishball near the gate", "right": "Nico sells fishball near the gate.", "m": "no-end-mark", "note": "A telling sentence ends with a period." },
+        { "wrong": "Is the jeepney full.", "right": "Is the jeepney full?", "m": "wrong-end-mark", "note": "The sentence asks something, so it ends with ?." },
+        { "wrong": "the players run around the court.", "right": "The players run around the court.", "m": "no-capital", "note": "The first word needs a capital: The." },
+        { "wrong": "My best friend is bea.", "right": "My best friend is Bea.", "m": "name-capital", "note": "Bea is a name, so it needs a capital B." },
+        { "wrong": "Where is my phone", "right": "Where is my phone?", "m": "no-end-mark", "note": "The sentence asks something, so it ends with ?." }
+      ] },
+    { "id": "fill-name", "level": 3, "pool": "drill", "kind": "fill", "type": "short", "strict": true,
+      "prompt": "Type the name in brackets with the right capital letter: \"{s}\" ({w})",
+      "accept": ["{W}"],
+      "wrongs": [ { "t": "{w}", "m": "name-capital" } ],
+      "why": "{W} is a name, so it starts with a capital letter.",
+      "vars": [
+        { "s": "We swim at the beach in ___.", "w": "boracay", "W": "Boracay" },
+        { "s": "My classmate ___ sings in the choir.", "w": "lyka", "W": "Lyka" },
+        { "s": "Kuya works in a hotel in ___.", "w": "makati", "W": "Makati" },
+        { "s": "The new boy is ___.", "w": "nico", "W": "Nico" },
+        { "s": "Lola Nena lives in ___.", "w": "bohol", "W": "Bohol" },
+        { "s": "The jeepney goes to ___ City.", "w": "tagum", "W": "Tagum" }
+      ] },
+    { "id": "fill-mark", "level": 3, "pool": "drill", "kind": "fill", "type": "short", "strict": true,
+      "prompt": "Type the end mark for this sentence: \"{s}\"",
+      "accept": ["{k}"],
+      "wrongs": [ { "t": "{x}", "m": "wrong-end-mark" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Are you hungry", "k": "?", "x": ".", "note": "It asks something, so it ends with ?." },
+        { "s": "My sister is a nurse", "k": ".", "x": "?", "note": "It tells something, so it ends with a period." },
+        { "s": "Who is your crush", "k": "?", "x": ".", "note": "It asks something, so it ends with ?." },
+        { "s": "The court is wet", "k": ".", "x": "?", "note": "It tells something, so it ends with a period." },
+        { "s": "Can we go to the mall", "k": "?", "x": ".", "note": "It asks something, so it ends with ?." }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order. Start with a capital letter and end with the end mark.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "The sentence starts with a capital letter and ends with the end mark: \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "a": "Does", "b": "Jomar", "c": "work", "d": "in", "e": "Cebu?" },
+        { "a": "Our team", "b": "flies", "c": "to", "d": "Manila", "e": "tomorrow." },
+        { "a": "Is", "b": "Lola", "c": "at", "d": "the", "e": "palengke?" },
+        { "a": "My cousin", "b": "sings", "c": "with", "d": "Bea", "e": "every Sunday." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which words need capital letters? \"{s}\"",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" }, { "t": "{c}", "m": "{cm}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "did lyka go to the beach?", "a": "did and lyka", "b": "lyka and beach", "bm": "extra-capital", "c": "did and beach", "cm": "name-capital", "note": "Did is the first word and Lyka is a name. Beach is not a name." },
+        { "s": "our class visits iloilo city in march.", "a": "our, iloilo, city, march", "b": "our, class, iloilo, city", "bm": "extra-capital", "c": "iloilo, city, march", "cm": "no-capital", "note": "Our is the first word, Iloilo City is a place name, and March is the name of a month. Class is not a name." },
+        { "s": "where does nico play basketball?", "a": "where and nico", "b": "nico and basketball", "bm": "extra-capital", "c": "where and basketball", "cm": "name-capital", "note": "Where is the first word and Nico is a name. Basketball is not a name." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short", "strict": true,
+      "prompt": "Fix the capital letters and the end mark. Type the whole sentence: \"{wrong}\"",
+      "accept": ["{right}"],
+      "wrongs": [ { "t": "{wrong}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "my tita sends money from dubai", "right": "My tita sends money from Dubai.", "m": "no-capital", "note": "Capital M for the first word, capital D for Dubai, and a period at the end." },
+        { "wrong": "is carlo at the court", "right": "Is Carlo at the court?", "m": "no-capital", "note": "Capital I for the first word, capital C for Carlo, and ? because it asks." },
+        { "wrong": "where does bea live", "right": "Where does Bea live?", "m": "no-capital", "note": "Capital W for the first word, capital B for Bea, and ? because it asks." }
+      ] }
+  ]
+}

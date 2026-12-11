@@ -1,0 +1,204 @@
+{
+  "id": "s2-count-noncount",
+  "stage": 2,
+  "order": 2,
+  "title": "much, many, a few",
+  "deped": "Grade 4: use count and non-count nouns with much, many, a few and a little",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Fiesta List",
+    "text": "Tita Nora gave Bea and Jomar a list for the barangay fiesta. \"We need many eggs, a few onions, and a little salt,\" she said.\nAt the palengke, Bea checked her wallet. \"We don't have much money,\" she told Jomar. \"Let's buy only what is on the list.\"\nJomar picked up a sack of rice. \"How much rice do we need?\" he asked. Bea looked at the list. \"Ten kilos. Many guests are coming.\"\nThe vendor gave them a few tomatoes for free. \"For the fiesta!\" he said with a smile.\nOn the way home, Jomar's phone buzzed. It was a message from Tita Nora with more information: \"Please buy a little sugar for the leche flan.\"\nBea laughed. \"We still have a little money left. Good thing we didn't buy many snacks!\"",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why did Bea want to buy only what was on the list?", "choices": [
+        { "t": "They did not have much money.", "ok": true },
+        { "t": "The palengke was closing soon.", "m": "story-detail" },
+        { "t": "Jomar did not like snacks.", "m": "story-detail" } ],
+        "why": "Bea checked her wallet and said, \"We don't have much money.\"" },
+      { "kind": "read", "type": "mc", "prompt": "What did the vendor give them for free?", "choices": [
+        { "t": "A few tomatoes.", "ok": true },
+        { "t": "A sack of rice.", "m": "story-detail" },
+        { "t": "A little sugar.", "m": "story-detail" } ],
+        "why": "The story says the vendor gave them a few tomatoes for free." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"We need ___ eggs, a few onions, and a little salt.\"", "choices": [
+        { "t": "many", "ok": true }, { "t": "much", "m": "much-count" }, { "t": "a little", "m": "few-little" } ],
+        "why": "Eggs can be counted one by one, so use many." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"We don't have ___ money.\"", "choices": [
+        { "t": "much", "ok": true }, { "t": "many", "m": "many-noncount" }, { "t": "a few", "m": "few-little" } ],
+        "why": "Money cannot be counted one by one, so use much." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"How ___ rice do we need?\"", "choices": [
+        { "t": "much", "ok": true }, { "t": "many", "m": "many-noncount" } ],
+        "why": "Rice cannot be counted one by one, so ask \"How much rice?\"" }
+    ]
+  },
+  "lesson": {
+    "rule": "Use many and a few with things you can count one by one: many eggs, a few onions. Use much and a little with things you cannot count one by one: much money, a little salt. Words like rice, water, money, homework and information never take -s.",
+    "filipino": "Gamitin ang many at a few sa mga bagay na nabibilang isa-isa (many eggs, a few onions). Gamitin ang much at a little sa mga bagay na hindi nabibilang isa-isa (much money, a little salt). Walang -s ang rice, water, money, homework at information.",
+    "examples": [
+      "We need *many* eggs, *a few* onions, and *a little* salt.",
+      "We don't have *much* money.",
+      "How *much* rice do we need?",
+      "The vendor gave them *a few* tomatoes for free."
+    ],
+    "pair": { "right": "We don't have much money.", "wrong": "We don't have many money.", "note": "Money cannot be counted one by one, so use much, not many." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "There are ___ jeepneys on the road.", "choices": [
+        { "t": "many", "ok": true }, { "t": "much", "m": "much-count" } ],
+        "why": "Jeepneys can be counted one by one, so use many." },
+      { "kind": "choose", "type": "mc", "prompt": "Please add ___ water to the rice.", "choices": [
+        { "t": "a little", "ok": true }, { "t": "a few", "m": "few-little" } ],
+        "why": "Water cannot be counted one by one, so use a little." }
+    ]
+  },
+  "mistakes": {
+    "many-noncount": { "say": "Look at the noun. Can you count it one by one? Rice, water, money and time cannot be counted, so use much or a little.", "stage": 1 },
+    "much-count": { "say": "Look at the noun. It is a plural thing you can count (students, eggs, jeepneys), so use many or a few.", "stage": 1 },
+    "s-on-noncount": { "say": "Words like information, homework, money and rice cannot be counted. They never take -s, and they do not take a or an.", "stage": 2 },
+    "few-little": { "say": "A few goes with things you can count (a few eggs). A little goes with things you cannot count (a little water). Look at the noun after the blank.", "stage": 2 },
+    "singular-after-many": { "say": "After many or a few, the noun must be plural: many students, a few eggs.", "stage": 1 },
+    "wrong-noun": { "say": "Look at the noun right after the blank. That noun decides if you use much or many.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "My lola drinks a little coffee every morning.", "why": "Coffee cannot be counted one by one, so \"a little coffee\" is right." },
+        { "s": "There are many tricycles near the market.", "why": "Tricycles can be counted one by one, so \"many tricycles\" is right." },
+        { "s": "We have a few minutes before the bell.", "why": "Minutes can be counted one by one, so \"a few minutes\" is right." },
+        { "s": "How much money do you need for your load?", "why": "Money cannot be counted one by one, so \"how much money\" is right." },
+        { "s": "Carlo doesn't have much homework tonight.", "why": "Homework cannot be counted and has no -s, so \"much homework\" is right." },
+        { "s": "Many players came to the tryouts.", "why": "Players can be counted one by one, so \"many players\" is right." },
+        { "s": "The guard gave us some useful information.", "why": "Information has no -s, so \"some useful information\" is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "We don't have many rice left.", "m": "many-noncount", "why": "Rice cannot be counted one by one, so use much: \"much rice\"." },
+        { "s": "There are much students in the canteen.", "m": "much-count", "why": "Students can be counted, so use many: \"many students\"." },
+        { "s": "Mika sent me some informations about the contest.", "m": "s-on-noncount", "why": "Information cannot be counted, so it has no -s: \"some information\"." },
+        { "s": "Ms. Reyes gave us homeworks again.", "m": "s-on-noncount", "why": "Homework cannot be counted, so it has no -s: \"gave us homework\"." },
+        { "s": "Can I have a few water, please?", "m": "few-little", "why": "Water cannot be counted one by one, so use a little: \"a little water\"." },
+        { "s": "Only a few student joined the clean-up drive.", "m": "singular-after-many", "why": "After a few, the noun is plural: \"a few students\"." },
+        { "s": "How many sugar do you put in your coffee?", "m": "many-noncount", "why": "Sugar cannot be counted one by one, so ask \"How much sugar?\"" }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Tap the word that has the mistake.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{d}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "text": "My kuya does not drink many water after practice.", "a": "many", "d": "drink", "why": "Water cannot be counted, so \"many\" should be \"much\"." },
+        { "text": "Lyka downloaded much songs for the trip.", "a": "much", "d": "trip", "why": "Songs can be counted, so \"much\" should be \"many\"." },
+        { "text": "The guard gave us wrong informations about the gate.", "a": "informations", "d": "gate", "why": "Information has no -s: \"wrong information\"." },
+        { "text": "Nico finished all his homeworks before dinner.", "a": "homeworks", "d": "dinner", "why": "Homework has no -s: \"all his homework\"." },
+        { "text": "Only a little people came to the meeting.", "a": "little", "d": "meeting", "why": "People can be counted, so use a few: \"a few people\"." },
+        { "text": "There is a few milk in the fridge.", "a": "few", "d": "fridge", "why": "Milk cannot be counted, so use a little: \"a little milk\"." },
+        { "text": "We need many plastic chair for the party.", "a": "chair", "d": "party", "why": "After many, the noun is plural: \"many plastic chairs\"." }
+      ] },
+    { "id": "choose-q", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Hurry! We don't have ___ time.", "r": "much", "w1": "many", "m1": "many-noncount", "w2": "a few", "m2": "few-little", "why": "Time here cannot be counted one by one, so use much." },
+        { "s": "___ students joined the dance crew this year.", "r": "Many", "w1": "Much", "m1": "much-count", "w2": "A little", "m2": "few-little", "why": "Students can be counted one by one, so use many." },
+        { "s": "Can you lend me ___ money for the jeepney fare?", "r": "a little", "w1": "a few", "m1": "few-little", "w2": "many", "m2": "many-noncount", "why": "Money cannot be counted one by one, so use a little." },
+        { "s": "I only have ___ pesos left in my wallet.", "r": "a few", "w1": "a little", "m1": "few-little", "w2": "much", "m2": "much-count", "why": "Pesos can be counted one by one, so use a few." },
+        { "s": "Our teacher gave us a lot of ___ about the test.", "r": "information", "w1": "informations", "m1": "s-on-noncount", "w2": "an information", "m2": "s-on-noncount", "why": "Information cannot be counted, so it has no -s and no an." },
+        { "s": "There are ___ snacks in the sari-sari store.", "r": "many", "w1": "much", "m1": "much-count", "w2": "a little", "m2": "few-little", "why": "Snacks can be counted one by one, so use many." },
+        { "s": "I have so much ___ this weekend.", "r": "homework", "w1": "homeworks", "m1": "s-on-noncount", "w2": "a homework", "m2": "s-on-noncount", "why": "Homework cannot be counted, so it has no -s and no a." },
+        { "s": "Only ___ players came to the court today.", "r": "a few", "w1": "a little", "m1": "few-little", "w2": "much", "m2": "much-count", "why": "Players can be counted one by one, so use a few." }
+      ] },
+    { "id": "choose-how", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "How ___ eggs do we need for the leche flan?", "r": "many", "w": "much", "m": "much-count", "why": "Eggs can be counted, so ask \"How many eggs?\"" },
+        { "s": "How ___ water do the plants need?", "r": "much", "w": "many", "m": "many-noncount", "why": "Water cannot be counted, so ask \"How much water?\"" },
+        { "s": "Lola bought many plastic ___ for the fiesta.", "r": "chairs", "w": "chair", "m": "singular-after-many", "why": "After many, the noun is plural: many plastic chairs." }
+      ] },
+    { "id": "why-noun", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "wrong-noun" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Lolo puts ___ sugar in his coffee.", "a": "a little", "b": "a few", "bm": "few-little", "reason": "Sugar cannot be counted one by one.", "wrongreason": "Coffee is a drink." },
+        { "s": "Bea bought ___ notebooks for school.", "a": "a few", "b": "a little", "bm": "few-little", "reason": "Notebooks can be counted one by one.", "wrongreason": "School is one place." },
+        { "s": "We didn't get ___ rain this summer.", "a": "much", "b": "many", "bm": "many-noncount", "reason": "Rain cannot be counted one by one.", "wrongreason": "Summer is one season." },
+        { "s": "There were ___ jeepneys on the road.", "a": "many", "b": "much", "bm": "much-count", "reason": "Jeepneys can be counted one by one.", "wrongreason": "The road is one thing." },
+        { "s": "Can you give me ___ information about the club?", "a": "a little", "b": "a few", "bm": "few-little", "reason": "Information cannot be counted one by one.", "wrongreason": "The club is one group." },
+        { "s": "My tita does not earn ___ money from her small store.", "a": "much", "b": "many", "bm": "many-noncount", "reason": "Money cannot be counted one by one.", "wrongreason": "Her store is small." }
+      ] },
+    { "id": "fix-pick", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version: \"{wrong}\"",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "I don't have many money for the movie.", "r": "I don't have much money for the movie.", "w1": "I don't have many moneys for the movie.", "m1": "s-on-noncount", "w2": "I don't have a few money for the movie.", "m2": "few-little", "why": "Money cannot be counted, so use much: much money." },
+        { "wrong": "There are much people at the plaza tonight.", "r": "There are many people at the plaza tonight.", "w1": "There is much people at the plaza tonight.", "m1": "much-count", "w2": "There are a little people at the plaza tonight.", "m2": "few-little", "why": "People can be counted, so use many: many people." },
+        { "wrong": "Jomar asked for more informations about the job.", "r": "Jomar asked for more information about the job.", "w1": "Jomar asked for more informations about the jobs.", "m1": "missed-error", "w2": "Jomar asked for more an information about the job.", "m2": "s-on-noncount", "why": "Information has no -s: more information." },
+        { "wrong": "Our teacher never gives homeworks on Friday.", "r": "Our teacher never gives homework on Friday.", "w1": "Our teacher never gives a homework on Friday.", "m1": "s-on-noncount", "w2": "Our teacher never gives homeworks on Fridays.", "m2": "missed-error", "why": "Homework has no -s and no a: gives homework." },
+        { "wrong": "Add a few salt to the soup.", "r": "Add a little salt to the soup.", "w1": "Add a few salts to the soup.", "m1": "few-little", "w2": "Add many salt to the soup.", "m2": "many-noncount", "why": "Salt cannot be counted one by one, so use a little: a little salt." },
+        { "wrong": "I saw a few dog near the gate.", "r": "I saw a few dogs near the gate.", "w1": "I saw a little dogs near the gate.", "m1": "few-little", "w2": "I saw much dogs near the gate.", "m2": "much-count", "why": "After a few, the noun is plural: a few dogs." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "How many rice should I cook?", "right": "How much rice should I cook?", "alt": "How much rice should I cook", "why": "Rice cannot be counted, so ask \"How much rice?\"" },
+        { "wrong": "There are much tricycles at the terminal.", "right": "There are many tricycles at the terminal.", "alt": "There are a lot of tricycles at the terminal.", "why": "Tricycles can be counted, so use many." },
+        { "wrong": "Lyka has a lot of homeworks today.", "right": "Lyka has a lot of homework today.", "alt": "Lyka has lots of homework today.", "why": "Homework has no -s." },
+        { "wrong": "Please put a few ice in my drink.", "right": "Please put a little ice in my drink.", "alt": "Please put some ice in my drink.", "why": "Ice here cannot be counted one by one, so use a little." },
+        { "wrong": "The guide gave us useful informations.", "right": "The guide gave us useful information.", "alt": "The guide gave us some useful information.", "why": "Information has no -s." },
+        { "wrong": "Only a few classmate came to my party.", "right": "Only a few classmates came to my party.", "alt": "Only a few of my classmates came to my party.", "why": "After a few, the noun is plural: classmates." }
+      ] },
+    { "id": "fill-q", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type much, many, a few or a little: \"{s}\"",
+      "accept": ["{a1}", "{a2}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "We don't have ___ time left.", "a1": "much", "a2": "much time", "w1": "many", "m1": "many-noncount", "w2": "a few", "m2": "few-little", "why": "Time here cannot be counted, so use much." },
+        { "s": "There are ___ new students in our section.", "a1": "many", "a2": "a few", "w1": "much", "m1": "much-count", "w2": "a little", "m2": "few-little", "why": "Students can be counted, so use many or a few." },
+        { "s": "Can I have ___ milk in my coffee?", "a1": "a little", "a2": "a little milk", "w1": "a few", "m1": "few-little", "w2": "many", "m2": "many-noncount", "why": "Milk cannot be counted, so use a little." },
+        { "s": "Lola has only ___ teeth left.", "a1": "a few", "a2": "a few teeth", "w1": "a little", "m1": "few-little", "w2": "much", "m2": "much-count", "why": "Teeth can be counted, so use a few." },
+        { "s": "I saved ___ money from my baon.", "a1": "a little", "a2": "a little money", "w1": "a few", "m1": "few-little", "w2": "many", "m2": "many-noncount", "why": "Money cannot be counted, so use a little." }
+      ] },
+    { "id": "fill-how", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type much or many: \"{s}\"",
+      "accept": ["{a}"],
+      "wrongs": [ { "t": "{w}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "How ___ tickets did you buy?", "a": "many", "w": "much", "m": "much-count", "why": "Tickets can be counted, so ask \"How many tickets?\"" },
+        { "s": "How ___ water is in the bottle?", "a": "much", "w": "many", "m": "many-noncount", "why": "Water cannot be counted, so ask \"How much water?\"" }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "There isn't ___ furniture in the new classroom.", "r": "much", "w1": "many", "m1": "many-noncount", "w2": "a few", "m2": "few-little", "why": "Furniture cannot be counted one by one, so use much." },
+        { "s": "The vendor had only ___ mangoes left, so we bought all of them.", "r": "a few", "w1": "a little", "m1": "few-little", "w2": "much", "m2": "much-count", "why": "Mangoes can be counted, so use a few." },
+        { "s": "Did the coach give you ___ advice before the game?", "r": "much", "w1": "many", "m1": "many-noncount", "w2": "a few", "m2": "few-little", "why": "Advice cannot be counted one by one, so use much." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "The barangay gave much rice packs to the families.", "right": "The barangay gave many rice packs to the families.", "alt": "The barangay gave a lot of rice packs to the families.", "why": "Rice cannot be counted, but rice packs can. Packs is plural, so use many." },
+        { "wrong": "I need a few informations for my report.", "right": "I need a little information for my report.", "alt": "I need some information for my report.", "why": "Information cannot be counted: a little information, with no -s." },
+        { "wrong": "We didn't bring many water to the beach.", "right": "We didn't bring much water to the beach.", "alt": "We did not bring much water to the beach.", "why": "Water cannot be counted, so use much." }
+      ] }
+  ]
+}

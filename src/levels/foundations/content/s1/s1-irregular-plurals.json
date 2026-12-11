@@ -1,0 +1,209 @@
+{
+  "id": "s1-irregular-plurals",
+  "stage": 1,
+  "order": 2,
+  "title": "Irregular plurals",
+  "deped": "Grade 3: form and use irregular plural nouns",
+  "status": "ai-draft",
+  "story": {
+    "title": "Summer at Lolo's Farm",
+    "text": "Every summer, Carlo helps his lolo in the province. Lolo has a fish pond and three sheep.\nThis year, two men from the city visit the farm. They want to buy fish for their restaurant. Carlo and his cousins catch twenty fish with a big net. The children laugh when one fish jumps out and lands on Carlo's feet.\nAt night, Carlo hears mice in the kitchen. Lolo sets a trap. \"Mice love rice,\" he says. Lolo is missing two front teeth, but his smile is still the biggest.\nMany people in the barangay say Lolo's fish are the best.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why do the two men visit the farm?", "choices": [
+        { "t": "They want to buy fish for their restaurant.", "ok": true },
+        { "t": "They want to buy Lolo's sheep.", "m": "story-detail" },
+        { "t": "They want to catch the mice.", "m": "story-detail" } ],
+        "why": "The story says the men want to buy fish for their restaurant." },
+      { "kind": "read", "type": "mc", "prompt": "What does Lolo do about the mice?", "choices": [
+        { "t": "He sets a trap.", "ok": true },
+        { "t": "He gives them rice.", "m": "story-detail" },
+        { "t": "He sells them to the men.", "m": "story-detail" } ],
+        "why": "The story says Lolo sets a trap when Carlo hears mice in the kitchen." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Carlo and his cousins catch twenty ___ with a big net.\"", "choices": [
+        { "t": "fish", "ok": true }, { "t": "fishes", "m": "s-on-same" } ],
+        "why": "Fish stays the same for one and more than one: twenty fish." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"This year, two ___ from the city visit the farm.\"", "choices": [
+        { "t": "men", "ok": true }, { "t": "mans", "m": "regular-s" }, { "t": "mens", "m": "double-plural" } ],
+        "why": "Man changes to men for more than one. Men already means more than one, so no -s." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the word that means more than one.", "text": "The children laugh when one fish jumps out.", "answer": "children",
+        "wrongs": [ { "t": "fish", "m": "plural-for-singular" } ],
+        "why": "Children means more than one child. \"One fish\" is just one." }
+    ]
+  },
+  "lesson": {
+    "rule": "Most nouns add -s for more than one. Some nouns change inside instead: child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth, mouse → mice. Fish and sheep stay the same.",
+    "filipino": "Karaniwang dinadagdagan ng -s ang pangngalan kapag marami. Pero may mga salitang nagbabago ng anyo: child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth, mouse → mice. Hindi nagbabago ang fish at sheep.",
+    "examples": [
+      "Lolo has a fish pond and three *sheep*.",
+      "Two *men* from the city visit the farm.",
+      "The *children* laugh when one fish jumps out.",
+      "Many *people* in the barangay say Lolo's fish are the best."
+    ],
+    "pair": { "right": "Two children play outside.", "wrong": "Two childs play outside.", "note": "Child does not take -s. It changes to children." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "One child, two ___.", "choices": [
+        { "t": "children", "ok": true }, { "t": "childs", "m": "regular-s" } ],
+        "why": "Child changes to children for more than one." },
+      { "kind": "choose", "type": "mc", "prompt": "Jomar hurt his left ___ in the game.", "choices": [
+        { "t": "foot", "ok": true }, { "t": "feet", "m": "plural-for-singular" } ],
+        "why": "His left foot is just one, so we use foot." }
+    ]
+  },
+  "mistakes": {
+    "regular-s": { "say": "This noun does not take -s. It changes inside: child → children, man → men, foot → feet, tooth → teeth, mouse → mice.", "stage": 0 },
+    "double-plural": { "say": "This word already means more than one (people, men, children, feet). Do not add -s to it.", "stage": 1 },
+    "singular-for-plural": { "say": "Look at the number word (two, many, all). It means more than one, so use the plural: children, women, people.", "stage": 0 },
+    "plural-for-singular": { "say": "Look at the word before the noun: a, one, each, my left. It means just one, so use the one-form: foot, tooth, mouse.", "stage": 1 },
+    "s-on-same": { "say": "Some nouns stay the same for one and more than one: one fish, ten fish; one sheep, five sheep.", "stage": 1 },
+    "not-a-plural": { "say": "Look for the word that names more than one thing. A word like plaza or game names just one.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Three children play tumbang preso in the street.", "note": "Children is the plural of child, so this is right." },
+        { "s": "My lolo has five sheep on his farm.", "note": "Sheep stays the same for more than one, so five sheep is right." },
+        { "s": "The two women sell vegetables at the palengke.", "note": "Women is the plural of woman, so this is right." },
+        { "s": "Jomar brushes his teeth after every meal.", "note": "Teeth is the plural of tooth, so this is right." },
+        { "s": "Many people watch the fiesta parade.", "note": "People is the plural of person, so this is right." },
+        { "s": "Our cat caught two mice last night.", "note": "Mice is the plural of mouse, so this is right." },
+        { "s": "My feet hurt after the fun run.", "note": "Feet is the plural of foot, so this is right." },
+        { "s": "We caught ten fish in the river.", "note": "Fish stays the same for more than one, so ten fish is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "The childs are playing in the rain.", "m": "regular-s", "note": "Child does not take -s. It should be children." },
+        { "s": "Two mans carry the speakers to the stage.", "m": "regular-s", "note": "Man does not take -s. It should be men." },
+        { "s": "Many peoples went to the basketball game.", "m": "double-plural", "note": "People already means more than one. It should be people, with no -s." },
+        { "s": "My foots are wet from the flood.", "m": "regular-s", "note": "Foot does not take -s. It should be feet." },
+        { "s": "Lolo has two sheeps and a goat.", "m": "s-on-same", "note": "Sheep stays the same for more than one. It should be two sheep." },
+        { "s": "The dentist cleaned all my tooths.", "m": "regular-s", "note": "Tooth does not take -s. It should be teeth." },
+        { "s": "Five woman joined the Zumba class.", "m": "singular-for-plural", "note": "Five means more than one, so it should be women." },
+        { "s": "The mens are fixing the barangay hall.", "m": "double-plural", "note": "Men already means more than one. It should be men, with no -s." }
+      ] },
+    { "id": "part-plural", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that means more than one.",
+      "text": "{text}", "answer": "{ans}",
+      "wrongs": [ { "t": "{w}", "m": "not-a-plural" } ],
+      "why": "\"{ans}\" means more than one {one}. \"{w}\" names just one thing.",
+      "vars": [
+        { "text": "The women cook pancit for the fiesta.", "ans": "women", "one": "woman", "w": "fiesta" },
+        { "text": "My little brother lost two teeth this week.", "ans": "teeth", "one": "tooth", "w": "brother" },
+        { "text": "Mang Tony saw three mice in his kitchen.", "ans": "mice", "one": "mouse", "w": "kitchen" },
+        { "text": "Those people wait for the jeepney.", "ans": "people", "one": "person", "w": "jeepney" },
+        { "text": "The children dance at the plaza.", "ans": "children", "one": "child", "w": "plaza" },
+        { "text": "Kuya washed his feet after the game.", "ans": "feet", "one": "foot", "w": "game" },
+        { "text": "Two men painted the chapel.", "ans": "men", "one": "man", "w": "chapel" }
+      ] },
+    { "id": "choose-many", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Two ___ help Lola carry the bags.", "ok": "men", "w1": "mans", "m1": "regular-s", "w2": "mens", "m2": "double-plural", "note": "Man changes to men for more than one." },
+        { "s": "The ___ play in the barangay court.", "ok": "children", "w1": "childs", "m1": "regular-s", "w2": "childrens", "m2": "double-plural", "note": "Child changes to children for more than one." },
+        { "s": "My baby cousin has four ___ now.", "ok": "teeth", "w1": "tooths", "m1": "regular-s", "w2": "teeths", "m2": "double-plural", "note": "Tooth changes to teeth for more than one." },
+        { "s": "Many ___ come to the fiesta every year.", "ok": "people", "w1": "peoples", "m1": "double-plural", "w2": "person", "m2": "singular-for-plural", "note": "Many means more than one, and person changes to people." },
+        { "s": "Ten ___ sell fish at the palengke.", "ok": "women", "w1": "womans", "m1": "regular-s", "w2": "woman", "m2": "singular-for-plural", "note": "Ten means more than one, and woman changes to women." },
+        { "s": "My ___ hurt after the long walk.", "ok": "feet", "w1": "foots", "m1": "regular-s", "w2": "feets", "m2": "double-plural", "note": "Foot changes to feet for more than one." },
+        { "s": "The cat chased three ___ out of the store.", "ok": "mice", "w1": "mouses", "m1": "regular-s", "w2": "mouse", "m2": "singular-for-plural", "note": "Three means more than one, and mouse changes to mice." },
+        { "s": "Mang Tony keeps twenty ___ in his pond.", "ok": "fish", "w1": "fishes", "m1": "s-on-same", "w2": "fishs", "m2": "s-on-same", "note": "Fish stays the same for more than one: twenty fish." }
+      ] },
+    { "id": "choose-one", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "plural-for-singular" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lolo lost one ___ last year.", "ok": "tooth", "bad": "teeth", "note": "One means just one, so we use tooth." },
+        { "s": "A ___ knocked on our door.", "ok": "person", "bad": "people", "note": "A means just one, so we use person." },
+        { "s": "There is a ___ in the kitchen!", "ok": "mouse", "bad": "mice", "note": "A means just one, so we use mouse." },
+        { "s": "My left ___ is swollen.", "ok": "foot", "bad": "feet", "note": "My left one is just one, so we use foot." },
+        { "s": "Only one ___ came to the meeting.", "ok": "woman", "bad": "women", "note": "One means just one, so we use woman." },
+        { "s": "The ___ is crying for milk.", "ok": "child", "bad": "children", "note": "The verb is shows just one, so we use child." }
+      ] },
+    { "id": "fill-bank", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Fill the gap. Word box: {box}. \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "box": "foot, feet, foots", "s": "This shoe is too small for my right ___.", "ok": "foot", "w1": "feet", "m1": "plural-for-singular", "w2": "foots", "m2": "regular-s", "note": "My right one is just one, so we use foot." },
+        { "box": "woman, women, womans", "s": "Both ___ in the photo are my titas.", "ok": "women", "w1": "woman", "m1": "singular-for-plural", "w2": "womans", "m2": "regular-s", "note": "Both means two, so we use women." },
+        { "box": "person, people, peoples", "s": "Each ___ gets one ticket.", "ok": "person", "w1": "people", "m1": "plural-for-singular", "w2": "peoples", "m2": "double-plural", "note": "Each means one at a time, so we use person." },
+        { "box": "child, children, childs", "s": "All the ___ in our barangay got free vitamins.", "ok": "children", "w1": "child", "m1": "singular-for-plural", "w2": "childs", "m2": "regular-s", "note": "All means more than one, so we use children." },
+        { "box": "mouse, mice, mouses", "s": "One ___ ran across the floor.", "ok": "mouse", "w1": "mice", "m1": "plural-for-singular", "w2": "mouses", "m2": "regular-s", "note": "One means just one, so we use mouse." },
+        { "box": "man, men, mans", "s": "Two ___ fixed the broken jeepney.", "ok": "men", "w1": "man", "m1": "singular-for-plural", "w2": "mans", "m2": "regular-s", "note": "Two means more than one, so we use men." },
+        { "box": "sheep, sheeps, sheepes", "s": "Lolo sold six ___ at the market.", "ok": "sheep", "w1": "sheeps", "m1": "s-on-same", "w2": "sheepes", "m2": "s-on-same", "note": "Sheep stays the same for more than one: six sheep." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the plural of \"{one}\": \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "one": "child", "s": "The ___ sing in the church choir.", "ok": "children", "w1": "childs", "m1": "regular-s", "w2": "childrens", "m2": "double-plural", "note": "Child changes to children." },
+        { "one": "man", "s": "Three ___ play chess at the barber shop.", "ok": "men", "w1": "mans", "m1": "regular-s", "w2": "mens", "m2": "double-plural", "note": "Man changes to men." },
+        { "one": "tooth", "s": "Brush your ___ before bed.", "ok": "teeth", "w1": "tooths", "m1": "regular-s", "w2": "teeths", "m2": "double-plural", "note": "Tooth changes to teeth." },
+        { "one": "foot", "s": "Mika danced until her ___ hurt.", "ok": "feet", "w1": "foots", "m1": "regular-s", "w2": "feets", "m2": "double-plural", "note": "Foot changes to feet." },
+        { "one": "mouse", "s": "The ___ ate the rice in our kitchen.", "ok": "mice", "w1": "mouses", "m1": "regular-s", "w2": "mices", "m2": "double-plural", "note": "Mouse changes to mice." },
+        { "one": "woman", "s": "The ___ of the barangay cooked for the feeding program.", "ok": "women", "w1": "womans", "m1": "regular-s", "w2": "womens", "m2": "double-plural", "note": "Woman changes to women." },
+        { "one": "sheep", "s": "We counted nine ___ in the field.", "ok": "sheep", "w1": "sheeps", "m1": "s-on-same", "w2": "sheepes", "m2": "s-on-same", "note": "Sheep stays the same: nine sheep." },
+        { "one": "fish", "s": "Kuya caught five ___ today.", "ok": "fish", "w1": "fishes", "m1": "s-on-same", "w2": "fishs", "m2": "s-on-same", "note": "Fish stays the same: five fish." }
+      ] },
+    { "id": "fill-people", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the plural of \"person\": \"{s}\"",
+      "accept": ["people", "persons"], "wrongs": [ { "t": "peoples", "m": "double-plural" }, { "t": "person", "m": "singular-for-plural" } ],
+      "why": "Person changes to people for more than one.",
+      "vars": [
+        { "s": "Fifty ___ joined the clean-up drive." }
+      ] },
+    { "id": "order-pl", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "\"{a} {b} {c} {d}\" {note}",
+      "vars": [
+        { "a": "The", "b": "children", "c": "play", "d": "in the rain.", "note": "Children is the plural of child." },
+        { "a": "Lolo", "b": "has", "c": "three", "d": "sheep.", "note": "Sheep stays the same for more than one." },
+        { "a": "Two", "b": "men", "c": "fix", "d": "the roof.", "note": "Men is the plural of man." },
+        { "a": "My", "b": "feet", "c": "are", "d": "tired.", "note": "Feet is the plural of foot." },
+        { "a": "Many", "b": "people", "c": "ride", "d": "the jeepney.", "note": "People is the plural of person." },
+        { "a": "The", "b": "women", "c": "sell", "d": "fish.", "note": "Women is the plural of woman." }
+      ] },
+    { "id": "why-pl", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{m}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "There are two ___ at the gate.", "ok": "men", "bad": "mans", "m": "regular-s", "reason": "Man changes to men for more than one.", "wrongreason": "Most nouns just add -s." },
+        { "s": "Lolo has ten ___ on his farm.", "ok": "sheep", "bad": "sheeps", "m": "s-on-same", "reason": "Sheep stays the same for one and more than one.", "wrongreason": "Ten means more than one, so add -s." },
+        { "s": "I have a pain in one ___.", "ok": "tooth", "bad": "teeth", "m": "plural-for-singular", "reason": "One means just one, so use tooth.", "wrongreason": "Teeth is the right word for any number." },
+        { "s": "The ___ are ready for the program.", "ok": "children", "bad": "childrens", "m": "double-plural", "reason": "Children already means more than one.", "wrongreason": "Are means more than one, so add -s." },
+        { "s": "Many ___ like halo-halo.", "ok": "people", "bad": "peoples", "m": "double-plural", "reason": "People already means more than one person.", "wrongreason": "Many needs a word with -s." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Both of my ___ are swollen after the hike.", "ok": "feet", "w1": "foots", "m1": "regular-s", "w2": "foot", "m2": "singular-for-plural", "note": "Both means two, and foot changes to feet." },
+        { "s": "Lyka has a sore ___, so she cannot eat chicharon.", "ok": "tooth", "w1": "teeth", "m1": "plural-for-singular", "w2": "tooths", "m2": "regular-s", "note": "A sore one means just one, so we use tooth." },
+        { "s": "Our barangay has more than five hundred ___.", "ok": "people", "w1": "peoples", "m1": "double-plural", "w2": "person", "m2": "singular-for-plural", "note": "Five hundred means more than one, and person changes to people." },
+        { "s": "The two ___ in the van are my titos.", "ok": "men", "w1": "mens", "m1": "double-plural", "w2": "man", "m2": "singular-for-plural", "note": "Two means more than one, and man changes to men." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type the right form of the word in brackets: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "The ___ (child) on our street love mobile games.", "ok": "children", "w1": "childs", "m1": "regular-s", "note": "Love shows more than one, so child changes to children." },
+        { "s": "My uncle raises goats and ___ (sheep).", "ok": "sheep", "w1": "sheeps", "m1": "s-on-same", "note": "Sheep stays the same for more than one." }
+      ] }
+  ]
+}

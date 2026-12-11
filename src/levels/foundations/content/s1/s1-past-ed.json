@@ -1,0 +1,201 @@
+{
+  "id": "s1-past-ed",
+  "stage": 1,
+  "order": 4,
+  "title": "Past tense with -ed",
+  "deped": "Grade 3: use the simple past tense of regular verbs",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Best Brownout",
+    "text": "Last Friday, the power stopped at seven in our barangay. The street was dark and hot. My little brother cried in the dark.\nAte Mika opened all the windows. Then Lola started a story about the old days, before phones and TV. We listened and laughed.\nKuya Jomar played his guitar. Our neighbors joined us outside, and everyone danced on the street.\nAt ten, the lights came back. But we stayed outside a little longer. It was the best brownout ever.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What did Ate Mika do when the power stopped?", "choices": [
+        { "t": "She opened all the windows.", "ok": true },
+        { "t": "She played the guitar.", "m": "story-detail" },
+        { "t": "She told a story about the old days.", "m": "story-detail" } ],
+        "why": "The story says Ate Mika opened all the windows." },
+      { "kind": "read", "type": "mc", "prompt": "What time did the lights come back?", "choices": [
+        { "t": "At ten.", "ok": true },
+        { "t": "At seven.", "m": "story-detail" },
+        { "t": "The next morning.", "m": "story-detail" } ],
+        "why": "The story says, \"At ten, the lights came back.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Last Friday, the power ___ at seven in our barangay.\"", "choices": [
+        { "t": "stopped", "ok": true }, { "t": "stops", "m": "present-for-past" }, { "t": "stoped", "m": "double-consonant" } ],
+        "why": "Last Friday is in the past, and stop doubles the p: stopped." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"My little brother ___ in the dark.\"", "choices": [
+        { "t": "cried", "ok": true }, { "t": "cryed", "m": "y-to-ied" }, { "t": "cry", "m": "no-ed" } ],
+        "why": "Cry ends in a consonant + y, so y changes to i: cried." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the verb that tells a finished action.", "text": "Kuya Jomar played his guitar.", "answer": "played",
+        "wrongs": [ { "t": "guitar", "m": "not-a-verb" } ],
+        "why": "\"Played\" is the action. It ends in -ed because it already happened." }
+    ]
+  },
+  "lesson": {
+    "rule": "Add -ed to a verb when the action is already finished (yesterday, last week, ago): play → played. Spelling: verbs that end in e add only -d (danced), consonant + y changes to -ied (cried), and short verbs like stop double the last letter (stopped). After did or didn't, use the verb with no -ed (did play).",
+    "filipino": "Dagdagan ng -ed ang pandiwa kapag tapos na ang kilos (yesterday, last week, ago): play → played. Kung nagtatapos sa e, -d lang (danced). Kung katinig + y, gawing i ang y (cried). Sa maiikling pandiwa tulad ng stop, doblehin ang huling titik (stopped).",
+    "examples": [
+      "Last Friday, the power *stopped* at seven.",
+      "My little brother *cried* in the dark.",
+      "Ate Mika *opened* all the windows.",
+      "Everyone *danced* on the street."
+    ],
+    "pair": { "right": "Yesterday, Nico walked to school.", "wrong": "Yesterday, Nico walk to school.", "note": "Yesterday is in the past, so walk needs -ed." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Yesterday, I ___ my room.", "choices": [
+        { "t": "cleaned", "ok": true }, { "t": "clean", "m": "no-ed" } ],
+        "why": "Yesterday is in the past, so the verb takes -ed: cleaned." },
+      { "kind": "choose", "type": "mc", "prompt": "Did you ___ the news last night?", "choices": [
+        { "t": "watch", "ok": true }, { "t": "watched", "m": "did-plus-ed" } ],
+        "why": "After did, the verb has no -ed: did you watch." }
+    ]
+  },
+  "mistakes": {
+    "no-ed": { "say": "Look for the time word (yesterday, last week, ago). The action is finished, so the verb needs -ed.", "stage": 0 },
+    "present-for-past": { "say": "Look at the time word. It is in the past, so use -ed, not -s: walked, not walks.", "stage": 1 },
+    "did-plus-ed": { "say": "Look for did or didn't. Did already shows the past, so the verb after it has no -ed: did walk, didn't play.", "stage": 1 },
+    "double-consonant": { "say": "Look at the end of the verb. Short verbs that end in one vowel + one consonant double the last letter: stop → stopped, plan → planned.", "stage": 1 },
+    "y-to-ied": { "say": "Look at the letter before y. Consonant + y: change y to i and add -ed (cry → cried). Vowel + y: just add -ed (play → played).", "stage": 1 },
+    "e-ending": { "say": "Look at the end of the verb. It already ends in e, so add only -d: dance → danced, smile → smiled.", "stage": 1 },
+    "not-a-verb": { "say": "A verb is the action word: what someone or something did.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Yesterday, Bea cooked adobo for the whole family.", "note": "Yesterday is in the past, so cooked with -ed is right." },
+        { "s": "We played basketball last Sunday.", "note": "Last Sunday is in the past, so played is right." },
+        { "s": "My baby sister cried all night.", "note": "Cry ends in a consonant + y, so cried is right." },
+        { "s": "The jeepney stopped near the school gate.", "note": "Stop doubles the p before -ed, so stopped is right." },
+        { "s": "Carlo danced with his crew at the fiesta.", "note": "Dance ends in e, so we add only -d: danced is right." },
+        { "s": "Lola watched her favorite teleserye last night.", "note": "Last night is in the past, so watched is right." },
+        { "s": "Jomar studied for the quiz two days ago.", "note": "Study ends in a consonant + y, so studied is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Yesterday, Nico walk to school in the rain.", "m": "no-ed", "note": "Yesterday is in the past, so it should be walked." },
+        { "s": "Last week, my tita visits us from Manila.", "m": "present-for-past", "note": "Last week is in the past, so it should be visited." },
+        { "s": "Mika did finished her project on time.", "m": "did-plus-ed", "note": "After did, the verb has no -ed. It should be finished (or did finish)." },
+        { "s": "The bus stoped in front of the mall.", "m": "double-consonant", "note": "Stop doubles the p: stopped." },
+        { "s": "The baby cryed when the karaoke started.", "m": "y-to-ied", "note": "Cry ends in a consonant + y, so it should be cried." },
+        { "s": "Two days ago, we clean the classroom.", "m": "no-ed", "note": "Two days ago is in the past, so it should be cleaned." },
+        { "s": "He didn't liked the new song.", "m": "did-plus-ed", "note": "After didn't, the verb has no -ed. It should be didn't like." },
+        { "s": "Last summer, Lyka moveed to Cebu.", "m": "e-ending", "note": "Move already ends in e, so add only -d: moved." }
+      ] },
+    { "id": "part-verb", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the verb that tells a finished action.",
+      "text": "{text}", "answer": "{ans}",
+      "wrongs": [ { "t": "{w}", "m": "not-a-verb" } ],
+      "why": "\"{ans}\" is the action, and -ed shows it already happened.",
+      "vars": [
+        { "text": "Carlo washed the jeepney last Saturday.", "ans": "washed", "w": "jeepney" },
+        { "text": "My friends visited the museum last month.", "ans": "visited", "w": "museum" },
+        { "text": "Lyka planted tomatoes in the backyard.", "ans": "planted", "w": "tomatoes" },
+        { "text": "We waited for the tricycle yesterday.", "ans": "waited", "w": "tricycle" },
+        { "text": "Lola fried bananas for merienda.", "ans": "fried", "w": "bananas" },
+        { "text": "The team practiced for three hours.", "ans": "practiced", "w": "hours" }
+      ] },
+    { "id": "choose-past", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Yesterday, Jomar ___ his bike.", "ok": "cleaned", "w1": "clean", "m1": "no-ed", "w2": "cleans", "m2": "present-for-past", "note": "Yesterday is in the past: cleaned." },
+        { "s": "Last night, we ___ a movie on my phone.", "ok": "watched", "w1": "watch", "m1": "no-ed", "w2": "watches", "m2": "present-for-past", "note": "Last night is in the past: watched." },
+        { "s": "Bea ___ her lola in the hospital last week.", "ok": "visited", "w1": "visit", "m1": "no-ed", "w2": "visits", "m2": "present-for-past", "note": "Last week is in the past: visited." },
+        { "s": "The kids ___ in the rain an hour ago.", "ok": "played", "w1": "play", "m1": "no-ed", "w2": "plaied", "m2": "y-to-ied", "note": "Play has a vowel before y, so just add -ed: played." },
+        { "s": "Carlo ___ the steps for our project yesterday.", "ok": "planned", "w1": "planed", "m1": "double-consonant", "w2": "plan", "m2": "no-ed", "note": "Plan doubles the n before -ed: planned." },
+        { "s": "My tita ___ in a hotel in Dubai two years ago.", "ok": "worked", "w1": "work", "m1": "no-ed", "w2": "works", "m2": "present-for-past", "note": "Two years ago is in the past: worked." },
+        { "s": "The baby ___ when the dog barked.", "ok": "cried", "w1": "cryed", "m1": "y-to-ied", "w2": "cries", "m2": "present-for-past", "note": "Barked shows the past, and cry changes y to i: cried." },
+        { "s": "Last Monday, our adviser ___ our names.", "ok": "called", "w1": "call", "m1": "no-ed", "w2": "calls", "m2": "present-for-past", "note": "Last Monday is in the past: called." },
+        { "s": "Ate ___ the rice an hour ago.", "ok": "cooked", "w1": "cook", "m1": "no-ed", "w2": "cooks", "m2": "present-for-past", "note": "An hour ago is in the past: cooked." }
+      ] },
+    { "id": "choose-did", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "did-plus-ed" } ],
+      "why": "After {did}, the verb has no -ed: {ok}.",
+      "vars": [
+        { "s": "Did you ___ the dishes last night?", "ok": "wash", "bad": "washed", "did": "did" },
+        { "s": "Nico didn't ___ the game last Saturday.", "ok": "watch", "bad": "watched", "did": "didn't" },
+        { "s": "Did Lyka ___ the TikTok video yesterday?", "ok": "post", "bad": "posted", "did": "did" }
+      ] },
+    { "id": "fill-bank", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Fill the gap. Word box: {box}. \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "box": "stopped, stoped, stops", "s": "The rain ___ at noon yesterday.", "ok": "stopped", "w1": "stoped", "m1": "double-consonant", "w2": "stops", "m2": "present-for-past", "note": "Yesterday is in the past, and stop doubles the p: stopped." },
+        { "box": "studied, studyed, study", "s": "Jomar ___ hard for the exam last week.", "ok": "studied", "w1": "studyed", "m1": "y-to-ied", "w2": "study", "m2": "no-ed", "note": "Study ends in a consonant + y, so y changes to i: studied." },
+        { "box": "decorated, decorate, decorates", "s": "We ___ the room for the party last Friday.", "ok": "decorated", "w1": "decorate", "m1": "no-ed", "w2": "decorates", "m2": "present-for-past", "note": "Last Friday is in the past: decorated." },
+        { "box": "missed, miss, misses", "s": "Mika ___ the bus yesterday morning.", "ok": "missed", "w1": "miss", "m1": "no-ed", "w2": "misses", "m2": "present-for-past", "note": "Yesterday morning is in the past: missed." },
+        { "box": "dropped, droped, drop", "s": "Kuya ___ his phone on the jeepney last week.", "ok": "dropped", "w1": "droped", "m1": "double-consonant", "w2": "drop", "m2": "no-ed", "note": "Drop doubles the p before -ed: dropped." },
+        { "box": "thanked, thank, thanks", "s": "The players ___ the coach after the game last night.", "ok": "thanked", "w1": "thank", "m1": "no-ed", "w2": "thanks", "m2": "present-for-past", "note": "Last night is in the past: thanked." },
+        { "box": "fixed, fix, fixes", "s": "Lolo ___ the fence two days ago.", "ok": "fixed", "w1": "fix", "m1": "no-ed", "w2": "fixes", "m2": "present-for-past", "note": "Two days ago is in the past: fixed." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the past form of the verb in brackets: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{base}", "m": "no-ed" }, { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Yesterday, Bea ___ (stop) at the sari-sari store.", "ok": "stopped", "base": "stop", "bad": "stoped", "m": "double-consonant", "note": "Stop doubles the p before -ed: stopped." },
+        { "s": "Last night, the baby ___ (cry) for milk.", "ok": "cried", "base": "cry", "bad": "cryed", "m": "y-to-ied", "note": "Cry ends in a consonant + y, so y changes to i: cried." },
+        { "s": "We ___ (dance) at the fiesta last week.", "ok": "danced", "base": "dance", "bad": "danceed", "m": "e-ending", "note": "Dance already ends in e, so add only -d: danced." },
+        { "s": "Carlo ___ (play) mobile games until midnight last night.", "ok": "played", "base": "play", "bad": "plaied", "m": "y-to-ied", "note": "Play has a vowel before y, so just add -ed: played." },
+        { "s": "My lolo ___ (carry) a sack of rice yesterday.", "ok": "carried", "base": "carry", "bad": "carryed", "m": "y-to-ied", "note": "Carry ends in a consonant + y, so y changes to i: carried." },
+        { "s": "The tricycle ___ (pass) our house an hour ago.", "ok": "passed", "base": "pass", "bad": "passes", "m": "present-for-past", "note": "An hour ago is in the past, so add -ed: passed." },
+        { "s": "Two weeks ago, Lyka ___ (join) the dance crew.", "ok": "joined", "base": "join", "bad": "joins", "m": "present-for-past", "note": "Two weeks ago is in the past, so add -ed: joined." },
+        { "s": "Nico ___ (plan) a surprise for his mom last Sunday.", "ok": "planned", "base": "plan", "bad": "planed", "m": "double-consonant", "note": "Plan doubles the n before -ed: planned." },
+        { "s": "The jeepney driver ___ (smile) at us yesterday.", "ok": "smiled", "base": "smile", "bad": "smileed", "m": "e-ending", "note": "Smile already ends in e, so add only -d: smiled." }
+      ] },
+    { "id": "order-past", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "\"{a} {b} {c} {d}\" {note}",
+      "vars": [
+        { "a": "Yesterday,", "b": "we", "c": "cleaned", "d": "the court.", "note": "Who comes first, then the verb with -ed." },
+        { "a": "Mika", "b": "washed", "c": "the dishes", "d": "last night.", "note": "The verb has -ed because last night is in the past." },
+        { "a": "Lolo", "b": "planted", "c": "a mango tree", "d": "last year.", "note": "The verb has -ed because last year is in the past." },
+        { "a": "Did", "b": "you", "c": "watch", "d": "the game?", "note": "After did, the verb has no -ed." },
+        { "a": "Carlo", "b": "stopped", "c": "at", "d": "the gate.", "note": "Stop doubles the p: stopped." },
+        { "a": "The baby", "b": "cried", "c": "on", "d": "the jeepney.", "note": "Cry changes y to i: cried." }
+      ] },
+    { "id": "why-past", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{m}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Last Sunday, we ___ to the beach.", "ok": "walked", "bad": "walk", "m": "no-ed", "reason": "Last Sunday tells us the action is finished.", "wrongreason": "We means more than one person." },
+        { "s": "Did Jomar ___ his homework?", "ok": "finish", "bad": "finished", "m": "did-plus-ed", "reason": "After did, the verb has no -ed.", "wrongreason": "The homework is done, so add -ed." },
+        { "s": "The baby ___ all night.", "ok": "cried", "bad": "cryed", "m": "y-to-ied", "reason": "Cry ends in a consonant + y, so y changes to i.", "wrongreason": "Just add -ed to every verb." },
+        { "s": "Kuya ___ his phone in the canal.", "ok": "dropped", "bad": "droped", "m": "double-consonant", "reason": "Drop ends in one vowel + one consonant, so the p doubles.", "wrongreason": "Drop already has a p, so add only -ed." },
+        { "s": "Yesterday, Lyka ___ for two hours.", "ok": "practiced", "bad": "practices", "m": "present-for-past", "reason": "Yesterday is in the past.", "wrongreason": "Lyka is one person, so add -s." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lyka didn't ___ for the test, so she ___ about it all night.", "ok": "study / worried", "w1": "studied / worried", "m1": "did-plus-ed", "w2": "study / worry", "m2": "no-ed", "note": "After didn't, use study with no -ed. The second verb tells the past, so worry becomes worried." },
+        { "s": "Two years ago, my kuya ___ to Qatar for work.", "ok": "moved", "w1": "moves", "m1": "present-for-past", "w2": "move", "m2": "no-ed", "note": "Two years ago is in the past, and move ends in e: moved." },
+        { "s": "The crowd ___ when Carlo scored.", "ok": "cheered", "w1": "cheers", "m1": "present-for-past", "w2": "cheer", "m2": "no-ed", "note": "Scored shows the past, so cheer needs -ed too: cheered." },
+        { "s": "Last month, Bea ___ for a scholarship.", "ok": "applied", "w1": "applyed", "m1": "y-to-ied", "w2": "apply", "m2": "no-ed", "note": "Apply ends in a consonant + y, so y changes to i: applied." },
+        { "s": "The jeepney ___ suddenly, so we ___.", "ok": "stopped / screamed", "w1": "stoped / screamed", "m1": "double-consonant", "w2": "stopped / scream", "m2": "no-ed", "note": "Both actions are finished: stopped (double p) and screamed." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type the past form of the verb in brackets: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{base}", "m": "no-ed" }, { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Last Christmas, we all ___ (hug) Tita when she came home from Italy.", "ok": "hugged", "base": "hug", "bad": "huged", "m": "double-consonant", "note": "Hug doubles the g before -ed: hugged." },
+        { "s": "Yesterday, Lola ___ (try) the new milk tea shop.", "ok": "tried", "base": "try", "bad": "tryed", "m": "y-to-ied", "note": "Try ends in a consonant + y, so y changes to i: tried." }
+      ] }
+  ]
+}

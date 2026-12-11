@@ -1,0 +1,211 @@
+{
+  "id": "s2-compound-sentences",
+  "stage": 2,
+  "order": 9,
+  "title": "and, but, or, so",
+  "deped": "Grade 4: compose compound sentences using the conjunctions and, but, or, so",
+  "status": "ai-draft",
+  "story": {
+    "title": "Carlo's New Phone",
+    "text": "Carlo wanted a new phone, but his parents could not buy one. His old phone was slow, and the screen had a big crack.\nHe thought about it for a week. He could wait for Christmas, or he could earn the money himself. Carlo chose the second plan.\nHis tito owned a carinderia near the jeepney terminal, so Carlo asked for a job. He washed dishes on Saturdays, and he served food on Sundays. The work was hard, but the drivers were kind to him. Some of them gave him tips.\nAfter three months, Carlo had enough money. He went to the mall with his kuya, and they looked at every phone. He picked a cheap one with a good camera, so he still had money for load.\n\"You worked hard for it,\" his mother said, and she gave him a new phone case.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why did Carlo work at the carinderia?", "choices": [
+        { "t": "He wanted to earn money for a new phone.", "ok": true },
+        { "t": "His tito was sick and needed help.", "m": "story-detail" },
+        { "t": "He wanted free food every day.", "m": "story-detail" } ],
+        "why": "His parents could not buy a new phone, so Carlo chose to earn the money himself." },
+      { "kind": "read", "type": "mc", "prompt": "Why did Carlo still have money for load?", "choices": [
+        { "t": "He picked a cheap phone.", "ok": true },
+        { "t": "His kuya paid for the phone.", "m": "story-detail" },
+        { "t": "His mother gave him money.", "m": "story-detail" } ],
+        "why": "The story says he picked a cheap phone with a good camera, so he still had money for load." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Carlo wanted a new phone, ___ his parents could not buy one.\"", "choices": [
+        { "t": "but", "ok": true }, { "t": "so", "m": "need-but" }, { "t": "or", "m": "need-but" } ],
+        "why": "Wanting a phone and not getting one are opposite ideas, so use but." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"His tito owned a carinderia near the jeepney terminal, ___ Carlo asked for a job.\"", "choices": [
+        { "t": "so", "ok": true }, { "t": "but", "m": "need-so" }, { "t": "or", "m": "need-so" } ],
+        "why": "Asking for a job is the result of his tito owning a carinderia, so use so." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"He could wait for Christmas, ___ he could earn the money himself.\"", "choices": [
+        { "t": "or", "ok": true }, { "t": "so", "m": "need-or" }, { "t": "but so", "m": "double-connector" } ],
+        "why": "Carlo had to pick one of two plans, so use or." }
+    ]
+  },
+  "lesson": {
+    "rule": "You can join two full sentences with a comma and a joining word. Use and to add an idea, but for an opposite idea, or for a choice, and so for a result. Each part keeps its own subject and verb.",
+    "filipino": "Maaaring pagsamahin ang dalawang buong pangungusap gamit ang kuwit at isang pang-ugnay. And para magdagdag, but para sa salungat, or para sa pagpili, at so para sa resulta. May sariling simuno at pandiwa ang bawat bahagi.",
+    "examples": [
+      "Carlo wanted a new phone, *but* his parents could not buy one.",
+      "He could wait for Christmas, *or* he could earn the money himself.",
+      "His tito owned a carinderia near the jeepney terminal, *so* Carlo asked for a job.",
+      "He washed dishes on Saturdays, *and* he served food on Sundays."
+    ],
+    "pair": { "right": "It was raining, so we stayed home.", "wrong": "It was raining, but so we stayed home.", "note": "Use only one joining word. Staying home is the result, so use so." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "I was hungry, ___ I ate a sandwich.", "choices": [
+        { "t": "so", "ok": true }, { "t": "but", "m": "need-so" } ],
+        "why": "Eating is the result of being hungry, so use so." },
+      { "kind": "choose", "type": "mc", "prompt": "We can walk, ___ we can take a tricycle.", "choices": [
+        { "t": "or", "ok": true }, { "t": "but", "m": "need-or" } ],
+        "why": "We pick one of two ways to go, so use or." }
+    ]
+  },
+  "mistakes": {
+    "need-and": { "say": "Look at the two ideas. They just go together: nothing is opposite and nothing is a result. Use and to add one idea to the other.", "stage": 2 },
+    "need-but": { "say": "Look at the second idea. It is opposite or surprising after the first one, so use but.", "stage": 2 },
+    "need-so": { "say": "Look at the second idea. It happens because of the first one. It is the result, so use so.", "stage": 2 },
+    "need-or": { "say": "Look at the two ideas. You can pick only one of them. That is a choice, so use or.", "stage": 2 },
+    "double-connector": { "say": "Look between the two ideas. Use only one joining word there: but or so, not but so.", "stage": 2 },
+    "missing-subject": { "say": "Look at the part after the joining word. It needs its own subject before the verb: ..., so she went home.", "stage": 2 },
+    "run-on": { "say": "These are two full sentences pushed together. Join them with a comma and a joining word (and, but, or, so).", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "It rained hard, so the game stopped.", "why": "The game stopped because of the rain. That is a result, so so is right." },
+        { "s": "Mika likes K-pop, but her brother likes rap.", "why": "The two ideas are different, so but is right." },
+        { "s": "We can eat at the carinderia, or we can cook at home.", "why": "We pick only one, so or is right." },
+        { "s": "Lola cooked adobo, and Lolo cooked rice.", "why": "The second idea just adds to the first, so and is right." },
+        { "s": "The jeepney was full, so we took a tricycle.", "why": "Taking a tricycle is the result of the full jeepney, so so is right." },
+        { "s": "Nico studied hard, but he still failed the quiz.", "why": "Failing after studying hard is a surprise, so but is right." },
+        { "s": "You can text me, or you can call me.", "why": "You pick one way, so or is right." },
+        { "s": "The fiesta ended, and the people went home.", "why": "The second idea just adds what happened next, so and is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "I was sleepy, but I went to bed early.", "m": "need-so", "why": "Going to bed early is the result of being sleepy: I was sleepy, so I went to bed early." },
+        { "s": "Bea is tall, so her sister is short.", "m": "need-but", "why": "Tall and short are opposite: Bea is tall, but her sister is short." },
+        { "s": "The road was flooded, but so we stayed home.", "m": "double-connector", "why": "Use one joining word: The road was flooded, so we stayed home." },
+        { "s": "Carlo was tired, so went to bed.", "m": "missing-subject", "why": "The second part needs a subject: Carlo was tired, so he went to bed." },
+        { "s": "My phone died I could not reply.", "m": "run-on", "why": "Two full sentences need a comma and a joining word: My phone died, so I could not reply." },
+        { "s": "Mama was sick, but she stayed in bed.", "m": "need-so", "why": "Staying in bed is the result of being sick: Mama was sick, so she stayed in bed." },
+        { "s": "I invited Lyka, so she did not come.", "m": "need-but", "why": "Not coming is a surprise after an invitation: I invited Lyka, but she did not come." },
+        { "s": "The rain stopped we went outside.", "m": "run-on", "why": "Two full sentences need a comma and a joining word: The rain stopped, so we went outside." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Find the error. Tap the joining word that does not fit.",
+      "text": "{s}", "answer": "{w}",
+      "why": "{why}",
+      "vars": [
+        { "s": "It was very hot, but we turned on the electric fan.", "w": "but", "why": "Turning on the fan is the result of the heat, so use so." },
+        { "s": "Lyka wanted to join the crew, so her mother said no.", "w": "so", "why": "Her mother saying no is the opposite of what Lyka wanted, so use but." },
+        { "s": "We can eat now, so we can eat later.", "w": "so", "why": "We pick one time to eat, so use or." },
+        { "s": "The store was closed, or we went home.", "w": "or", "why": "Going home is the result of the closed store, so use so." },
+        { "s": "Nico is short, so he plays basketball very well.", "w": "so", "why": "Playing well is a surprise for a short player, so use but." },
+        { "s": "You can sit here, but you can sit near the window.", "w": "but", "why": "You pick one seat, so use or." }
+      ] },
+    { "id": "choose-so", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the joining word: \"{a}, ___ {b}\"",
+      "choices": [ { "t": "so", "ok": true }, { "t": "but", "m": "need-so" }, { "t": "or", "m": "need-so" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "I forgot my umbrella", "b": "I got wet.", "why": "Getting wet is the result of forgetting the umbrella, so use so." },
+        { "a": "The pancit was delicious", "b": "we ordered more.", "why": "Ordering more is the result of the delicious pancit, so use so." },
+        { "a": "Kuya had no load", "b": "he could not call us.", "why": "Not calling is the result of having no load, so use so." },
+        { "a": "The road was flooded", "b": "the classes were suspended.", "why": "The classes stopped because of the flood. That is a result, so use so." }
+      ] },
+    { "id": "choose-but", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the joining word: \"{a}, ___ {b}\"",
+      "choices": [ { "t": "but", "ok": true }, { "t": "so", "m": "need-but" }, { "t": "or", "m": "need-but" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "Bea studied all night", "b": "she still felt nervous.", "why": "Feeling nervous after studying is a surprise, so use but." },
+        { "a": "The phone is old", "b": "it still works well.", "why": "An old phone that works well is a surprise, so use but." },
+        { "a": "Jomar is shy", "b": "he dances in front of everyone at the fiesta.", "why": "Dancing in front of everyone is the opposite of shy, so use but." },
+        { "a": "We waited for an hour", "b": "the jeepney never came.", "why": "We waited, and the opposite of what we wanted happened, so use but." }
+      ] },
+    { "id": "choose-or", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the joining word: \"{a}, ___ {b}\"",
+      "choices": [ { "t": "or", "ok": true }, { "t": "so", "m": "need-or" }, { "t": "but", "m": "need-or" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "We can take a tricycle", "b": "we can walk to the plaza.", "why": "We pick one way to get there, so use or." },
+        { "a": "You can pay now", "b": "you can pay on Friday.", "why": "You pick one day to pay, so use or." },
+        { "a": "Mika has time for only one number. She will sing", "b": "she will dance.", "why": "Mika can do only one, so it is a choice: use or." },
+        { "a": "Do you want to eat now", "b": "do you want to eat later?", "why": "The question asks you to pick one time, so use or." }
+      ] },
+    { "id": "choose-and", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the joining word: \"{a}, ___ {b}\"",
+      "choices": [ { "t": "and", "ok": true }, { "t": "but", "m": "need-and" }, { "t": "or", "m": "need-and" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "Lolo feeds the chickens", "b": "Lola waters the plants.", "why": "Both things happen. The second idea just adds to the first, so use and." },
+        { "a": "Carlo plays the drums", "b": "his sister plays the guitar.", "why": "Both people play in the band. The second idea just adds to the first, so use and." },
+        { "a": "Nico brought the chips", "b": "Lyka brought the drinks.", "why": "Both people brought food. The second idea just adds to the first, so use and." },
+        { "a": "We cleaned the classroom", "b": "we decorated the bulletin board.", "why": "We did both jobs. The second idea just adds to the first, so use and." }
+      ] },
+    { "id": "why-join", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "Choose the joining word, then choose the reason: \"{a}, ___ {b}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "{m}" } ],
+      "reasons": [ { "t": "{r}", "ok": true }, { "t": "{wr}", "m": "{m}" } ],
+      "why": "{r}",
+      "vars": [
+        { "a": "It was raining", "b": "we stayed inside.", "ok": "so", "w": "but", "m": "need-so", "r": "Staying inside is the result of the rain.", "wr": "Staying inside is the opposite of the rain." },
+        { "a": "Jun is very tired", "b": "he keeps playing.", "ok": "but", "w": "so", "m": "need-but", "r": "Playing more is a surprise when you are tired.", "wr": "Playing more is the result of being tired." },
+        { "a": "We have time for one game only. We can play chess", "b": "we can play cards.", "ok": "or", "w": "and", "m": "need-or", "r": "We can choose only one game.", "wr": "We will play both games." },
+        { "a": "Lyka washed the plates", "b": "her brother dried them.", "ok": "and", "w": "but", "m": "need-and", "r": "The second idea just adds another job.", "wr": "Drying is the opposite of washing." },
+        { "a": "The jeepney was full", "b": "we waited for the next one.", "ok": "so", "w": "or", "m": "need-so", "r": "Waiting is the result of the full jeepney.", "wr": "We had to choose one of two things." }
+      ] },
+    { "id": "fix-mc", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version of: \"{wrong}\"",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{wrong}", "m": "missed-error" }, { "t": "{other}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "I was hungry, but I ate two cups of rice.", "right": "I was hungry, so I ate two cups of rice.", "other": "I was hungry, but so I ate two cups of rice.", "m": "double-connector", "why": "Eating is the result of being hungry, so use so, and only one joining word." },
+        { "wrong": "The rain stopped, but so we played outside.", "right": "The rain stopped, so we played outside.", "other": "The rain stopped, so played outside.", "m": "missing-subject", "why": "Use one joining word, and keep the subject we: The rain stopped, so we played outside." },
+        { "wrong": "Mika was sick, so went to the clinic.", "right": "Mika was sick, so she went to the clinic.", "other": "Mika was sick, but she went to the clinic.", "m": "need-so", "why": "The second part needs a subject, and going to the clinic is a result: so she went." },
+        { "wrong": "The movie was long we liked it.", "right": "The movie was long, but we liked it.", "other": "The movie was long, so we liked it.", "m": "need-but", "why": "Liking a long movie is a surprise, so join with a comma and but." },
+        { "wrong": "We can eat here, but we can take it home.", "right": "We can eat here, or we can take it home.", "other": "We can eat here, so we can take it home.", "m": "need-or", "why": "We pick one of two choices, so use or." },
+        { "wrong": "Nico practiced every day, but he won the contest.", "right": "Nico practiced every day, so he won the contest.", "other": "Nico practiced every day, so won the contest.", "m": "missing-subject", "why": "Winning is the result of practice, so use so, and keep the subject he." }
+      ] },
+    { "id": "join-two", "level": 3, "pool": "drill", "kind": "join", "type": "short",
+      "prompt": "Join the two sentences with and, but, or, or so. Type one sentence: \"{a}\" + \"{b}\"",
+      "accept": ["{r1}", "{r2}", "{r3}", "{r4}"], "wrongs": [ { "t": "{w}", "m": "{m}" }, { "t": "{ro}", "m": "run-on" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "The jeepney was late.", "b": "We missed the first class.", "r1": "The jeepney was late, so we missed the first class.", "r2": "The jeepney was late so we missed the first class.", "r3": "The jeepney was late, and we missed the first class.", "r4": "The jeepney was late and we missed the first class.", "w": "The jeepney was late, but we missed the first class.", "m": "need-so", "ro": "The jeepney was late we missed the first class.", "why": "Missing class is the result of the late jeepney: The jeepney was late, so we missed the first class." },
+        { "a": "The pancit looked bad.", "b": "It tasted great.", "r1": "The pancit looked bad, but it tasted great.", "r2": "The pancit looked bad but it tasted great.", "r3": "The pancit looked bad, but it tasted great.", "r4": "The pancit looked bad but it tasted great.", "w": "The pancit looked bad, so it tasted great.", "m": "need-but", "ro": "The pancit looked bad it tasted great.", "why": "Looking bad and tasting great are opposite: The pancit looked bad, but it tasted great." },
+        { "a": "Do you want fishball?", "b": "Do you want kwek-kwek?", "r1": "Do you want fishball, or do you want kwek-kwek?", "r2": "Do you want fishball or do you want kwek-kwek?", "r3": "Do you want fishball, or do you want kwek-kwek?", "r4": "Do you want fishball or do you want kwek-kwek?", "w": "Do you want fishball, so do you want kwek-kwek?", "m": "need-or", "ro": "Do you want fishball do you want kwek-kwek?", "why": "The question asks you to pick one, so use or: Do you want fishball, or do you want kwek-kwek?" },
+        { "a": "Lola cooked the rice.", "b": "Mama fried the fish.", "r1": "Lola cooked the rice, and Mama fried the fish.", "r2": "Lola cooked the rice and Mama fried the fish.", "r3": "Lola cooked the rice, and Mama fried the fish.", "r4": "Lola cooked the rice and Mama fried the fish.", "w": "Lola cooked the rice, so Mama fried the fish.", "m": "need-and", "ro": "Lola cooked the rice Mama fried the fish.", "why": "The second idea just adds another job: Lola cooked the rice, and Mama fried the fish." },
+        { "a": "It was payday.", "b": "Papa bought pizza for everyone.", "r1": "It was payday, so Papa bought pizza for everyone.", "r2": "It was payday so Papa bought pizza for everyone.", "r3": "It was payday, and Papa bought pizza for everyone.", "r4": "It was payday and Papa bought pizza for everyone.", "w": "It was payday, but Papa bought pizza for everyone.", "m": "need-so", "ro": "It was payday Papa bought pizza for everyone.", "why": "Buying pizza is the result of payday: It was payday, so Papa bought pizza for everyone." },
+        { "a": "Bea practiced her speech.", "b": "She forgot the last line.", "r1": "Bea practiced her speech, but she forgot the last line.", "r2": "Bea practiced her speech but she forgot the last line.", "r3": "Bea practiced her speech, but she forgot the last line.", "r4": "Bea practiced her speech but she forgot the last line.", "w": "Bea practiced her speech, so she forgot the last line.", "m": "need-but", "ro": "Bea practiced her speech she forgot the last line.", "why": "Forgetting after practice is a surprise: Bea practiced her speech, but she forgot the last line." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "The bus was full, but so we walked.", "r1": "The bus was full, so we walked.", "r2": "The bus was full so we walked.", "why": "Use one joining word. Walking is the result, so use so." },
+        { "wrong": "Lyka missed the jeepney, so was late.", "r1": "Lyka missed the jeepney, so she was late.", "r2": "Lyka missed the jeepney so she was late.", "why": "The second part needs its own subject: so she was late." },
+        { "wrong": "The test was easy, so I still got a low score.", "r1": "The test was easy, but I still got a low score.", "r2": "The test was easy but I still got a low score.", "why": "A low score on an easy test is a surprise, so use but." },
+        { "wrong": "We had no rice we ate bread.", "r1": "We had no rice, so we ate bread.", "r2": "We had no rice so we ate bread.", "why": "Join the two sentences with a comma and a joining word. Eating bread is the result, so use so." },
+        { "wrong": "You can text Kuya, but you can call him.", "r1": "You can text Kuya, or you can call him.", "r2": "You can text Kuya or you can call him.", "why": "You pick one way to reach Kuya, so use or." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is right?",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "ok": "The court was wet, so the game was moved.", "w1": "The court was wet, but the game was moved.", "m1": "need-so", "w2": "The court was wet the game was moved.", "m2": "run-on", "why": "Moving the game is the result of the wet court, so use a comma and so." },
+        { "ok": "Jomar wanted to join the crew, but he had no time.", "w1": "Jomar wanted to join the crew, but so he had no time.", "m1": "double-connector", "w2": "Jomar wanted to join the crew, so he had no time.", "m2": "need-but", "why": "Having no time is the opposite of what Jomar wanted, so use only but." },
+        { "ok": "Should I wear the red shirt, or should I wear the blue one?", "w1": "Should I wear the red shirt, and should I wear the blue one?", "m1": "need-or", "w2": "Should I wear the red shirt, but should I wear the blue one?", "m2": "need-or", "why": "The question asks you to pick one shirt, so use or." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "The typhoon came, but so classes were suspended.", "r1": "The typhoon came, so classes were suspended.", "r2": "The typhoon came so classes were suspended.", "why": "Use one joining word. The classes stopped because of the typhoon, so use so." },
+        { "wrong": "Ate saved her salary, so bought a laptop.", "r1": "Ate saved her salary, so she bought a laptop.", "r2": "Ate saved her salary so she bought a laptop.", "why": "The second part needs its own subject: so she bought a laptop." },
+        { "wrong": "Mika practiced every night she was ready for the contest.", "r1": "Mika practiced every night, so she was ready for the contest.", "r2": "Mika practiced every night so she was ready for the contest.", "why": "Join the two sentences with a comma and so: being ready is the result of practice." }
+      ] }
+  ]
+}

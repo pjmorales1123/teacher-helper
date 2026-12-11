@@ -1,0 +1,194 @@
+{
+  "id": "s2-pronoun-agreement",
+  "stage": 2,
+  "order": 4,
+  "title": "Pronouns that match",
+  "deped": "Grade 4: use pronouns that agree with their antecedents in number and gender",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Youngest Player",
+    "text": "Bea joined the barangay volleyball team last month. She is the youngest player, but her serves are very strong.\nOn Saturday, the team had a big game. The players wore their new blue jerseys. They looked ready.\nBefore the game, Bea's phone buzzed. It was a message from her kuya, Nico. He works in Dubai, so he cannot watch her play. \"Good luck! Send me a video,\" his message said.\nCoach Lyka gave Bea the ball. \"This is yours. Serve it hard,\" she said.\nBea took a deep breath and served. The ball flew over the net, and the other team could not return it. The crowd cheered for her.\nAfter the game, the players took a photo with their coach. Bea sent it to Nico. He replied with ten heart emojis.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why can't Nico watch Bea play?", "choices": [
+        { "t": "He works in Dubai.", "ok": true },
+        { "t": "He is sick at home.", "m": "story-detail" },
+        { "t": "He plays for the other team.", "m": "story-detail" } ],
+        "why": "The story says Nico works in Dubai, so he cannot watch her play." },
+      { "kind": "read", "type": "mc", "prompt": "What did Bea send to Nico after the game?", "choices": [
+        { "t": "The team photo.", "ok": true },
+        { "t": "Her new blue jersey.", "m": "story-detail" },
+        { "t": "Ten heart emojis.", "m": "story-detail" } ],
+        "why": "The players took a photo with their coach, and Bea sent it to Nico. Nico sent the emojis." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"She is the youngest player, but ___ serves are very strong.\"", "choices": [
+        { "t": "her", "ok": true }, { "t": "his", "m": "his-her-swap" }, { "t": "their", "m": "they-for-one" } ],
+        "why": "The serves belong to Bea, one girl, so use her." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"The players wore ___ new blue jerseys.\"", "choices": [
+        { "t": "their", "ok": true }, { "t": "his", "m": "one-for-many" }, { "t": "its", "m": "one-for-many" } ],
+        "why": "The players are more than one, so use their." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Nico works in Dubai, so ___ cannot watch her play.\"", "choices": [
+        { "t": "he", "ok": true }, { "t": "she", "m": "he-she-swap" }, { "t": "it", "m": "it-for-person" } ],
+        "why": "Nico is a boy, so use he." }
+    ]
+  },
+  "lesson": {
+    "rule": "A pronoun takes the place of a noun, so it must match that noun. Use she or her for a girl or woman, he, him or his for a boy or man, it or its for a thing or animal, and they, them or their for more than one.",
+    "filipino": "Ang panghalip ay pumapalit sa pangngalan, kaya dapat tugma ito. Ang \"siya\" ay she/her para sa babae at he/him/his para sa lalaki. Gamitin ang it/its sa bagay o hayop, at they/them/their kapag marami.",
+    "examples": [
+      "*She* is the youngest player, but *her* serves are very strong.",
+      "The players wore *their* new blue jerseys.",
+      "Nico works in Dubai, so *he* cannot watch her play.",
+      "The ball flew over the net, and the other team could not return *it*."
+    ],
+    "pair": { "right": "Bea is the youngest player. She serves well.", "wrong": "Bea is the youngest player. He serves well.", "note": "Bea is a girl, so use she, not he. In Filipino we say \"siya\" for both, but English has two words." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "My lola loves ___ garden.", "choices": [
+        { "t": "her", "ok": true }, { "t": "his", "m": "his-her-swap" } ],
+        "why": "Lola is a woman, so use her." },
+      { "kind": "choose", "type": "mc", "prompt": "The boys forgot ___ ball.", "choices": [
+        { "t": "their", "ok": true }, { "t": "his", "m": "one-for-many" } ],
+        "why": "The boys are more than one, so use their." }
+    ]
+  },
+  "mistakes": {
+    "he-she-swap": { "say": "Look at the person the pronoun stands for. A girl or woman is she or her. A boy or man is he or him. In Filipino both are \"siya\", but English needs the right one.", "stage": 0 },
+    "his-her-swap": { "say": "Look at who owns the thing. If the owner is a girl or woman, use her. If the owner is a boy or man, use his.", "stage": 1 },
+    "they-for-one": { "say": "Look at the noun. It is only one thing or person, so use it, he or she, not they or their.", "stage": 2 },
+    "one-for-many": { "say": "Look at the noun. It is more than one, so use they, them or their.", "stage": 1 },
+    "it-for-person": { "say": "It is only for things and animals. For a person, use he or she.", "stage": 1 },
+    "case-form": { "say": "After a verb or a word like to, for or with, use him, her or them, not he, she or they.", "stage": 1 },
+    "wrong-antecedent": { "say": "Find the noun the pronoun stands for. It is not always the closest name. Ask: who owns it, or who does it?", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Mika lost her ID, so she went to the office.", "why": "Mika is a girl, so her and she are right." },
+        { "s": "Jomar fixed his bike before he went to school.", "why": "Jomar is a boy, so his and he are right." },
+        { "s": "The jeepney is old, but it still runs fast.", "why": "The jeepney is one thing, so it is right." },
+        { "s": "My classmates finished their project early.", "why": "My classmates are more than one, so their is right." },
+        { "s": "Lolo gave me his old watch.", "why": "Lolo is a man, so his is right." },
+        { "s": "The girls practiced their dance in the plaza.", "why": "The girls are more than one, so their is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Carlo is my best friend. She lives next door.", "m": "he-she-swap", "why": "Carlo is a boy, so use he: He lives next door." },
+        { "s": "Bea forgot his umbrella at school.", "m": "his-her-swap", "why": "Bea is a girl, so use her: her umbrella." },
+        { "s": "I dropped my phone, and now they won't turn on.", "m": "they-for-one", "why": "The phone is one thing, so use it: now it won't turn on." },
+        { "s": "Ms. Reyes is kind. It always smiles at us.", "m": "it-for-person", "why": "Ms. Reyes is a person, a woman, so use she: She always smiles at us." },
+        { "s": "The players were tired, so he sat on the bench.", "m": "one-for-many", "why": "The players are more than one, so use they: they sat on the bench." },
+        { "s": "My tito sold her old car last week.", "m": "his-her-swap", "why": "A tito is a man, so use his: his old car." },
+        { "s": "Lyka called her mother, and he picked her up.", "m": "he-she-swap", "why": "A mother is a woman, so use she: she picked her up." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Tap the word that has the mistake.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{d}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "text": "Ate Joy lost his wallet in the jeepney.", "a": "his", "d": "wallet", "why": "Ate Joy is a woman, so use her: her wallet." },
+        { "text": "Kuya Ben washed her own uniform.", "a": "her", "d": "uniform", "why": "Kuya Ben is a man, so use his: his own uniform." },
+        { "text": "The puppy wagged their tail when Lola came home.", "a": "their", "d": "tail", "why": "The puppy is one animal, so use its: its tail." },
+        { "text": "The students raised its hands.", "a": "its", "d": "hands", "why": "The students are more than one, so use their: their hands." },
+        { "text": "Tita Liza is a nurse, and it works at night.", "a": "it", "d": "nurse", "why": "Tita Liza is a person, so use she: she works at night." },
+        { "text": "My brother broke her own phone.", "a": "her", "d": "phone", "why": "My brother is a boy, so use his: his own phone." }
+      ] },
+    { "id": "choose-pro", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Lyka waved at us, and then ___ ran to the jeepney.", "r": "she", "w1": "he", "m1": "he-she-swap", "w2": "it", "m2": "it-for-person", "why": "Lyka is a girl, so use she." },
+        { "s": "Jomar can't find ___ cap.", "r": "his", "w1": "her", "m1": "his-her-swap", "w2": "their", "m2": "they-for-one", "why": "Jomar is one boy, so use his." },
+        { "s": "The kids ate ___ merienda under the tree.", "r": "their", "w1": "his", "m1": "one-for-many", "w2": "its", "m2": "one-for-many", "why": "The kids are more than one, so use their." },
+        { "s": "Mama called me, so I talked to ___ for an hour.", "r": "her", "w1": "him", "m1": "he-she-swap", "w2": "she", "m2": "case-form", "why": "Mama is a woman, and after to we use her." },
+        { "s": "My lolo is 80, but ___ still plants rice.", "r": "he", "w1": "she", "m1": "he-she-swap", "w2": "it", "m2": "it-for-person", "why": "Lolo is a man, so use he." },
+        { "s": "The vendors closed ___ stalls early because of the rain.", "r": "their", "w1": "his", "m1": "one-for-many", "w2": "her", "m2": "one-for-many", "why": "The vendors are more than one, so use their." },
+        { "s": "Carlo's dog follows ___ everywhere.", "r": "him", "w1": "her", "m1": "he-she-swap", "w2": "he", "m2": "case-form", "why": "Carlo is a boy, and after the verb follows we use him." },
+        { "s": "Ms. Cruz and Mr. Lim brought ___ students to the museum.", "r": "their", "w1": "her", "m1": "one-for-many", "w2": "his", "m2": "one-for-many", "why": "Ms. Cruz and Mr. Lim are two people, so use their." },
+        { "s": "Tito Ramon drives ___ jeepney every day.", "r": "his", "w1": "her", "m1": "his-her-swap", "w2": "its", "m2": "it-for-person", "why": "Tito Ramon is a man, so use his." }
+      ] },
+    { "id": "choose-thing", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w}", "m": "they-for-one" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "This bag is heavy because ___ is full of books.", "r": "it", "w": "they", "why": "The bag is one thing, so use it." },
+        { "s": "I bought a new speaker, but ___ is too quiet.", "r": "it", "w": "they", "why": "The speaker is one thing, so use it." }
+      ] },
+    { "id": "why-who", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "wrong-antecedent" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Bea's brother lost ___ own phone.", "a": "his", "b": "her", "bm": "his-her-swap", "reason": "The phone belongs to her brother, a boy.", "wrongreason": "Bea is a girl." },
+        { "s": "Mika's lola sold ___ old sewing machine.", "a": "her", "b": "his", "bm": "his-her-swap", "reason": "The machine belongs to Mika's lola, a woman.", "wrongreason": "The sewing machine is a thing." },
+        { "s": "The coach called the boys and gave ___ a speech.", "a": "them", "b": "him", "bm": "one-for-many", "reason": "The coach talked to the boys, more than one.", "wrongreason": "The coach is one person." },
+        { "s": "My aunt's car is old, but ___ engine is still strong.", "a": "its", "b": "her", "bm": "wrong-antecedent", "reason": "The engine belongs to the car, a thing, so use its.", "wrongreason": "My aunt is a woman." },
+        { "s": "Jomar's sisters cleaned ___ own room.", "a": "their", "b": "his", "bm": "wrong-antecedent", "reason": "The sisters did the cleaning, and they are more than one.", "wrongreason": "Jomar is one boy." }
+      ] },
+    { "id": "fix-pick", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version: \"{wrong}\"",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Lyka missed the bus, so he walked home.", "r": "Lyka missed the bus, so she walked home.", "w1": "Lyka missed the bus, so it walked home.", "m1": "it-for-person", "w2": "Lyka missed the bus, so they walked home.", "m2": "they-for-one", "why": "Lyka is a girl, so use she." },
+        { "wrong": "Kuya Carlo washed her motorbike.", "r": "Kuya Carlo washed his motorbike.", "w1": "Kuya Carlo washed their motorbike.", "m1": "they-for-one", "w2": "Kuya Carlo washed its motorbike.", "m2": "it-for-person", "why": "Kuya Carlo is a man, so use his." },
+        { "wrong": "The cat is hungry. They want fish.", "r": "The cat is hungry. It wants fish.", "w1": "The cat is hungry. They wants fish.", "m1": "missed-error", "w2": "The cat is hungry. Them want fish.", "m2": "case-form", "why": "The cat is one animal, so use it: It wants fish." },
+        { "wrong": "The students opened his books.", "r": "The students opened their books.", "w1": "The students opened her books.", "m1": "one-for-many", "w2": "The students opened its books.", "m2": "one-for-many", "why": "The students are more than one, so use their." },
+        { "wrong": "My tita is a teacher. It teaches math.", "r": "My tita is a teacher. She teaches math.", "w1": "My tita is a teacher. He teaches math.", "m1": "he-she-swap", "w2": "My tita is a teacher. They teaches math.", "m2": "they-for-one", "why": "A tita is a woman, so use she." },
+        { "wrong": "I texted Jomar, but she did not reply.", "r": "I texted Jomar, but he did not reply.", "w1": "I texted Jomar, but it did not reply.", "m1": "it-for-person", "w2": "I texted Jomar, but him did not reply.", "m2": "case-form", "why": "Jomar is a boy and he does the action, so use he." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the pronoun. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}", "{alt}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Mika brushed his hair before the party.", "right": "Mika brushed her hair before the party.", "alt": "Mika brushed her hair before the party", "why": "Mika is a girl, so use her." },
+        { "wrong": "My uncle lost her keys at the palengke.", "right": "My uncle lost his keys at the palengke.", "alt": "My uncle lost his keys at the palengke", "why": "An uncle is a man, so use his." },
+        { "wrong": "The phone fell, and now they won't charge.", "right": "The phone fell, and now it won't charge.", "alt": "The phone fell, and now it will not charge.", "why": "The phone is one thing, so use it." },
+        { "wrong": "The girls brought his own baon.", "right": "The girls brought their own baon.", "alt": "The girls brought their own baon", "why": "The girls are more than one, so use their." },
+        { "wrong": "Lolo is sick, so it is staying in bed.", "right": "Lolo is sick, so he is staying in bed.", "alt": "Lolo is sick, so he's staying in bed.", "why": "Lolo is a person, a man, so use he." },
+        { "wrong": "Nico called Ate Bea and talked to she for an hour.", "right": "Nico called Ate Bea and talked to her for an hour.", "alt": "Nico called Ate Bea and talked to her for an hour", "why": "After to, use her, not she." }
+      ] },
+    { "id": "fill-pro", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the pronoun that matches: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Carlo plays the guitar. ___ practices every night.", "v": "He", "w1": "She", "m1": "he-she-swap", "w2": "It", "m2": "it-for-person", "why": "Carlo is a boy, so use He." },
+        { "s": "Lyka finished ___ report on time.", "v": "her", "w1": "his", "m1": "his-her-swap", "w2": "their", "m2": "they-for-one", "why": "Lyka is a girl, so use her." },
+        { "s": "The tricycle is old, but ___ still runs.", "v": "it", "w1": "they", "m1": "they-for-one", "w2": "them", "m2": "they-for-one", "why": "The tricycle is one thing, so use it." },
+        { "s": "My parents work hard for ___ family.", "v": "their", "w1": "his", "m1": "one-for-many", "w2": "her", "m2": "one-for-many", "why": "My parents are two people, so use their." },
+        { "s": "Tita Nora is a nurse. ___ works at the hospital.", "v": "She", "w1": "He", "m1": "he-she-swap", "w2": "It", "m2": "it-for-person", "why": "Tita Nora is a woman, so use She." },
+        { "s": "The boys lost ___ ball in the canal.", "v": "their", "w1": "his", "m1": "one-for-many", "w2": "its", "m2": "one-for-many", "why": "The boys are more than one, so use their." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "The basketball team won, and the players lifted ___ trophy.", "r": "their", "w1": "his", "m1": "one-for-many", "w2": "her", "m2": "one-for-many", "why": "The players are more than one, so use their." },
+        { "s": "Ate Mika gave Nico ___ old phone because she has a new one.", "r": "her", "w1": "his", "m1": "wrong-antecedent", "w2": "their", "m2": "they-for-one", "why": "Ate Mika has a new phone, so the old phone was hers: her old phone." },
+        { "s": "When Lola saw the puppy, ___ smiled and picked it up.", "r": "she", "w1": "it", "m1": "it-for-person", "w2": "he", "m2": "he-she-swap", "why": "Lola is the one who smiled, and she is a woman." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the pronoun. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Nico's sister lost his ID, so she asked the guard for help.", "right": "Nico's sister lost her ID, so she asked the guard for help.", "why": "The sister lost the ID, so use her." },
+        { "wrong": "The players thanked his coach after the game.", "right": "The players thanked their coach after the game.", "why": "The players are more than one, so use their." },
+        { "wrong": "My tito's jeepney broke down, so he fixed them on the road.", "right": "My tito's jeepney broke down, so he fixed it on the road.", "why": "The jeepney is one thing, so use it." }
+      ] }
+  ]
+}

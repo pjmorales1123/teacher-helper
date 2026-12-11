@@ -1,0 +1,189 @@
+{
+  "id": "s2-adjectives",
+  "stage": 2,
+  "order": 5,
+  "title": "Adjectives: degree and order",
+  "deped": "Grade 4: use the degrees of comparison of adjectives and the usual order of adjectives",
+  "status": "ai-draft",
+  "story": {
+    "title": "Lightning",
+    "text": "Mang Rudy has a nice big old red jeepney. People in our barangay call it \"Lightning\" because it is faster than the other jeepneys.\nLast week, the town had a jeepney contest. Mang Tonyo brought his new silver jeepney. It was bigger and shinier than Lightning. \"Mine is the best,\" he said.\nMang Rudy smiled. \"Your jeepney is more modern, but Lightning is stronger.\"\nThe judges checked the engines, the seats and the paint. Lightning's seats were older, but they were more comfortable. Its horn was the loudest of all.\nThen it rained hard, and the road became muddy. Mang Tonyo's jeepney got stuck. Lightning pulled it out of the mud.\nThe judges gave the prize to Mang Rudy. \"This was the most exciting contest ever!\" one judge said. \"Lightning is old, but it is still the best.\"",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why do people call Mang Rudy's jeepney \"Lightning\"?", "choices": [
+        { "t": "It is faster than the other jeepneys.", "ok": true },
+        { "t": "It is the newest jeepney in town.", "m": "story-detail" },
+        { "t": "Its paint is silver and shiny.", "m": "story-detail" } ],
+        "why": "The story says people call it \"Lightning\" because it is faster than the other jeepneys." },
+      { "kind": "read", "type": "mc", "prompt": "What happened when the road became muddy?", "choices": [
+        { "t": "Lightning pulled Mang Tonyo's jeepney out of the mud.", "ok": true },
+        { "t": "Lightning got stuck in the mud.", "m": "story-detail" },
+        { "t": "The judges stopped the contest.", "m": "story-detail" } ],
+        "why": "Mang Tonyo's jeepney got stuck, and Lightning pulled it out of the mud." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"It was ___ and shinier than Lightning.\"", "choices": [
+        { "t": "bigger", "ok": true }, { "t": "more bigger", "m": "double-comp" }, { "t": "biger", "m": "er-spelling" } ],
+        "why": "Big is short, so add -er, and double the g: bigger." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Its horn was the ___ of all.\"", "choices": [
+        { "t": "loudest", "ok": true }, { "t": "most loudest", "m": "double-comp" }, { "t": "louder", "m": "degree-mix" } ],
+        "why": "\"Of all\" means more than two, so use the -est form: the loudest." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Mang Rudy has a ___ jeepney.\"", "choices": [
+        { "t": "nice big old red", "ok": true }, { "t": "red big old nice", "m": "adj-order" }, { "t": "big nice red old", "m": "adj-order" } ],
+        "why": "The order is opinion (nice), size (big), age (old), colour (red), then the noun." }
+    ]
+  },
+  "lesson": {
+    "rule": "To compare two things, add -er or use more for long words (taller, more modern). For three or more, use the -est or the most (the tallest, the most exciting), but never use more and -er together. Good and bad change (better, best; worse, worst), and adjectives before a noun go in this order: opinion, size, age, colour.",
+    "filipino": "Kapag dalawa ang pinaghahambing, gamitin ang -er o more (taller, more modern); kapag tatlo o higit pa, gamitin ang the -est o the most (the tallest, the most exciting). Huwag pagsabayin ang more at -er. Ang good at bad ay nagiging better/best at worse/worst. Ayos ng pang-uri bago ang pangngalan: opinyon, laki, edad, kulay.",
+    "examples": [
+      "Lightning is *faster* than the other jeepneys.",
+      "Its horn was the *loudest* of all.",
+      "\"This was the *most exciting* contest ever!\"",
+      "Mang Rudy has a *nice big old red* jeepney."
+    ],
+    "pair": { "right": "Lightning is faster than the new jeepney.", "wrong": "Lightning is more faster than the new jeepney.", "note": "Faster already means \"more fast\", so do not add more." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "My kuya is ___ than me.", "choices": [
+        { "t": "taller", "ok": true }, { "t": "more taller", "m": "double-comp" } ],
+        "why": "Tall is short, so just add -er: taller. Do not add more." },
+      { "kind": "choose", "type": "mc", "prompt": "This is the ___ halo-halo in town!", "choices": [
+        { "t": "best", "ok": true }, { "t": "goodest", "m": "irregular" } ],
+        "why": "Good changes: good, better, best." }
+    ]
+  },
+  "mistakes": {
+    "double-comp": { "say": "Look for more or most next to an -er or -est word. Use one, not both: taller, not more taller; the fastest, not the most fastest.", "stage": 1 },
+    "more-short": { "say": "Short adjectives like tall, fast, big and new take -er and -est: taller, the tallest, not more tall.", "stage": 1 },
+    "er-long": { "say": "Long adjectives like beautiful, expensive and delicious use more and most: more expensive, not expensiver.", "stage": 2 },
+    "irregular": { "say": "Good and bad change their form: good, better, best; bad, worse, worst. There is no gooder, goodest, badder or baddest.", "stage": 1 },
+    "degree-mix": { "say": "Count the things you compare. Two things (look for than): use -er or more. Three or more (look for the, of all, in the class): use the -est or the most.", "stage": 2 },
+    "er-spelling": { "say": "Check the spelling. Short words that end in one vowel + one consonant double it (big, bigger; hot, hottest). Words that end in y change it to i (happy, happier).", "stage": 2 },
+    "adj-order": { "say": "Adjectives before a noun go in this order: opinion (nice), size (big), age (old), colour (red), then the noun.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Jomar is taller than his father.", "why": "Two people are compared, and tall is short, so taller is right." },
+        { "s": "This is the best halo-halo in our town.", "why": "Good changes to best for the top one, so the best is right." },
+        { "s": "Math is more difficult than English for me.", "why": "Difficult is a long word, so more difficult is right." },
+        { "s": "Carlo has a cute small brown puppy.", "why": "The order is opinion (cute), size (small), colour (brown), so it is right." },
+        { "s": "Today is the hottest day of the year.", "why": "Many days are compared, so the hottest is right, with a double t." },
+        { "s": "My grade in science is worse than my grade in math.", "why": "Two grades are compared, and bad changes to worse, so it is right." },
+        { "s": "Lyka wore a pretty long blue dress to the fiesta.", "why": "The order is opinion (pretty), size (long), colour (blue), so it is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Mika is more taller than her ate.", "m": "double-comp", "why": "Use -er or more, not both: taller." },
+        { "s": "Nico is the most fastest runner on the team.", "m": "double-comp", "why": "Use -est or most, not both: the fastest." },
+        { "s": "This mango is gooder than that one.", "m": "irregular", "why": "Good changes to better: better than that one." },
+        { "s": "Bea is the more tall girl in our section.", "m": "more-short", "why": "Tall is short, and the whole section is compared, so use the tallest." },
+        { "s": "Lola gave me a red big bag.", "m": "adj-order", "why": "Size comes before colour: a big red bag." },
+        { "s": "The traffic today is badder than yesterday.", "m": "irregular", "why": "Bad changes to worse: worse than yesterday." },
+        { "s": "This adobo is deliciouser than the one at the canteen.", "m": "er-long", "why": "Delicious is a long word, so use more: more delicious." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Tap the word that has the mistake.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{d}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "text": "Carlo's score was more higher than mine.", "a": "more", "d": "score", "why": "Higher already compares two things, so take out more." },
+        { "text": "That was the most saddest movie I have seen.", "a": "most", "d": "movie", "why": "Saddest already means the top one, so take out most: the saddest." },
+        { "text": "Kuya cooked the goodest fried chicken.", "a": "goodest", "d": "chicken", "why": "Good changes to best: the best fried chicken." },
+        { "text": "This is the expensivest phone in the mall.", "a": "expensivest", "d": "mall", "why": "Expensive is a long word, so use most: the most expensive." },
+        { "text": "Jomar is the taller boy in our class of forty.", "a": "taller", "d": "class", "why": "Forty boys are compared, more than two, so use the tallest." },
+        { "text": "Our team had a worst game than last week.", "a": "worst", "d": "team", "why": "Than means two things are compared, so use worse: a worse game than." }
+      ] },
+    { "id": "choose-form", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "A tricycle is ___ than a jeepney.", "r": "smaller", "w1": "more smaller", "m1": "double-comp", "w2": "smallest", "m2": "degree-mix", "why": "Two things are compared with than, so use small + -er: smaller." },
+        { "s": "Lyka is the ___ singer in our choir.", "r": "best", "w1": "goodest", "m1": "irregular", "w2": "better", "m2": "degree-mix", "why": "The whole choir is compared, and good changes to best." },
+        { "s": "This math problem is ___ than the first one.", "r": "more difficult", "w1": "difficulter", "m1": "er-long", "w2": "more difficulter", "m2": "double-comp", "why": "Difficult is a long word, so use more: more difficult." },
+        { "s": "Of the three brothers, Nico is the ___.", "r": "youngest", "w1": "younger", "m1": "degree-mix", "w2": "most youngest", "m2": "double-comp", "why": "Three brothers are compared, so use the -est form: the youngest." },
+        { "s": "The rain today is ___ than yesterday.", "r": "worse", "w1": "badder", "m1": "irregular", "w2": "worst", "m2": "degree-mix", "why": "Two days are compared, and bad changes to worse." },
+        { "s": "Kuya Ben drives a ___ jeepney.", "r": "nice old red", "w1": "red old nice", "m1": "adj-order", "w2": "old nice red", "m2": "adj-order", "why": "The order is opinion (nice), age (old), colour (red)." },
+        { "s": "Bea bought a ___ bag at the ukay-ukay.", "r": "cute small pink", "w1": "pink small cute", "m1": "adj-order", "w2": "small pink cute", "m2": "adj-order", "why": "The order is opinion (cute), size (small), colour (pink)." },
+        { "s": "My phone is ___ than my kuya's phone.", "r": "newer", "w1": "more new", "m1": "more-short", "w2": "more newer", "m2": "double-comp", "why": "New is a short word, so add -er: newer." },
+        { "s": "Summer is the ___ season in the Philippines.", "r": "hottest", "w1": "hotest", "m1": "er-spelling", "w2": "most hot", "m2": "more-short", "why": "Hot is short and ends in one vowel + t, so double the t: the hottest." },
+        { "s": "This is the ___ game on my phone!", "r": "most exciting", "w1": "excitingest", "m1": "er-long", "w2": "most excitingest", "m2": "double-comp", "why": "Exciting is a long word, so use most: the most exciting." }
+      ] },
+    { "id": "why-degree", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{bm}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Jomar is ___ than Carlo.", "a": "taller", "b": "tallest", "bm": "degree-mix", "reason": "We compare two people, Jomar and Carlo.", "wrongreason": "We compare all the boys in the school." },
+        { "s": "Bea is the ___ of all the girls in the crew.", "a": "fastest", "b": "faster", "bm": "degree-mix", "reason": "We compare Bea with all the girls, more than two.", "wrongreason": "We compare only two girls." },
+        { "s": "This dress is ___ than that one.", "a": "more beautiful", "b": "beautifuller", "bm": "er-long", "reason": "Beautiful is a long word, so use more.", "wrongreason": "Beautiful is a short word, so add -er." },
+        { "s": "Lola has a ___ cat.", "a": "big old white", "b": "white old big", "bm": "adj-order", "reason": "Size comes before age, and age comes before colour.", "wrongreason": "Colour always comes first." },
+        { "s": "My grade this quarter is ___ than last quarter. I studied hard!", "a": "better", "b": "gooder", "bm": "irregular", "reason": "Good changes to better when we compare two things.", "wrongreason": "Good takes -er like tall." },
+        { "s": "Kuya's motorbike is ___ than Papa's motorbike.", "a": "faster", "b": "more fast", "bm": "more-short", "reason": "Fast is a short word, so add -er.", "wrongreason": "Fast is a long word, so use more." }
+      ] },
+    { "id": "fix-pick", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version: \"{wrong}\"",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "My lolo is more older than my lola.", "r": "My lolo is older than my lola.", "w1": "My lolo is more old than my lola.", "m1": "more-short", "w2": "My lolo is oldest than my lola.", "m2": "degree-mix", "why": "Old is short, so just add -er: older. Do not add more." },
+        { "wrong": "This is the most cheapest load promo.", "r": "This is the cheapest load promo.", "w1": "This is the more cheaper load promo.", "m1": "double-comp", "w2": "This is the most cheap load promo.", "m2": "more-short", "why": "Cheap is short, so use the -est form alone: the cheapest." },
+        { "wrong": "Mika has a pink small new bag.", "r": "Mika has a small new pink bag.", "w1": "Mika has a new small pink bag.", "m1": "adj-order", "w2": "Mika has a small pink new bag.", "m2": "adj-order", "why": "The order is size (small), age (new), colour (pink)." },
+        { "wrong": "Your idea is gooder than mine.", "r": "Your idea is better than mine.", "w1": "Your idea is more good than mine.", "m1": "irregular", "w2": "Your idea is best than mine.", "m2": "degree-mix", "why": "Good changes to better when we compare two things." },
+        { "wrong": "That was the baddest storm this year.", "r": "That was the worst storm this year.", "w1": "That was the worse storm this year.", "m1": "degree-mix", "w2": "That was the most bad storm this year.", "m2": "irregular", "why": "Bad changes to worst for the top one: the worst storm." },
+        { "wrong": "The new mall is beautifuller than the old one.", "r": "The new mall is more beautiful than the old one.", "w1": "The new mall is more beautifuller than the old one.", "m1": "double-comp", "w2": "The new mall is most beautiful than the old one.", "m2": "degree-mix", "why": "Beautiful is a long word, so use more: more beautiful." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Carlo is more stronger than his brother.", "right": "Carlo is stronger than his brother.", "why": "Use -er or more, not both: stronger." },
+        { "wrong": "Lyka is the most smartest student in our section.", "right": "Lyka is the smartest student in our section.", "why": "Use -est or most, not both: the smartest." },
+        { "wrong": "This is the goodest halo-halo in town.", "right": "This is the best halo-halo in town.", "why": "Good changes to best: the best halo-halo." },
+        { "wrong": "We rode a red old jeepney to the beach.", "right": "We rode an old red jeepney to the beach.", "why": "Age comes before colour: old red. Old starts with a vowel sound, so a becomes an." },
+        { "wrong": "Today's traffic is badder than yesterday's.", "right": "Today's traffic is worse than yesterday's.", "why": "Bad changes to worse when we compare two things." },
+        { "wrong": "Science is interestinger than math for me.", "right": "Science is more interesting than math for me.", "why": "Interesting is a long word, so use more: more interesting." }
+      ] },
+    { "id": "fill-form", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the right form of the word in brackets: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "My kuya is ___ (tall) than my papa.", "v": "taller", "w1": "more taller", "m1": "double-comp", "w2": "tallest", "m2": "degree-mix", "why": "Two people are compared, so add -er: taller." },
+        { "s": "This is the ___ (good) pizza in town.", "v": "best", "w1": "goodest", "m1": "irregular", "w2": "better", "m2": "degree-mix", "why": "Good changes to best for the top one." },
+        { "s": "A jeepney is ___ (big) than a tricycle.", "v": "bigger", "w1": "biger", "m1": "er-spelling", "w2": "more big", "m2": "more-short", "why": "Big is short and ends in one vowel + g, so double the g: bigger." },
+        { "s": "That was the ___ (bad) day of my life.", "v": "worst", "w1": "baddest", "m1": "irregular", "w2": "worse", "m2": "degree-mix", "why": "Bad changes to worst for the top one." },
+        { "s": "This phone is ___ (expensive) than my old one.", "v": "more expensive", "w1": "expensiver", "m1": "er-long", "w2": "most expensive", "m2": "degree-mix", "why": "Expensive is a long word, and two phones are compared, so use more expensive." },
+        { "s": "Bea is the ___ (happy) girl at the party.", "v": "happiest", "w1": "happyest", "m1": "er-spelling", "w2": "happier", "m2": "degree-mix", "why": "Happy ends in y, so change y to i: the happiest." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{r}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Of all the stalls in the palengke, Aling Nena's stall has the ___ fish.", "r": "freshest", "w1": "fresher", "m1": "degree-mix", "w2": "most freshest", "m2": "double-comp", "why": "All the stalls are compared, so use the -est form: the freshest." },
+        { "s": "Jomar wore ___ shoes to the program.", "r": "nice new black", "w1": "black new nice", "m1": "adj-order", "w2": "new nice black", "m2": "adj-order", "why": "The order is opinion (nice), age (new), colour (black)." },
+        { "s": "My cough today is ___ than it was last night.", "r": "worse", "w1": "worst", "m1": "degree-mix", "w2": "more bad", "m2": "irregular", "why": "Two times are compared with than, and bad changes to worse." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the mistake. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Nico's jump shot is more better than mine.", "right": "Nico's jump shot is better than mine.", "why": "Better already compares, so take out more." },
+        { "wrong": "The fiesta this year was the most biggest in ten years.", "right": "The fiesta this year was the biggest in ten years.", "why": "Use -est or most, not both: the biggest." },
+        { "wrong": "Tita gave me a blue beautiful old dress.", "right": "Tita gave me a beautiful old blue dress.", "why": "The order is opinion (beautiful), age (old), colour (blue)." }
+      ] }
+  ]
+}

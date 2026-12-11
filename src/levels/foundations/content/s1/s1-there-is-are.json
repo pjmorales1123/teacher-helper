@@ -1,0 +1,208 @@
+{
+  "id": "s1-there-is-are",
+  "stage": 1,
+  "order": 6,
+  "title": "there is, there are",
+  "deped": "Grade 3: use there is and there are to tell that something exists in a place",
+  "status": "ai-draft",
+  "story": {
+    "title": "Game Night at the New Court",
+    "text": "In our barangay, there is a new basketball court. There are two rings and a long bench for the players. Every afternoon, there are boys and girls on the court.\nNear the court, there is a small sari-sari store. Aling Nena sells ice candy and chips. There is a big electric fan inside, so the tired players rest there after a game.\nTonight there is a big game. Carlo's team plays against the team from the next barangay. There are many people around the court, and there is loud music from a speaker. Carlo looks at the crowd and smiles. There is no empty seat!",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why do the tired players rest in the sari-sari store?", "choices": [
+        { "t": "There is a big electric fan inside.", "ok": true },
+        { "t": "There is a new basketball court inside.", "m": "story-detail" },
+        { "t": "Aling Nena plays music for them.", "m": "story-detail" } ],
+        "why": "The story says there is a big electric fan inside, so the players rest there." },
+      { "kind": "read", "type": "mc", "prompt": "Who does Carlo's team play against tonight?", "choices": [
+        { "t": "The team from the next barangay.", "ok": true },
+        { "t": "The boys and girls from the sari-sari store.", "m": "story-detail" },
+        { "t": "A team from Manila.", "m": "story-detail" } ],
+        "why": "The story says Carlo's team plays against the team from the next barangay." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"In our barangay, ___ a new basketball court.\"", "choices": [
+        { "t": "there is", "ok": true }, { "t": "there are", "m": "are-with-one" }, { "t": "have", "m": "have-for-there" } ],
+        "why": "A new basketball court is one thing, so we say there is." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"___ two rings and a long bench for the players.\"", "choices": [
+        { "t": "There are", "ok": true }, { "t": "There is", "m": "is-with-many" }, { "t": "Their are", "m": "their-spelling" } ],
+        "why": "Two rings are more than one, so we say there are." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the noun that tells you to use \"is\".", "text": "There is loud music from a speaker.", "answer": "music",
+        "wrongs": [ { "t": "speaker", "m": "wrong-noun" } ],
+        "why": "The noun right after \"there is\" is music. Music is one thing (you cannot count it), so we use is." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use there is to say that one thing is in a place. Use there is for things you cannot count, like rice, water and music. Use there are for more than one thing. Do not use have to say that something is in a place.",
+    "filipino": "Gamitin ang there is kapag isang bagay ang mayroon sa isang lugar, o kapag hindi ito nabibilang (rice, water, music). Gamitin ang there are kapag marami. Huwag gamitin ang have para sa \"may\" o \"mayroon\" sa isang lugar.",
+    "examples": [
+      "In our barangay, *there is* a new basketball court.",
+      "*There are* two rings and a long bench for the players.",
+      "*There is* loud music from a speaker.",
+      "*There are* many people around the court."
+    ],
+    "pair": { "right": "In our barangay, there is a new court.", "wrong": "In our barangay have a new court.", "note": "In English, \"may\" or \"mayroon\" in a place is there is or there are, not have." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "___ a jeepney stop near our school.", "choices": [
+        { "t": "There is", "ok": true }, { "t": "There are", "m": "are-with-one" } ],
+        "why": "A jeepney stop is one thing, so we say there is." },
+      { "kind": "choose", "type": "mc", "prompt": "___ three dogs under the mango tree.", "choices": [
+        { "t": "There are", "ok": true }, { "t": "There is", "m": "is-with-many" } ],
+        "why": "Three dogs are more than one, so we say there are." }
+    ]
+  },
+  "mistakes": {
+    "is-with-many": { "say": "Look at the noun after there. It is more than one (two, many, -s), so use there are.", "stage": 1 },
+    "are-with-one": { "say": "Look at the noun after there. It is one thing (a, an, one), so use there is.", "stage": 1 },
+    "non-count": { "say": "Rice, water, music, money and signal are things you cannot count one by one. Use there is with them.", "stage": 1 },
+    "have-for-there": { "say": "To say that something is in a place (may, mayroon), English uses there is or there are, not have.", "stage": 0 },
+    "missing-there": { "say": "Start the sentence with there: There is a store... There are many people...", "stage": 0 },
+    "their-spelling": { "say": "Their means owned by them (their bag). For something in a place, spell it there.", "stage": 1 },
+    "wrong-noun": { "say": "Look at the noun right after is or are. That noun decides: one thing gets is, more than one gets are.", "stage": 1 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "There is a tricycle outside our gate.", "note": "A tricycle is one thing, so there is is right." },
+        { "sent": "There are five chairs in the kitchen.", "note": "Five chairs are more than one, so there are is right." },
+        { "sent": "There is rice in the pot.", "note": "Rice is a thing you cannot count, so there is is right." },
+        { "sent": "There are two jeepneys at the corner.", "note": "Two jeepneys are more than one, so there are is right." },
+        { "sent": "There is no signal in our house.", "note": "Signal is a thing you cannot count, so there is is right." },
+        { "sent": "There are many mangoes on the table.", "note": "Many mangoes are more than one, so there are is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{sent}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "sent": "There is two dogs under the jeepney.", "m": "is-with-many", "note": "Two dogs are more than one, so it should be there are." },
+        { "sent": "There are a new teacher in our school.", "m": "are-with-one", "note": "A new teacher is one person, so it should be there is." },
+        { "sent": "In our barangay have a big plaza.", "m": "have-for-there", "note": "To say what is in a place, use there is: In our barangay, there is a big plaza." },
+        { "sent": "There is many fish vendors in the palengke.", "m": "is-with-many", "note": "Many fish vendors are more than one, so it should be there are." },
+        { "sent": "In the canteen have spaghetti today.", "m": "have-for-there", "note": "To say what is in a place, use there is: In the canteen, there is spaghetti today." },
+        { "sent": "There are water on the floor.", "m": "non-count", "note": "Water is a thing you cannot count, so it should be there is." },
+        { "sent": "Their is a cat on the roof.", "m": "their-spelling", "note": "For something in a place, spell it there: There is a cat on the roof." }
+      ] },
+    { "id": "part-noun", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the noun that tells you to use \"{be}\".",
+      "text": "{sent}", "answer": "{noun}",
+      "wrongs": [ { "t": "{other}", "m": "wrong-noun" } ],
+      "why": "The noun right after \"there {be}\" is {noun}. {note}",
+      "vars": [
+        { "be": "are", "sent": "There are three jeepneys at the corner.", "noun": "jeepneys", "other": "corner", "note": "It is more than one, so we use are." },
+        { "be": "is", "sent": "There is a cat in the box.", "noun": "cat", "other": "box", "note": "It is one animal, so we use is." },
+        { "be": "are", "sent": "There are ten players on the court.", "noun": "players", "other": "court", "note": "It is more than one, so we use are." },
+        { "be": "is", "sent": "There is a phone under the pillow.", "noun": "phone", "other": "pillow", "note": "It is one thing, so we use is." },
+        { "be": "are", "sent": "There are two birds on the roof.", "noun": "birds", "other": "roof", "note": "It is more than one, so we use are." },
+        { "be": "is", "sent": "There is coffee in the cup.", "noun": "coffee", "other": "cup", "note": "Coffee is a thing you cannot count, so we use is." }
+      ] },
+    { "id": "choose-is", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{pre}___ {rest}",
+      "choices": [ { "t": "{is}", "ok": true }, { "t": "{are}", "m": "{m}" }, { "t": "{have}", "m": "have-for-there" } ],
+      "why": "{note}",
+      "vars": [
+        { "pre": "", "rest": "a new computer shop near the church.", "is": "There is", "are": "There are", "have": "Have", "m": "are-with-one", "note": "A computer shop is one thing, so we say there is." },
+        { "pre": "In our classroom, ", "rest": "a broken electric fan.", "is": "there is", "are": "there are", "have": "have", "m": "are-with-one", "note": "A broken electric fan is one thing, so we say there is." },
+        { "pre": "", "rest": "some rice left for Kuya.", "is": "There is", "are": "There are", "have": "Have", "m": "non-count", "note": "Rice is a thing you cannot count, so we say there is." },
+        { "pre": "Tonight ", "rest": "a basketball game at the plaza.", "is": "there is", "are": "there are", "have": "have", "m": "are-with-one", "note": "A basketball game is one thing, so we say there is." },
+        { "pre": "", "rest": "money in Lola's old wallet.", "is": "There is", "are": "There are", "have": "Have", "m": "non-count", "note": "Money is a thing you cannot count one by one, so we say there is." },
+        { "pre": "In the sari-sari store, ", "rest": "an old karaoke machine.", "is": "there is", "are": "there are", "have": "have", "m": "are-with-one", "note": "An old karaoke machine is one thing, so we say there is." }
+      ] },
+    { "id": "choose-are", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{pre}___ {rest}",
+      "choices": [ { "t": "{are}", "ok": true }, { "t": "{is}", "m": "is-with-many" }, { "t": "{have}", "m": "have-for-there" } ],
+      "why": "{note}",
+      "vars": [
+        { "pre": "", "rest": "four tricycles in front of the school.", "are": "There are", "is": "There is", "have": "Have", "note": "Four tricycles are more than one, so we say there are." },
+        { "pre": "In my bag, ", "rest": "two notebooks and a pen.", "are": "there are", "is": "there is", "have": "have", "note": "Two notebooks come first, and they are more than one, so we say there are." },
+        { "pre": "", "rest": "many vendors at the fiesta.", "are": "There are", "is": "There is", "have": "Have", "note": "Many vendors are more than one, so we say there are." },
+        { "pre": "On our street, ", "rest": "three sari-sari stores.", "are": "there are", "is": "there is", "have": "have", "note": "Three sari-sari stores are more than one, so we say there are." },
+        { "pre": "", "rest": "twenty students in our dance crew.", "are": "There are", "is": "There is", "have": "Have", "note": "Twenty students are more than one, so we say there are." },
+        { "pre": "In the fridge, ", "rest": "six eggs for breakfast.", "are": "there are", "is": "there is", "have": "have", "note": "Six eggs are more than one, so we say there are." }
+      ] },
+    { "id": "fill-bank-one", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Word bank: There is / There are / Their is. Fill the gap: \"___ {rest}\"",
+      "choices": [ { "t": "There is", "ok": true }, { "t": "There are", "m": "{m}" }, { "t": "Their is", "m": "their-spelling" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "a long line at the ATM.", "m": "are-with-one", "note": "A long line is one thing, so we say there is." },
+        { "rest": "hot water in the thermos.", "m": "non-count", "note": "Water is a thing you cannot count, so we say there is." },
+        { "rest": "a typhoon signal in our province.", "m": "are-with-one", "note": "A typhoon signal is one thing, so we say there is." }
+      ] },
+    { "id": "fill-bank-many", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Word bank: There is / There are / Their are. Fill the gap: \"___ {rest}\"",
+      "choices": [ { "t": "There are", "ok": true }, { "t": "There is", "m": "is-with-many" }, { "t": "Their are", "m": "their-spelling" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "two new songs on Mika's playlist.", "note": "Two new songs are more than one, so we say there are." },
+        { "rest": "seven jeepneys at the terminal.", "note": "Seven jeepneys are more than one, so we say there are." },
+        { "rest": "a lot of mosquitoes in the garden.", "note": "Mosquitoes are more than one, so we say there are." }
+      ] },
+    { "id": "fill-type", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type is or are: \"There ___ {rest}\"",
+      "accept": ["{ans}"], "wrongs": [ { "t": "{bad}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "rest": "two dogs under the jeepney.", "ans": "are", "bad": "is", "m": "is-with-many", "note": "Two dogs are more than one, so: there are." },
+        { "rest": "a hole in my shoe.", "ans": "is", "bad": "are", "m": "are-with-one", "note": "A hole is one thing, so: there is." },
+        { "rest": "sugar in the coffee.", "ans": "is", "bad": "are", "m": "non-count", "note": "Sugar is a thing you cannot count, so: there is." },
+        { "rest": "many stars in the sky tonight.", "ans": "are", "bad": "is", "m": "is-with-many", "note": "Many stars are more than one, so: there are." },
+        { "rest": "an old guitar in Lolo's room.", "ans": "is", "bad": "are", "m": "are-with-one", "note": "An old guitar is one thing, so: there is." },
+        { "rest": "three new players on our team.", "ans": "are", "bad": "is", "m": "is-with-many", "note": "Three new players are more than one, so: there are." },
+        { "rest": "no load on my phone.", "ans": "is", "bad": "are", "m": "non-count", "note": "Load (phone credit) is a thing you cannot count, so: there is." }
+      ] },
+    { "id": "order-there", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Start with there is or there are, then the thing, then the place: \"{a} {b} {c} {d}\".",
+      "vars": [
+        { "a": "There are", "b": "five chairs", "c": "in", "d": "the kitchen." },
+        { "a": "There is", "b": "a cat", "c": "on", "d": "the roof." },
+        { "a": "There are", "b": "many vendors", "c": "near", "d": "the church." },
+        { "a": "There is", "b": "a tricycle", "c": "outside", "d": "our gate." },
+        { "a": "There is", "b": "some rice", "c": "in", "d": "the pot." }
+      ] },
+    { "id": "why-there", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{pre}___ {rest}",
+      "choices": [ { "t": "{a}", "ok": true }, { "t": "{b}", "m": "{bm}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "wrong-noun" } ],
+      "why": "{reason}",
+      "vars": [
+        { "pre": "", "rest": "a boy and his dog at the gate.", "a": "There is", "b": "There are", "bm": "are-with-one", "reason": "The first noun is a boy, and a boy is one person.", "wrongreason": "The gate is one place." },
+        { "pre": "", "rest": "two fans in our classroom.", "a": "There are", "b": "There is", "bm": "is-with-many", "reason": "Two fans are more than one.", "wrongreason": "Our classroom is one room." },
+        { "pre": "In the jeepney, ", "rest": "sixteen passengers.", "a": "there are", "b": "there is", "bm": "is-with-many", "reason": "Sixteen passengers are more than one.", "wrongreason": "The jeepney is one thing." },
+        { "pre": "", "rest": "milk in the baby's bottle.", "a": "There is", "b": "There are", "bm": "non-count", "reason": "Milk is a thing you cannot count.", "wrongreason": "The bottle is one thing." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is correct?",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "right": "In our town, there is a big mall.", "w1": "In our town have a big mall.", "m1": "have-for-there", "w2": "In our town, there are a big mall.", "m2": "are-with-one", "note": "A big mall is one thing, so: there is." },
+        { "right": "There are three new students in our class.", "w1": "There is three new students in our class.", "m1": "is-with-many", "w2": "Three new students in our class.", "m2": "missing-there", "note": "Three students are more than one, so: there are." },
+        { "right": "There is a lot of rice in the sack.", "w1": "There are a lot of rice in the sack.", "m1": "non-count", "w2": "In the sack have a lot of rice.", "m2": "have-for-there", "note": "Rice is a thing you cannot count, so: there is." },
+        { "right": "There are two basketball rings at the plaza.", "w1": "Their are two basketball rings at the plaza.", "m1": "their-spelling", "w2": "At the plaza have two basketball rings.", "m2": "have-for-there", "note": "Two rings are more than one, so: there are." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type it correctly: \"{wrong}\"",
+      "accept": ["{right}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "There is many students in the canteen.", "right": "There are many students in the canteen.", "note": "Many students are more than one: there are." },
+        { "wrong": "There are a dog under our house.", "right": "There is a dog under our house.", "note": "A dog is one animal: there is." },
+        { "wrong": "There are no water in the faucet.", "right": "There is no water in the faucet.", "note": "Water is a thing you cannot count: there is." }
+      ] },
+    { "id": "ch-fix-have", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Use there is or there are, and type it correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}", "{r3}"],
+      "why": "{note}",
+      "vars": [
+        { "wrong": "In our barangay have a new health center.", "r1": "In our barangay, there is a new health center.", "r2": "In our barangay there is a new health center.", "r3": "There is a new health center in our barangay.", "note": "To say what is in a place, use there is, not have. A health center is one thing." },
+        { "wrong": "In the palengke have many fish vendors.", "r1": "In the palengke, there are many fish vendors.", "r2": "In the palengke there are many fish vendors.", "r3": "There are many fish vendors in the palengke.", "note": "To say what is in a place, use there are, not have. Many vendors are more than one." }
+      ] }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "s2-time-prepositions",
+  "stage": 2,
+  "order": 6,
+  "title": "in, on, at for time",
+  "deped": "Grade 4: use prepositions of time (in, on, at) correctly",
+  "status": "ai-draft",
+  "story": {
+    "title": "Fiesta Night",
+    "text": "Our barangay fiesta is in May. This year, the big night falls on a Saturday, so our dance crew starts practice in March.\nWe practice behind the barangay hall on Mondays and Thursdays. Practice starts at four o'clock and ends when the street lights turn on. Mika, our leader, sends a message to our group chat at night: \"Don't be late!\"\nOn the day of the fiesta, everyone is busy. Tita Nena cooks pancit in the morning. Kuya Jomar hangs the colorful banderitas at noon.\nWe dance at eight. My hands shake, but the crowd claps and shouts our crew's name. After the show, Lola hugs me and says, \"Same time next year, apo.\"\nWe eat leftover pancit and laugh together until the music stops.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "When does the dance crew practice?", "choices": [
+        { "t": "On Mondays and Thursdays.", "ok": true },
+        { "t": "On Saturdays and Sundays.", "m": "story-detail" },
+        { "t": "Every morning before school.", "m": "story-detail" } ],
+        "why": "The story says the crew practices behind the barangay hall on Mondays and Thursdays." },
+      { "kind": "read", "type": "mc", "prompt": "What does Kuya Jomar do at noon on the day of the fiesta?", "choices": [
+        { "t": "He hangs the banderitas.", "ok": true },
+        { "t": "He cooks pancit.", "m": "story-detail" },
+        { "t": "He sends a message to the group chat.", "m": "story-detail" } ],
+        "why": "The story says Kuya Jomar hangs the colorful banderitas at noon. Tita Nena cooks the pancit." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Our barangay fiesta is ___ May.\"", "choices": [
+        { "t": "in", "ok": true }, { "t": "on", "m": "in-for-months" }, { "t": "at", "m": "in-for-months" } ],
+        "why": "May is a month, so use in: in May." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Kuya Jomar hangs the colorful banderitas ___ noon.\"", "choices": [
+        { "t": "at", "ok": true }, { "t": "in", "m": "at-for-clock" }, { "t": "on", "m": "at-for-clock" } ],
+        "why": "Noon is a time on the clock (12 o'clock), so use at: at noon." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Mika sends a message to our group chat ___ night.\"", "choices": [
+        { "t": "at", "ok": true }, { "t": "in", "m": "at-night" }, { "t": "on", "m": "at-night" } ],
+        "why": "Night takes at, with no the: at night." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use at for a clock time, noon, night and midnight (at 7 o'clock, at night). Use on for days and dates (on Monday, on May 5). Use in for months, years, seasons and parts of the day (in June, in 2025, in summer, in the morning).",
+    "filipino": "Gamitin ang at sa oras sa orasan, noon, night at midnight (at 7 o'clock, at night). Gamitin ang on sa araw at petsa (on Monday, on May 5). Gamitin ang in sa buwan, taon, panahon at bahagi ng araw (in June, in 2025, in summer, in the morning).",
+    "examples": [
+      "Our barangay fiesta is *in* May.",
+      "This year, the big night falls *on* a Saturday.",
+      "Kuya Jomar hangs the colorful banderitas *at* noon.",
+      "Tita Nena cooks pancit *in* the morning."
+    ],
+    "pair": { "right": "We have practice on Monday.", "wrong": "We have practice in Monday.", "note": "Monday is a day, so use on." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "My birthday is ___ June.", "choices": [
+        { "t": "in", "ok": true }, { "t": "on", "m": "in-for-months" } ],
+        "why": "June is a month, so use in: in June." },
+      { "kind": "choose", "type": "mc", "prompt": "The bus leaves ___ 6:30.", "choices": [
+        { "t": "at", "ok": true }, { "t": "in", "m": "at-for-clock" } ],
+        "why": "6:30 is a clock time, so use at: at 6:30." }
+    ]
+  },
+  "mistakes": {
+    "at-for-clock": { "say": "Look at the time word. It is a clock time (7 o'clock, 5:30), noon or midnight, so use at.", "stage": 1 },
+    "on-for-days": { "say": "Look at the time word. It is a day or a date (Monday, May 5, Christmas Day), so use on.", "stage": 1 },
+    "in-for-months": { "say": "Look at the time word. It is a month, a year or a season (June, 2025, summer), so use in.", "stage": 1 },
+    "in-the-morning": { "say": "Look at the time word. Parts of the day take in the: in the morning, in the afternoon, in the evening.", "stage": 2 },
+    "at-night": { "say": "Night is different from morning and evening. It takes at, with no the: at night.", "stage": 2 },
+    "no-prep-next": { "say": "Look for next, last, this or every. These words already tell the time, so do not put in, on or at before them: next Monday, every Sunday.", "stage": 2 },
+    "wrong-time-type": { "say": "Ask what kind of time word it is: a clock time takes at, a day or date takes on, and a month, year or season takes in.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "The jeepney leaves at 6:30.", "why": "6:30 is a clock time, so at is right." },
+        { "s": "We have no classes on Friday.", "why": "Friday is a day, so on is right." },
+        { "s": "My cousin was born in 2011.", "why": "2011 is a year, so in is right." },
+        { "s": "Lola takes a nap in the afternoon.", "why": "The afternoon is a part of the day, so in is right." },
+        { "s": "The sari-sari store closes at midnight.", "why": "Midnight is a clock time, so at is right." },
+        { "s": "The rainy season starts in June.", "why": "June is a month, so in is right." },
+        { "s": "Our periodical test is on March 15.", "why": "March 15 is a date, so on is right." },
+        { "s": "My kuya works at night.", "why": "Night takes at, so at night is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "The basketball game starts on 7 o'clock.", "m": "at-for-clock", "why": "7 o'clock is a clock time, so use at: at 7 o'clock." },
+        { "s": "We go to the palengke in Sunday.", "m": "on-for-days", "why": "Sunday is a day, so use on: on Sunday." },
+        { "s": "School opens at June.", "m": "in-for-months", "why": "June is a month, so use in: in June." },
+        { "s": "My tito calls from Dubai in night.", "m": "at-night", "why": "Night takes at: at night." },
+        { "s": "The town fiesta is in May 20.", "m": "on-for-days", "why": "May 20 is a date, so use on: on May 20." },
+        { "s": "We swim in the river at summer.", "m": "in-for-months", "why": "Summer is a season, so use in: in summer." },
+        { "s": "Kuya washes the jeepney at the morning.", "m": "in-the-morning", "why": "Parts of the day take in the: in the morning." },
+        { "s": "Our lunch break starts in noon.", "m": "at-for-clock", "why": "Noon is a clock time, so use at: at noon." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Find the error. Tap the wrong word.",
+      "text": "{s}", "answer": "{w}",
+      "why": "{why}",
+      "vars": [
+        { "s": "The tricycle comes on 5 o'clock.", "w": "on", "why": "5 o'clock is a clock time, so it should be at 5 o'clock." },
+        { "s": "We have a quiz in Wednesday.", "w": "in", "why": "Wednesday is a day, so it should be on Wednesday." },
+        { "s": "My ate graduated at 2024.", "w": "at", "why": "2024 is a year, so it should be in 2024." },
+        { "s": "The barangay meeting is at July 4.", "w": "at", "why": "July 4 is a date, so it should be on July 4." },
+        { "s": "Mika practices her dance on the evening.", "w": "on", "why": "The evening is a part of the day, so it should be in the evening." },
+        { "s": "The karaoke next door stops in midnight.", "w": "in", "why": "Midnight is a clock time, so it should be at midnight." }
+      ] },
+    { "id": "choose-at", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the right word: \"{a} ___ {b}\"",
+      "choices": [ { "t": "at", "ok": true }, { "t": "on", "m": "{m}" }, { "t": "in", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "The school bell rings", "b": "7:15 every morning.", "m": "at-for-clock", "why": "7:15 is a clock time, so use at." },
+        { "a": "We eat our baon", "b": "noon.", "m": "at-for-clock", "why": "Noon is a clock time, so use at: at noon." },
+        { "a": "My tita starts her call center shift", "b": "10 p.m.", "m": "at-for-clock", "why": "10 p.m. is a clock time, so use at." },
+        { "a": "The stars come out", "b": "night.", "m": "at-night", "why": "Night takes at: at night." },
+        { "a": "The New Year fireworks start", "b": "midnight.", "m": "at-for-clock", "why": "Midnight is a clock time, so use at: at midnight." },
+        { "a": "The last jeepney trip leaves", "b": "8:45.", "m": "at-for-clock", "why": "8:45 is a clock time, so use at." }
+      ] },
+    { "id": "choose-on", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the right word: \"{a} ___ {b}\"",
+      "choices": [ { "t": "on", "ok": true }, { "t": "in", "m": "on-for-days" }, { "t": "at", "m": "on-for-days" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "We play basketball", "b": "Saturdays.", "why": "Saturdays are days, so use on." },
+        { "a": "My birthday party is", "b": "December 2.", "why": "December 2 is a date, so use on." },
+        { "a": "Mama goes to the palengke", "b": "Sunday morning.", "why": "Sunday morning is part of a day called Sunday, so use on, like on Sunday." },
+        { "a": "The barangay clean-up drive is", "b": "Friday.", "why": "Friday is a day, so use on." },
+        { "a": "We have no classes", "b": "Independence Day.", "why": "Independence Day is one special day, so use on." }
+      ] },
+    { "id": "choose-in", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the right word: \"{a} ___ {b}\"",
+      "choices": [ { "t": "in", "ok": true }, { "t": "on", "m": "{m}" }, { "t": "at", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "The school year starts", "b": "June.", "m": "in-for-months", "why": "June is a month, so use in." },
+        { "a": "My kuya was born", "b": "2008.", "m": "in-for-months", "why": "2008 is a year, so use in." },
+        { "a": "It is very hot", "b": "April.", "m": "in-for-months", "why": "April is a month, so use in." },
+        { "a": "Many tourists visit Boracay", "b": "summer.", "m": "in-for-months", "why": "Summer is a season, so use in." },
+        { "a": "I do my homework", "b": "the evening.", "m": "in-the-morning", "why": "The evening is a part of the day, so use in: in the evening." },
+        { "a": "The rooster crows early", "b": "the morning.", "m": "in-the-morning", "why": "The morning is a part of the day, so use in: in the morning." }
+      ] },
+    { "id": "why-time", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "Choose the word, then choose the reason: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "{m}" } ],
+      "reasons": [ { "t": "{r}", "ok": true }, { "t": "{wr}", "m": "wrong-time-type" } ],
+      "why": "{r}",
+      "vars": [
+        { "a": "The dance contest is", "b": "Friday.", "ok": "on", "w": "at", "m": "on-for-days", "r": "Friday is a day.", "wr": "Friday is a clock time." },
+        { "a": "Our jeepney leaves", "b": "5:30.", "ok": "at", "w": "on", "m": "at-for-clock", "r": "5:30 is a clock time.", "wr": "5:30 is a day." },
+        { "a": "The mango trees bloom", "b": "March.", "ok": "in", "w": "on", "m": "in-for-months", "r": "March is a month.", "wr": "March is a date." },
+        { "a": "My mama sleeps early", "b": "night.", "ok": "at", "w": "in", "m": "at-night", "r": "Night always takes at.", "wr": "Night is a part of the day, like the morning." },
+        { "a": "The ball games at the plaza start", "b": "the afternoon.", "ok": "in", "w": "at", "m": "in-the-morning", "r": "The afternoon is a part of the day.", "wr": "The afternoon is a clock time." },
+        { "a": "My cousin's wedding is", "b": "November 30.", "ok": "on", "w": "in", "m": "on-for-days", "r": "November 30 is a date.", "wr": "November is a month, so the whole thing is a month." }
+      ] },
+    { "id": "fix-mc", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version of: \"{wrong}\"",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{wrong}", "m": "missed-error" }, { "t": "{other}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Kuya plays Mobile Legends on night.", "right": "Kuya plays Mobile Legends at night.", "other": "Kuya plays Mobile Legends in night.", "m": "at-night", "why": "Night takes at: at night." },
+        { "wrong": "The fiesta parade starts in 9 o'clock.", "right": "The fiesta parade starts at 9 o'clock.", "other": "The fiesta parade starts on 9 o'clock.", "m": "at-for-clock", "why": "9 o'clock is a clock time, so use at." },
+        { "wrong": "We visit Lola at Sundays.", "right": "We visit Lola on Sundays.", "other": "We visit Lola in Sundays.", "m": "on-for-days", "why": "Sundays are days, so use on." },
+        { "wrong": "The typhoon hit our town on October.", "right": "The typhoon hit our town in October.", "other": "The typhoon hit our town at October.", "m": "in-for-months", "why": "October is a month, so use in." },
+        { "wrong": "My sister was born on 2012.", "right": "My sister was born in 2012.", "other": "My sister was born at 2012.", "m": "in-for-months", "why": "2012 is a year, so use in." },
+        { "wrong": "Papa reads the news at the afternoon.", "right": "Papa reads the news in the afternoon.", "other": "Papa reads the news on the afternoon.", "m": "in-the-morning", "why": "The afternoon is a part of the day, so use in the afternoon." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the time word. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "The bus to Davao leaves on 4:30.", "right": "The bus to Davao leaves at 4:30.", "why": "4:30 is a clock time, so use at." },
+        { "wrong": "We have PE class in Tuesday.", "right": "We have PE class on Tuesday.", "why": "Tuesday is a day, so use on." },
+        { "wrong": "Ate Liza flies to Dubai at August.", "right": "Ate Liza flies to Dubai in August.", "why": "August is a month, so use in." },
+        { "wrong": "Lola waters her plants on the morning.", "right": "Lola waters her plants in the morning.", "why": "The morning is a part of the day, so use in." },
+        { "wrong": "The jeepney drivers rest in noon.", "right": "The jeepney drivers rest at noon.", "why": "Noon is a clock time, so use at." },
+        { "wrong": "My tito drives a tricycle in night.", "right": "My tito drives a tricycle at night.", "why": "Night takes at: at night." }
+      ] },
+    { "id": "fill-type", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type in, on or at: \"{a} ___ {b}\"",
+      "accept": ["{v}"], "wrongs": [ { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "The school program starts", "b": "1 p.m.", "v": "at", "w1": "on", "w2": "in", "m": "at-for-clock", "why": "1 p.m. is a clock time, so use at." },
+        { "a": "My cousin arrives from Manila", "b": "Thursday.", "v": "on", "w1": "in", "w2": "at", "m": "on-for-days", "why": "Thursday is a day, so use on." },
+        { "a": "Our barangay holds a fun run", "b": "December.", "v": "in", "w1": "on", "w2": "at", "m": "in-for-months", "why": "December is a month, so use in." },
+        { "a": "I wake up", "b": "5 o'clock.", "v": "at", "w1": "on", "w2": "in", "m": "at-for-clock", "why": "5 o'clock is a clock time, so use at." },
+        { "a": "We clean the classroom", "b": "the afternoon.", "v": "in", "w1": "on", "w2": "at", "m": "in-the-morning", "why": "The afternoon is a part of the day, so use in." },
+        { "a": "The vendors go home", "b": "night.", "v": "at", "w1": "in", "w2": "on", "m": "at-night", "why": "Night takes at: at night." },
+        { "a": "The barangay election is", "b": "May 12.", "v": "on", "w1": "in", "w2": "at", "m": "on-for-days", "why": "May 12 is a date, so use on." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is right?",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "ok": "We have a long test next Monday.", "w1": "We have a long test on next Monday.", "m1": "no-prep-next", "w2": "We have a long test in next Monday.", "m2": "no-prep-next", "why": "Next already tells the time, so no in, on or at: next Monday." },
+        { "ok": "Lola goes to church every Sunday.", "w1": "Lola goes to church on every Sunday.", "m1": "no-prep-next", "w2": "Lola goes to church at every Sunday.", "m2": "no-prep-next", "why": "Every already tells the time, so no in, on or at: every Sunday." },
+        { "ok": "The band concert is on Saturday night.", "w1": "The band concert is at Saturday night.", "m1": "on-for-days", "w2": "The band concert is in Saturday night.", "m2": "on-for-days", "why": "Saturday night belongs to the day Saturday, so use on." },
+        { "ok": "My parents got married on June 5, 2005.", "w1": "My parents got married in June 5, 2005.", "m1": "on-for-days", "w2": "My parents got married at June 5, 2005.", "m2": "on-for-days", "why": "June 5, 2005 is a full date, so use on." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "We watch movies at the plaza in Friday night.", "right": "We watch movies at the plaza on Friday night.", "why": "Friday night belongs to the day Friday, so use on." },
+        { "wrong": "The library is closed in Christmas Day.", "right": "The library is closed on Christmas Day.", "why": "Christmas Day is one special day, so use on." },
+        { "wrong": "My kuya will come home on next week.", "right": "My kuya will come home next week.", "why": "Next already tells the time, so take out on: next week." }
+      ] }
+  ]
+}

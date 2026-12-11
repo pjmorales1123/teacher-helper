@@ -1,0 +1,199 @@
+{
+  "id": "s1-possessives",
+  "stage": 1,
+  "order": 5,
+  "title": "my, her, theirs",
+  "deped": "Grade 3: use possessive pronouns and possessive adjectives (my, mine, her, hers, their, theirs)",
+  "status": "ai-draft",
+  "story": {
+    "title": "Five Black Phones",
+    "text": "After practice, the dance crew rested at the court. Five phones lay on the bench. All of them had black cases.\n\"Which one is mine?\" asked Ate Bea. She checked a lock screen. \"This one is not mine. It has a cat photo.\"\nKuya Nico laughed. \"That is my phone! My cat Mingming is on it.\"\nThe twins, Lyka and Mika, found their phones under the bench. \"Ours have stickers,\" Lyka said.\nOur coach picked up the last phone. \"Is this yours?\" he asked me. I shook my head. It was his own phone. He forgot!",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "How did Ate Bea know the phone was not hers?", "choices": [
+        { "t": "It had a cat photo on the lock screen.", "ok": true },
+        { "t": "It had stickers on the case.", "m": "story-detail" },
+        { "t": "It was under the bench.", "m": "story-detail" } ],
+        "why": "Ate Bea says, \"This one is not mine. It has a cat photo.\"" },
+      { "kind": "read", "type": "mc", "prompt": "Whose phone was the last one?", "choices": [
+        { "t": "The coach's own phone.", "ok": true },
+        { "t": "Kuya Nico's phone.", "m": "story-detail" },
+        { "t": "Lyka's phone.", "m": "story-detail" } ],
+        "why": "The story says it was the coach's own phone, and he forgot." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: Ate Bea says, \"This one is not ___.\"", "choices": [
+        { "t": "mine", "ok": true }, { "t": "my", "m": "determiner-alone" }, { "t": "me", "m": "not-possessive" } ],
+        "why": "No noun comes after it, so we use mine." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"The twins, Lyka and Mika, found ___ phones under the bench.\"", "choices": [
+        { "t": "their", "ok": true }, { "t": "her", "m": "wrong-owner" }, { "t": "theirs", "m": "pronoun-before-noun" } ],
+        "why": "Lyka and Mika are two owners, and the noun phones comes after, so we use their." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: The coach picked up the phone. \"It was ___ own phone.\"", "choices": [
+        { "t": "his", "ok": true }, { "t": "her", "m": "pronoun-gender" }, { "t": "he", "m": "not-possessive" } ],
+        "why": "The story calls the coach he, so the owner word is his." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use my, your, his, her, its, our, their before a noun to show who owns it (my bag), and mine, yours, his, hers, ours, theirs when no noun comes after (The bag is mine). His is for a boy or man; her and hers are for a girl or woman. These words never have an apostrophe.",
+    "filipino": "Gamitin ang my, your, his, her, its, our, their bago ang pangngalan (my bag). Gamitin ang mine, yours, his, hers, ours, theirs kapag walang pangngalan pagkatapos (The bag is mine). His ay para sa lalaki; her at hers ay para sa babae. Walang kudlit (') ang mga salitang ito.",
+    "examples": [
+      "\"This one is not *mine*.\"",
+      "\"That is *my* phone!\"",
+      "The twins found *their* phones under the bench.",
+      "It was *his* own phone."
+    ],
+    "pair": { "right": "This is my bag.", "wrong": "This is me bag.", "note": "To show the bag belongs to you, use my, not me." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "This is ___ bag. I got it last Christmas.", "choices": [
+        { "t": "my", "ok": true }, { "t": "me", "m": "not-possessive" } ],
+        "why": "The bag belongs to me, and the noun bag comes after, so we use my." },
+      { "kind": "choose", "type": "mc", "prompt": "The blue bag is ___.", "choices": [
+        { "t": "mine", "ok": true }, { "t": "my", "m": "determiner-alone" } ],
+        "why": "No noun comes after it, so we use mine." }
+    ]
+  },
+  "mistakes": {
+    "pronoun-gender": { "say": "Look at who owns it. A boy or man (Kuya, Lolo, he): his. A girl or woman (Ate, Lola, she): her or hers.", "stage": 0 },
+    "not-possessive": { "say": "To show who owns something, use an owner word: my, your, his, her, its, our, their. Words like me, he, she, they, them are not owner words.", "stage": 0 },
+    "apostrophe-pronoun": { "say": "Look for the apostrophe. Owner words never have one: hers, yours, ours, theirs, its. (It's means it is.)", "stage": 1 },
+    "determiner-alone": { "say": "Look at what comes after the word. No noun comes after it, so use the word that stands alone: mine, yours, hers, ours, theirs.", "stage": 1 },
+    "pronoun-before-noun": { "say": "Look at what comes after the word. A noun comes after it, so use my, your, her, our or their: your pen, their bags.", "stage": 1 },
+    "wrong-owner": { "say": "Count the owners. More than one owner: their (or our if you are one of them). Just one: his, her or its.", "stage": 1 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Kuya Carlo forgot his baon at home.", "note": "Kuya Carlo is a boy, so his is right." },
+        { "s": "Ate Lyka lent me her charger.", "note": "Ate Lyka is a girl, and the noun charger comes after, so her is right." },
+        { "s": "That red bike is mine.", "note": "No noun comes after it, so mine is right." },
+        { "s": "The twins cleaned their room.", "note": "The twins are two owners, so their is right." },
+        { "s": "Our barangay has a new court.", "note": "The noun barangay comes after, so our is right." },
+        { "s": "The dog wagged its tail.", "note": "Its shows the tail belongs to the dog. It has no apostrophe, so it is right." },
+        { "s": "This table is ours, and that one is theirs.", "note": "No noun comes after ours or theirs, so both are right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Kuya Jomar brushed her teeth.", "m": "pronoun-gender", "note": "Kuya Jomar is a boy, so it should be his teeth." },
+        { "s": "Ate Mika raised his hand to answer.", "m": "pronoun-gender", "note": "Ate Mika is a girl, so it should be her hand." },
+        { "s": "This is me bag.", "m": "not-possessive", "note": "To show owning, use my: This is my bag." },
+        { "s": "The pen on the desk is her's.", "m": "apostrophe-pronoun", "note": "Hers never has an apostrophe: hers." },
+        { "s": "That cap is my.", "m": "determiner-alone", "note": "No noun comes after it, so it should be mine." },
+        { "s": "Lyka and Mika raised her hands.", "m": "wrong-owner", "note": "Lyka and Mika are two owners, so it should be their hands." },
+        { "s": "Is this yours phone?", "m": "pronoun-before-noun", "note": "The noun phone comes after, so it should be your phone." },
+        { "s": "They house is near the chapel.", "m": "not-possessive", "note": "They is not an owner word. It should be Their house." }
+      ] },
+    { "id": "part-owner", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that tells who owns something.",
+      "text": "{text}", "answer": "{ans}",
+      "wrongs": [ { "t": "{w}", "m": "not-possessive" } ],
+      "why": "\"{ans}\" is the owner word. \"{w}\" tells who does the action.",
+      "vars": [
+        { "text": "She charged her phone at the canteen.", "ans": "her", "w": "She" },
+        { "text": "We painted our classroom last Saturday.", "ans": "our", "w": "We" },
+        { "text": "They sold their old bikes.", "ans": "their", "w": "They" },
+        { "text": "He lost his ID at the mall.", "ans": "his", "w": "He" },
+        { "text": "I left my umbrella in the jeepney.", "ans": "my", "w": "I" },
+        { "text": "You forgot yours at the court.", "ans": "yours", "w": "You" }
+      ] },
+    { "id": "choose-before", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Kuya Nico lost ___ wallet at the fiesta.", "ok": "his", "w1": "her", "m1": "pronoun-gender", "w2": "he", "m2": "not-possessive", "note": "Kuya Nico is a boy, so we use his." },
+        { "s": "Ate Bea fixed ___ hair before the program.", "ok": "her", "w1": "his", "m1": "pronoun-gender", "w2": "she", "m2": "not-possessive", "note": "Ate Bea is a girl, so we use her." },
+        { "s": "Lyka and I did ___ project together.", "ok": "our", "w1": "we", "m1": "not-possessive", "w2": "ours", "m2": "pronoun-before-noun", "note": "Lyka and I are the owners, and the noun project comes after, so we use our." },
+        { "s": "The boys left ___ bags on the bus.", "ok": "their", "w1": "theirs", "m1": "pronoun-before-noun", "w2": "they", "m2": "not-possessive", "note": "The boys are more than one owner, and the noun bags comes after: their." },
+        { "s": "Can I borrow ___ pen, Jomar?", "ok": "your", "w1": "yours", "m1": "pronoun-before-noun", "w2": "you", "m2": "not-possessive", "note": "The noun pen comes after, so we use your." },
+        { "s": "The puppy is chewing ___ toy.", "ok": "its", "w1": "it's", "m1": "apostrophe-pronoun", "w2": "it", "m2": "not-possessive", "note": "The toy belongs to the puppy, so we use its, with no apostrophe." },
+        { "s": "Lola closed ___ eyes and prayed.", "ok": "her", "w1": "his", "m1": "pronoun-gender", "w2": "she", "m2": "not-possessive", "note": "Lola is a woman, so we use her." },
+        { "s": "I forgot ___ ID at home.", "ok": "my", "w1": "me", "m1": "not-possessive", "w2": "mine", "m2": "pronoun-before-noun", "note": "The noun ID comes after, so we use my." }
+      ] },
+    { "id": "choose-alone", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Bea, is this charger ___?", "ok": "yours", "w1": "your", "m1": "determiner-alone", "w2": "you", "m2": "not-possessive", "note": "No noun comes after it, so we use yours." },
+        { "s": "Ate Lyka says the pink bike is ___.", "ok": "hers", "w1": "her", "m1": "determiner-alone", "w2": "her's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so we use hers, with no apostrophe." },
+        { "s": "These seats are ___. We came first.", "ok": "ours", "w1": "our", "m1": "determiner-alone", "w2": "our's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so we use ours." },
+        { "s": "The twins say the TikTok idea is ___.", "ok": "theirs", "w1": "their", "m1": "determiner-alone", "w2": "their's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so we use theirs." },
+        { "s": "That last piece of cake is ___. I paid for it!", "ok": "mine", "w1": "my", "m1": "determiner-alone", "w2": "me", "m2": "not-possessive", "note": "No noun comes after it, so we use mine." }
+      ] },
+    { "id": "fill-bank", "level": 2, "pool": "drill", "kind": "fill", "type": "mc",
+      "prompt": "Fill the gap. Word box: {box}. \"{s}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "box": "his, her, hers", "s": "Ate Mika washed ___ face.", "ok": "her", "w1": "his", "m1": "pronoun-gender", "w2": "hers", "m2": "pronoun-before-noun", "note": "Ate Mika is a girl, and the noun face comes after: her." },
+        { "box": "his, him, he", "s": "Kuya Jomar hurt ___ knee in the game.", "ok": "his", "w1": "him", "m1": "not-possessive", "w2": "he", "m2": "not-possessive", "note": "Kuya Jomar is a boy, and the knee is his: his knee." },
+        { "box": "our, ours, us", "s": "The red tent is ___.", "ok": "ours", "w1": "our", "m1": "determiner-alone", "w2": "us", "m2": "not-possessive", "note": "No noun comes after it, so we use ours." },
+        { "box": "your, yours, you", "s": "Is this jacket ___?", "ok": "yours", "w1": "your", "m1": "determiner-alone", "w2": "you", "m2": "not-possessive", "note": "No noun comes after it, so we use yours." },
+        { "box": "their, theirs, them", "s": "Carlo and Nico sold ___ old phones.", "ok": "their", "w1": "theirs", "m1": "pronoun-before-noun", "w2": "them", "m2": "not-possessive", "note": "Carlo and Nico are two owners, and the noun phones comes after: their." },
+        { "box": "its, it's, it", "s": "The tricycle lost ___ side mirror.", "ok": "its", "w1": "it's", "m1": "apostrophe-pronoun", "w2": "it", "m2": "not-possessive", "note": "The mirror belongs to the tricycle, so we use its, with no apostrophe." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the owner word for the word in brackets: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Kuya Nico lost ___ (he) ID.", "ok": "his", "w1": "he", "m1": "not-possessive", "w2": "him", "m2": "not-possessive", "note": "The owner word for he is his." },
+        { "s": "Ate Lyka tied ___ (she) shoes.", "ok": "her", "w1": "she", "m1": "not-possessive", "w2": "hers", "m2": "pronoun-before-noun", "note": "The noun shoes comes after, so she becomes her." },
+        { "s": "We painted ___ (we) house blue.", "ok": "our", "w1": "we", "m1": "not-possessive", "w2": "ours", "m2": "pronoun-before-noun", "note": "The noun house comes after, so we becomes our." },
+        { "s": "The black bag is ___ (I).", "ok": "mine", "w1": "my", "m1": "determiner-alone", "w2": "me", "m2": "not-possessive", "note": "No noun comes after it, so I becomes mine." },
+        { "s": "The idea was not mine. It was ___ (they).", "ok": "theirs", "w1": "their", "m1": "determiner-alone", "w2": "their's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so they becomes theirs." },
+        { "s": "The cat cleaned ___ (it) fur.", "ok": "its", "w1": "it's", "m1": "apostrophe-pronoun", "w2": "it", "m2": "not-possessive", "note": "The owner word for it is its, with no apostrophe." },
+        { "s": "Is this water bottle ___ (you)?", "ok": "yours", "w1": "your", "m1": "determiner-alone", "w2": "your's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so you becomes yours." },
+        { "s": "Ate Mika says the last slice is ___ (she).", "ok": "hers", "w1": "her", "m1": "determiner-alone", "w2": "her's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so she becomes hers." },
+        { "s": "The players thanked ___ (they) coach.", "ok": "their", "w1": "they", "m1": "not-possessive", "w2": "theirs", "m2": "pronoun-before-noun", "note": "The noun coach comes after, so they becomes their." }
+      ] },
+    { "id": "order-own", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "\"{a} {b} {c} {d}\" {note}",
+      "vars": [
+        { "a": "Ate Bea", "b": "fixed", "c": "her", "d": "bike.", "note": "Her comes right before the noun bike." },
+        { "a": "This", "b": "phone", "c": "is", "d": "mine.", "note": "Mine stands alone at the end, with no noun after it." },
+        { "a": "They", "b": "sold", "c": "their", "d": "old jeepney.", "note": "Their comes before old jeepney." },
+        { "a": "Kuya", "b": "washed", "c": "his", "d": "uniform.", "note": "His comes right before the noun uniform." },
+        { "a": "Is", "b": "this", "c": "cap", "d": "yours?", "note": "Yours stands alone at the end, with no noun after it." },
+        { "a": "The red", "b": "chairs", "c": "are", "d": "ours.", "note": "Ours stands alone at the end, with no noun after it." }
+      ] },
+    { "id": "why-own", "level": 3, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{bad}", "m": "{m}" } ],
+      "reasons": [ { "t": "{reason}", "ok": true }, { "t": "{wrongreason}", "m": "{m}" } ],
+      "why": "{reason}",
+      "vars": [
+        { "s": "Kuya Carlo combed ___ hair.", "ok": "his", "bad": "her", "m": "pronoun-gender", "reason": "Kuya Carlo is a boy, so use his.", "wrongreason": "Her is used for every person." },
+        { "s": "That umbrella is ___.", "ok": "mine", "bad": "my", "m": "determiner-alone", "reason": "No noun comes after it, so use mine.", "wrongreason": "My is always the word for I." },
+        { "s": "Lyka and Mika fed ___ dog.", "ok": "their", "bad": "her", "m": "wrong-owner", "reason": "Lyka and Mika are two owners, so use their.", "wrongreason": "Lyka and Mika are girls, so use her." },
+        { "s": "Ate Bea says the pencil case is ___.", "ok": "hers", "bad": "her's", "m": "apostrophe-pronoun", "reason": "Hers never has an apostrophe.", "wrongreason": "We need an apostrophe to show owning." },
+        { "s": "Can I use ___ charger?", "ok": "your", "bad": "yours", "m": "pronoun-before-noun", "reason": "The noun charger comes after it, so use your.", "wrongreason": "Yours is more polite." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "My cousin Ate Lyka lost ___ phone, so I lent her ___.", "ok": "her / mine", "w1": "his / mine", "m1": "pronoun-gender", "w2": "her / my", "m2": "determiner-alone", "note": "Ate Lyka is a girl: her phone. No noun comes after the second word: mine." },
+        { "s": "I sit here and you sit there. This seat is ___, and that one is ___.", "ok": "mine / yours", "w1": "my / your", "m1": "determiner-alone", "w2": "mine / your's", "m2": "apostrophe-pronoun", "note": "No noun comes after them, so we use mine and yours, with no apostrophe." },
+        { "s": "Our dog hurt ___ leg, so we took ___ to the vet.", "ok": "its / it", "w1": "it's / it", "m1": "apostrophe-pronoun", "w2": "it / it", "m2": "not-possessive", "note": "The leg belongs to the dog: its leg. Then we took it (the dog) to the vet." },
+        { "s": "Nico and Bea are siblings. ___ lola lives in Iloilo.", "ok": "Their", "w1": "His", "m1": "wrong-owner", "w2": "Theirs", "m2": "pronoun-before-noun", "note": "Nico and Bea share the same lola, so there are two owners, and the noun lola comes after: Their." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type the owner word for the word in brackets: \"{s}\"",
+      "accept": ["{ok}"], "wrongs": [ { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Kuya Jomar and I share a room. The room is ___ (we).", "ok": "ours", "w1": "our", "m1": "determiner-alone", "w2": "our's", "m2": "apostrophe-pronoun", "note": "No noun comes after it, so we becomes ours." },
+        { "s": "Ate Mika forgot ___ (she) baon, so Tita brought it.", "ok": "her", "w1": "she", "m1": "not-possessive", "w2": "hers", "m2": "pronoun-before-noun", "note": "The noun baon comes after, so she becomes her." }
+      ] }
+  ]
+}

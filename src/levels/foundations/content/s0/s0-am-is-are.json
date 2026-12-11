@@ -1,0 +1,219 @@
+{
+  "id": "s0-am-is-are",
+  "stage": 0,
+  "order": 3,
+  "title": "am, is, are",
+  "deped": "Grade 2: use am, is and are correctly with the subject",
+  "status": "ai-draft",
+  "story": {
+    "title": "Friday Game Night",
+    "text": "I am Nico. I am in Grade 8. My best friend is Carlo. He is a great gamer.\nEvery Friday, we are at the computer shop. The shop is small and hot. The other players are loud.\nCarlo's sister, Bea, is there too. She is the best player in the barangay! Tonight, our team is ready. Are you ready too?",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Where are Nico and Carlo every Friday?", "choices": [
+        { "t": "At the computer shop", "ok": true },
+        { "t": "At the basketball court", "m": "story-detail" },
+        { "t": "At school", "m": "story-detail" } ],
+        "why": "The story says: \"Every Friday, we are at the computer shop.\"" },
+      { "kind": "read", "type": "mc", "prompt": "Who is the best player in the barangay?", "choices": [
+        { "t": "Bea", "ok": true },
+        { "t": "Carlo", "m": "story-detail" },
+        { "t": "Nico", "m": "story-detail" } ],
+        "why": "The story says Bea is the best player in the barangay." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"The other players ___ loud.\"", "choices": [
+        { "t": "are", "ok": true },
+        { "t": "is", "m": "many-are" },
+        { "t": "am", "m": "many-are" } ],
+        "why": "The other players are more than one, so use are." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"I ___ in Grade 8.\"", "choices": [
+        { "t": "am", "ok": true },
+        { "t": "is", "m": "i-am" },
+        { "t": "are", "m": "i-am" } ],
+        "why": "With I, always use am." },
+      { "kind": "part", "type": "tap", "prompt": "Tap am, is or are in this sentence from the story.", "text": "She is the best player in the barangay!", "answer": "is",
+        "wrongs": [ { "t": "best", "m": "not-be" }, { "t": "player", "m": "not-be" } ],
+        "why": "The word \"is\" comes right after She. She is one person, so she takes is." }
+    ]
+  },
+  "lesson": {
+    "rule": "Use am with I. Use is with one person, animal or thing: he, she, it, Bea, the shop. Use are with you, we, they, or more than one.",
+    "filipino": "Gamitin ang am kapag I. Gamitin ang is kapag isang tao, hayop o bagay (he, she, it, Bea). Gamitin ang are kapag you, we, they o higit sa isa.",
+    "examples": [
+      "I *am* Nico.",
+      "He *is* a great gamer.",
+      "Every Friday, we *are* at the computer shop.",
+      "The other players *are* loud."
+    ],
+    "pair": { "right": "Bea and Carlo are cousins.", "wrong": "Bea and Carlo is cousins.", "note": "Bea and Carlo are two people, so use are." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "I ___ hungry.", "choices": [
+        { "t": "am", "ok": true },
+        { "t": "is", "m": "i-am" } ],
+        "why": "With I, always use am." },
+      { "kind": "choose", "type": "mc", "prompt": "The jeepneys ___ full.", "choices": [
+        { "t": "are", "ok": true },
+        { "t": "is", "m": "many-are" } ],
+        "why": "The jeepneys are more than one, so use are." }
+    ]
+  },
+  "mistakes": {
+    "i-am": { "say": "Look at the subject. With I, always use am: I am.", "stage": 0 },
+    "one-is": { "say": "Look at the subject. It is one person, animal or thing (he, she, it, Bea, the shop), so use is.", "stage": 0 },
+    "many-are": { "say": "Look at the subject. It is more than one, or it is we, you or they, so use are.", "stage": 0 },
+    "missing-be": { "say": "In English, the sentence needs am, is or are between who and the describing word. \"She happy\" needs is: She is happy.", "stage": 0 },
+    "not-be": { "say": "Look for the small word am, is or are. It comes right after who or what the sentence is about.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Lyka is my seatmate.", "note": "Lyka is one person, so \"is\" is right." },
+        { "x": "We are late for the flag ceremony.", "note": "We goes with are." },
+        { "x": "I am the captain of our team.", "note": "I goes with am." },
+        { "x": "The mangoes are sweet.", "note": "The mangoes are more than one, so \"are\" is right." },
+        { "x": "My lolo is seventy years old.", "note": "My lolo is one person, so \"is\" is right." },
+        { "x": "You are good at drawing.", "note": "You goes with are." },
+        { "x": "They are at the palengke.", "note": "They goes with are." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "The boys is at the court.", "m": "many-are", "note": "The boys are more than one, so use are: The boys are at the court." },
+        { "x": "I is very hungry.", "m": "i-am", "note": "With I, use am: I am very hungry." },
+        { "x": "My sister are a nurse.", "m": "one-is", "note": "My sister is one person, so use is: My sister is a nurse." },
+        { "x": "We is in the same section.", "m": "many-are", "note": "We goes with are: We are in the same section." },
+        { "x": "She happy today.", "m": "missing-be", "note": "The sentence needs is: She is happy today." },
+        { "x": "The jeepney are full.", "m": "one-is", "note": "The jeepney is one thing, so use is: The jeepney is full." },
+        { "x": "You is my best friend.", "m": "many-are", "note": "You goes with are: You are my best friend." }
+      ] },
+    { "id": "part-be", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap am, is or are in this sentence.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "not-be" } ],
+      "why": "The word \"{a}\" comes right after {who}. {note}",
+      "vars": [
+        { "text": "My phone is on the table.", "a": "is", "other": "phone", "who": "my phone", "note": "My phone is one thing, so it takes is." },
+        { "text": "The kids are in the plaza.", "a": "are", "other": "kids", "who": "the kids", "note": "The kids are more than one, so they take are." },
+        { "text": "I am at the sari-sari store.", "a": "am", "other": "store", "who": "I", "note": "I always goes with am." },
+        { "text": "Bea and Mika are cousins.", "a": "are", "other": "cousins", "who": "Bea and Mika", "note": "Bea and Mika are two people, so they take are." },
+        { "text": "The tricycle is old.", "a": "is", "other": "old", "who": "the tricycle", "note": "The tricycle is one thing, so it takes is." }
+      ] },
+    { "id": "sort-home", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the subjects: do they go with is or are?",
+      "groups": ["is", "are"],
+      "cards": [
+        { "t": "my lola", "g": 0 },
+        { "t": "the boys", "g": 1 },
+        { "t": "Carlo", "g": 0 },
+        { "t": "we", "g": 1 },
+        { "t": "the jeepney", "g": 0 },
+        { "t": "they", "g": 1 }
+      ],
+      "why": "One person or thing goes with is. We, they and more than one go with are." },
+    { "id": "sort-barangay", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the subjects from the barangay: is or are?",
+      "groups": ["is", "are"],
+      "cards": [
+        { "t": "the sari-sari store", "g": 0 },
+        { "t": "the vendors", "g": 1 },
+        { "t": "she", "g": 0 },
+        { "t": "you", "g": 1 },
+        { "t": "the dog", "g": 0 },
+        { "t": "my cousins", "g": 1 }
+      ],
+      "why": "One person, animal or thing goes with is. You and more than one go with are." },
+    { "id": "choose-be", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "My crush", "rest": "very kind.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "My crush is one person, so use is." },
+        { "s": "The players", "rest": "tired after the game.", "ok": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "The players are more than one, so use are." },
+        { "s": "I", "rest": "new in this school.", "ok": "am", "w1": "is", "w2": "are", "m": "i-am", "note": "With I, use am." },
+        { "s": "Lola Nena", "rest": "at the health center.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "Lola Nena is one person, so use is." },
+        { "s": "We", "rest": "ready for the quiz.", "ok": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "We goes with are." },
+        { "s": "Jomar and Carlo", "rest": "in the dance crew.", "ok": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "Jomar and Carlo are two people, so use are." },
+        { "s": "It", "rest": "hot in the classroom.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "It goes with is." },
+        { "s": "I", "rest": "a fan of that K-pop group.", "ok": "am", "w1": "is", "w2": "are", "m": "i-am", "note": "With I, use am." },
+        { "s": "You", "rest": "my partner for the project.", "ok": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "You goes with are." },
+        { "s": "The canteen", "rest": "closed on Saturday.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "The canteen is one place, so use is." }
+      ] },
+    { "id": "choose-gap", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which word goes in the gap? \"{s} ___ {rest}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "(no word needed)", "m": "missing-be" }, { "t": "{w}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "My lolo", "rest": "sick today.", "ok": "is", "w": "are", "m": "one-is", "note": "The sentence needs a be word. My lolo is one person, so use is." },
+        { "s": "The vendors", "rest": "busy in the morning.", "ok": "are", "w": "is", "m": "many-are", "note": "The sentence needs a be word. The vendors are more than one, so use are." },
+        { "s": "I", "rest": "so sleepy.", "ok": "am", "w": "is", "m": "i-am", "note": "The sentence needs a be word. With I, use am." },
+        { "s": "Mika", "rest": "excited for the fiesta.", "ok": "is", "w": "am", "m": "one-is", "note": "The sentence needs a be word. Mika is one person, so use is." }
+      ] },
+    { "id": "order-short", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "Who comes first, then am, is or are: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "I", "b": "am", "c": "in", "d": "Grade 8." },
+        { "a": "The fishball", "b": "is", "c": "very", "d": "hot." },
+        { "a": "My cousins", "b": "are", "c": "in", "d": "Dubai." },
+        { "a": "The court", "b": "is", "c": "wet", "d": "today." },
+        { "a": "We", "b": "are", "c": "in", "d": "the same section." },
+        { "a": "Bea", "b": "is", "c": "my", "d": "seatmate." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type am, is or are: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "My tito ___ a jeepney driver.", "v": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "My tito is one person, so use is." },
+        { "s": "The cookies ___ in the box.", "v": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "The cookies are more than one, so use are." },
+        { "s": "I ___ ready for the game.", "v": "am", "w1": "is", "w2": "are", "m": "i-am", "note": "With I, use am." },
+        { "s": "Carlo and I ___ classmates.", "v": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "Carlo and I are two people (we), so use are." },
+        { "s": "The palengke ___ near the church.", "v": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "The palengke is one place, so use is." },
+        { "s": "They ___ my teammates.", "v": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "They goes with are." },
+        { "s": "My phone ___ low on battery.", "v": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "My phone is one thing, so use is." },
+        { "s": "You ___ a good singer.", "v": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "You goes with are." },
+        { "s": "The water ___ cold.", "v": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "The water is one thing, so use is." },
+        { "s": "My dog ___ black and white.", "v": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "My dog is one animal, so use is." },
+        { "s": "We ___ at the bus stop.", "v": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "We goes with are." }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "Who comes first, then am, is or are, then the rest: \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "a": "My best friend", "b": "is", "c": "the captain", "d": "of", "e": "our team." },
+        { "a": "The students", "b": "are", "c": "in", "d": "the", "e": "library." },
+        { "a": "I", "b": "am", "c": "the", "d": "youngest", "e": "in my family." },
+        { "a": "Kuya Ben", "b": "is", "c": "a", "d": "baker", "e": "in Tagum." },
+        { "a": "The mangoes", "b": "are", "c": "on", "d": "the", "e": "table." },
+        { "a": "Lyka and Bea", "b": "are", "c": "in", "d": "the dance", "e": "crew." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s} ___ {rest}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Carlo and his sister", "rest": "at the mall.", "ok": "are", "w1": "is", "w2": "am", "m": "many-are", "note": "Carlo and his sister are two people, so use are." },
+        { "s": "The boy with the red bag", "rest": "my cousin.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "The boy is one person (the red bag only tells which boy), so use is." },
+        { "s": "My friends and I", "rest": "in the same section.", "ok": "are", "w1": "am", "w2": "is", "m": "many-are", "note": "My friends and I are more than one (we), so use are." },
+        { "s": "Every student", "rest": "in the gym now.", "ok": "is", "w1": "are", "w2": "am", "m": "one-is", "note": "Every student means each student, one at a time, so use is." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type am, is or are: \"{s}\"",
+      "accept": ["{v}"],
+      "wrongs": [ { "t": "{w1}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "My lola and lolo ___ from Bohol.", "v": "are", "w1": "is", "m": "many-are", "note": "My lola and lolo are two people, so use are." },
+        { "s": "Mika's little brother ___ sick.", "v": "is", "w1": "are", "m": "one-is", "note": "Mika's little brother is one person, so use is." }
+      ] }
+  ]
+}

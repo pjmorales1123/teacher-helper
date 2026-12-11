@@ -1,0 +1,211 @@
+{
+  "id": "s2-compound",
+  "stage": 2,
+  "order": 8,
+  "title": "Compound subjects and predicates",
+  "deped": "Grade 4: use compound subjects and compound predicates with correct agreement",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Turon Stand",
+    "text": "Lyka and her lola run a small turon stand outside the school gate. Every afternoon, Lola peels the bananas and wraps them in lumpia wrappers. Lyka cooks and sells the turon.\nThe students love the stand. Jun and Bea are the first customers every day. They buy two turon each and eat them on the bench.\nOne Friday, it rained hard. Lyka and Lola covered the stand with a tarp and waited. Nobody came. Lola looked sad.\nThen Jun and his basketball team ran across the road. The boys laughed, dripped water everywhere, and bought every turon on the tray.\n\"You and your team are the best,\" Lyka told Jun. He just smiled.\nThat night, Lyka and her lola counted the money and planned a bigger stand.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What does Lola do at the turon stand?", "choices": [
+        { "t": "She peels the bananas and wraps them.", "ok": true },
+        { "t": "She cooks and sells the turon.", "m": "story-detail" },
+        { "t": "She buys two turon and eats them on the bench.", "m": "story-detail" } ],
+        "why": "The story says Lola peels the bananas and wraps them in lumpia wrappers. Lyka cooks and sells." },
+      { "kind": "read", "type": "mc", "prompt": "Who bought every turon on the rainy Friday?", "choices": [
+        { "t": "Jun and his basketball team.", "ok": true },
+        { "t": "Bea and her classmates.", "m": "story-detail" },
+        { "t": "The teachers of the school.", "m": "story-detail" } ],
+        "why": "Jun and his basketball team ran across the road and bought every turon on the tray." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Jun and Bea ___ the first customers every day.\"", "choices": [
+        { "t": "are", "ok": true }, { "t": "is", "m": "singular-with-and" } ],
+        "why": "Jun and Bea are two people, so use are." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Lyka cooks and ___ the turon.\"", "choices": [
+        { "t": "sells", "ok": true }, { "t": "sell", "m": "mixed-forms" }, { "t": "selling", "m": "mixed-forms" } ],
+        "why": "Lyka is one person, and cooks has -s, so the second verb also takes -s: sells." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"That night, Lyka and her lola counted the money and ___ a bigger stand.\"", "choices": [
+        { "t": "planned", "ok": true }, { "t": "plan", "m": "mixed-forms" }, { "t": "plans", "m": "mixed-forms" } ],
+        "why": "Counted is in the past, so the second verb is also in the past: planned." }
+    ]
+  },
+  "lesson": {
+    "rule": "Two subjects joined by and are more than one, so the verb has no -s: Jun and Bea are, Lyka and Lola run. One subject can do two actions joined by and, and both verbs take the same form: Lyka cooks and sells. Use I, not me, in the subject: Ana and I.",
+    "filipino": "Kapag dalawang simuno ang pinagsama ng and, marami na sila, kaya walang -s ang pandiwa: Jun and Bea are. Kapag isang simuno ang may dalawang kilos na pinagsama ng and, pareho ang anyo ng dalawang pandiwa: Lyka cooks and sells. Gamitin ang I, hindi me, sa simuno: Ana and I.",
+    "examples": [
+      "Lyka and her lola *run* a small turon stand outside the school gate.",
+      "Lyka *cooks* and *sells* the turon.",
+      "Jun and Bea *are* the first customers every day.",
+      "Lyka and her lola *counted* the money and *planned* a bigger stand."
+    ],
+    "pair": { "right": "Jun and Bea are classmates.", "wrong": "Jun and Bea is classmates.", "note": "Jun and Bea are two people, so use are." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Carlo and Mika ___ in the church choir.", "choices": [
+        { "t": "sing", "ok": true }, { "t": "sings", "m": "singular-with-and" } ],
+        "why": "Carlo and Mika are two people, so the verb has no -s: sing." },
+      { "kind": "choose", "type": "mc", "prompt": "My lola cooks and ___ kakanin.", "choices": [
+        { "t": "sells", "ok": true }, { "t": "sell", "m": "mixed-forms" } ],
+        "why": "Cooks has -s, so the second verb takes -s too: sells." }
+    ]
+  },
+  "mistakes": {
+    "singular-with-and": { "say": "Look at the subject. Two people or things joined by and are more than one, so the verb has no -s: Bea and Jun are, Lyka and Lola cook.", "stage": 1 },
+    "plural-one-subject": { "say": "Look at the subject. It is one person, so both verbs take -s: Lyka cooks and sells.", "stage": 1 },
+    "mixed-forms": { "say": "Look at both verbs. They belong to the same subject, so they take the same form: cooks and sells, cooked and sold.", "stage": 2 },
+    "pronoun-case": { "say": "Look at the pronoun in the subject. Me, him, her, us and them cannot do the action. Use I, he, she, we or they, and put yourself last: Ana and I went.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Mika and Jomar are best friends.", "why": "Mika and Jomar are two people, so are is right." },
+        { "s": "My tita cooks and sells kakanin.", "why": "My tita is one person, and both verbs have -s: cooks and sells." },
+        { "s": "The vendor and his son push the cart every morning.", "why": "The vendor and his son are two people, so push has no -s." },
+        { "s": "Ana and I went to the fiesta.", "why": "I is the right pronoun for the subject: Ana and I." },
+        { "s": "Kuya washed the jeepney and checked the tires.", "why": "Both verbs are in the past: washed and checked." },
+        { "s": "Lola and Lolo watch the news every night.", "why": "Lola and Lolo are two people, so watch has no -s." },
+        { "s": "Nico sings and plays the guitar at church.", "why": "Nico is one person, and both verbs have -s: sings and plays." },
+        { "s": "The rain and the wind were strong last night.", "why": "The rain and the wind are two things, so use were." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "Bea and Jun is in the same section.", "m": "singular-with-and", "why": "Bea and Jun are two people: Bea and Jun are in the same section." },
+        { "s": "Lyka cooks and sell turon after school.", "m": "mixed-forms", "why": "Both verbs take the same form: Lyka cooks and sells turon." },
+        { "s": "Me and Ana went to the mall.", "m": "pronoun-case", "why": "Use I in the subject and put yourself last: Ana and I went to the mall." },
+        { "s": "My cousin and my brother plays basketball every Sunday.", "m": "singular-with-and", "why": "My cousin and my brother are two people: they play." },
+        { "s": "Carlo washed the dishes and clean the table.", "m": "mixed-forms", "why": "Washed is in the past, so the second verb is too: cleaned." },
+        { "s": "Him and his friends ride the jeepney home.", "m": "pronoun-case", "why": "Use he in the subject: He and his friends ride the jeepney home." },
+        { "s": "The coach blows the whistle and shout at the players.", "m": "mixed-forms", "why": "Both verbs take the same form: blows and shouts." },
+        { "s": "Mika and her mother sells fish at the palengke.", "m": "singular-with-and", "why": "Mika and her mother are two people: they sell." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Find the error. Tap the wrong word.",
+      "text": "{s}", "answer": "{w}",
+      "why": "{why}",
+      "vars": [
+        { "s": "Jomar and Nico was late for class.", "w": "was", "why": "Jomar and Nico are two people, so use were." },
+        { "s": "My ate studies and work at the same time.", "w": "work", "why": "Studies has -s, so the second verb needs -s too: works." },
+        { "s": "Me and Lyka joined the dance crew.", "w": "Me", "why": "Me cannot be the subject. Use I: Lyka and I joined the dance crew." },
+        { "s": "The dog and the cat sleeps under the table.", "w": "sleeps", "why": "The dog and the cat are two animals, so use sleep." },
+        { "s": "Lola wakes up early and cook breakfast.", "w": "cook", "why": "Wakes has -s, so the second verb needs -s too: cooks." },
+        { "s": "Her and Bea talk on the phone every night.", "w": "Her", "why": "Her cannot be the subject. Use she: She and Bea talk on the phone." }
+      ] },
+    { "id": "choose-subj", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the verb: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{w}", "m": "singular-with-and" } ],
+      "why": "{a} are more than one, so use {v}.",
+      "vars": [
+        { "a": "Carlo and Mika", "b": "in the school band.", "v": "are", "w": "is" },
+        { "a": "My lola and my tita", "b": "kakanin for the fiesta.", "v": "cook", "w": "cooks" },
+        { "a": "The jeepney and the tricycle", "b": "outside the market.", "v": "wait", "w": "waits" },
+        { "a": "Jun and his kuya", "b": "a sari-sari store.", "v": "own", "w": "owns" },
+        { "a": "Bea and Lyka", "b": "happy with their scores.", "v": "are", "w": "is" },
+        { "a": "The teacher and the principal", "b": "the rooms every Monday.", "v": "check", "w": "checks" }
+      ] },
+    { "id": "choose-pred", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the verb: \"{a} and ___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{w}", "m": "mixed-forms" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "Kuya fixed the bike", "b": "it to school.", "v": "rode", "w": "ride", "why": "Fixed is in the past, so the second verb is in the past too: rode." },
+        { "a": "My mother wakes up early", "b": "the floor.", "v": "sweeps", "w": "sweep", "why": "Wakes has -s, so the second verb takes -s too: sweeps." },
+        { "a": "The players ran fast", "b": "the ball to Jomar.", "v": "passed", "w": "pass", "why": "Ran is in the past, so the second verb is in the past too: passed." },
+        { "a": "Mika dances", "b": "in the crew's videos.", "v": "sings", "w": "sing", "why": "Dances has -s, so the second verb takes -s too: sings." },
+        { "a": "We cleaned the room", "b": "out the trash.", "v": "threw", "w": "throw", "why": "Cleaned is in the past, so the second verb is in the past too: threw." },
+        { "a": "Lolo feeds the chickens", "b": "the eggs.", "v": "collects", "w": "collect", "why": "Feeds has -s, so the second verb takes -s too: collects." }
+      ] },
+    { "id": "choose-pronoun", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the right words: \"___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{w1}", "m": "pronoun-case" }, { "t": "{w2}", "m": "pronoun-case" } ],
+      "why": "{why}",
+      "vars": [
+        { "b": "went to the fiesta last night.", "v": "Ana and I", "w1": "Me and Ana", "w2": "Ana and me", "why": "The subject needs I, not me: Ana and I." },
+        { "b": "play on the same team.", "v": "Jun and he", "w1": "Jun and him", "w2": "Him and Jun", "why": "The subject needs he, not him: Jun and he." },
+        { "b": "are cousins.", "v": "Lyka and she", "w1": "Lyka and her", "w2": "Her and Lyka", "why": "The subject needs she, not her: Lyka and she." },
+        { "b": "practice our dance every Friday.", "v": "My crew and I", "w1": "My crew and me", "w2": "Me and my crew", "why": "The subject needs I, not me: My crew and I." }
+      ] },
+    { "id": "why-compound", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "Choose the word, then choose the reason: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "{m}" } ],
+      "reasons": [ { "t": "{r}", "ok": true }, { "t": "{wr}", "m": "{m}" } ],
+      "why": "{r}",
+      "vars": [
+        { "a": "Bea and Jun", "b": "in Grade 8.", "ok": "are", "w": "is", "m": "singular-with-and", "r": "Bea and Jun are two people.", "wr": "Jun is one person." },
+        { "a": "My lola", "b": "and sells kakanin.", "ok": "cooks", "w": "cook", "m": "plural-one-subject", "r": "My lola is one person, so both verbs take -s.", "wr": "There are two actions, so the verbs have no -s." },
+        { "a": "Mika and I", "b": "the same song.", "ok": "like", "w": "likes", "m": "singular-with-and", "r": "Mika and I are two people.", "wr": "Mika is one person." },
+        { "a": "Kuya washed the car and", "b": "the yard.", "ok": "swept", "w": "sweeps", "m": "mixed-forms", "r": "Both actions happened in the past, like washed.", "wr": "Kuya is one person, so the verb takes -s." },
+        { "a": "Yesterday,", "b": "joined the singing contest.", "ok": "Nico and I", "w": "Nico and me", "m": "pronoun-case", "r": "I is the word for the one who does the action.", "wr": "Me sounds better after and." }
+      ] },
+    { "id": "fix-mc", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version of: \"{wrong}\"",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{wrong}", "m": "missed-error" }, { "t": "{other}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Lyka cooks and sell turon.", "right": "Lyka cooks and sells turon.", "other": "Lyka cook and sell turon.", "m": "plural-one-subject", "why": "Lyka is one person, so both verbs take -s: cooks and sells." },
+        { "wrong": "Carlo and Bea sings in the choir.", "right": "Carlo and Bea sing in the choir.", "other": "Carlo and Bea is singing in the choir.", "m": "singular-with-and", "why": "Carlo and Bea are two people, so the verb has no -s: sing." },
+        { "wrong": "Me and Ana cleaned the room.", "right": "Ana and I cleaned the room.", "other": "Ana and me cleaned the room.", "m": "pronoun-case", "why": "The subject needs I, and you put yourself last: Ana and I." },
+        { "wrong": "Jun opened the store and count the money.", "right": "Jun opened the store and counted the money.", "other": "Jun opens the store and counted the money.", "m": "mixed-forms", "why": "Opened is in the past, so the second verb is too: counted." },
+        { "wrong": "My tita and my mother works in Dubai.", "right": "My tita and my mother work in Dubai.", "other": "My tita and my mother is working in Dubai.", "m": "singular-with-and", "why": "My tita and my mother are two people: they work." },
+        { "wrong": "Him and Nico fixed the fan.", "right": "He and Nico fixed the fan.", "other": "Nico and him fixed the fan.", "m": "pronoun-case", "why": "The subject needs he, not him: He and Nico." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the verb. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{right}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Mika and Jomar is late again.", "right": "Mika and Jomar are late again.", "why": "Mika and Jomar are two people, so use are." },
+        { "wrong": "My kuya drives a tricycle and sell fish.", "right": "My kuya drives a tricycle and sells fish.", "why": "Drives has -s, so sells needs -s too." },
+        { "wrong": "The pancit and the lumpia is ready.", "right": "The pancit and the lumpia are ready.", "why": "The pancit and the lumpia are two things, so use are." },
+        { "wrong": "Bea washed her uniform and iron it.", "right": "Bea washed her uniform and ironed it.", "why": "Washed is in the past, so the second verb is too: ironed." },
+        { "wrong": "Lolo and Lola lives near the chapel.", "right": "Lolo and Lola live near the chapel.", "why": "Lolo and Lola are two people, so live has no -s." }
+      ] },
+    { "id": "fix-pronoun", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the pronoun. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" }, { "t": "{w}", "m": "pronoun-case" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Me and Lyka won the contest.", "r1": "Lyka and I won the contest.", "r2": "I and Lyka won the contest.", "w": "Lyka and me won the contest.", "why": "The subject needs I. It is polite to put yourself last: Lyka and I." },
+        { "wrong": "Her and Bea are on the same team.", "r1": "She and Bea are on the same team.", "r2": "Bea and she are on the same team.", "w": "Bea and her are on the same team.", "why": "The subject needs she, not her: She and Bea." },
+        { "wrong": "Me and my friends watched the game.", "r1": "My friends and I watched the game.", "r2": "I and my friends watched the game.", "w": "My friends and me watched the game.", "why": "The subject needs I. It is polite to put yourself last: My friends and I." }
+      ] },
+    { "id": "fill-verb", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the verb in brackets in the right form: \"{a} ___ ({base}) {b}\"",
+      "accept": ["{v}"], "wrongs": [ { "t": "{w}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "Jun and Carlo", "base": "play", "b": "volleyball after class.", "v": "play", "w": "plays", "m": "singular-with-and", "why": "Jun and Carlo are two people, so no -s: play." },
+        { "a": "Lola sweeps the yard and", "base": "water", "b": "the plants.", "v": "waters", "w": "water", "m": "mixed-forms", "why": "Sweeps has -s, so the second verb takes -s too: waters." },
+        { "a": "My sister and I", "base": "like", "b": "spicy food.", "v": "like", "w": "likes", "m": "singular-with-and", "why": "My sister and I are two people, so no -s: like." },
+        { "a": "Kuya cleaned his room and", "base": "fold", "b": "his clothes.", "v": "folded", "w": "fold", "m": "mixed-forms", "why": "Cleaned is in the past, so the second verb is too: folded." },
+        { "a": "Nico jumps and", "base": "catch", "b": "the ball.", "v": "catches", "w": "catch", "m": "mixed-forms", "why": "Jumps has -s, so the second verb takes -es: catches." },
+        { "a": "Mama and Papa", "base": "work", "b": "in Manila.", "v": "work", "w": "works", "m": "singular-with-and", "why": "Mama and Papa are two people, so no -s: work." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is right?",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "ok": "Ana and I make the poster every week.", "w1": "Me and Ana make the poster every week.", "m1": "pronoun-case", "w2": "Ana and I makes the poster every week.", "m2": "singular-with-and", "why": "Use I in the subject, and Ana and I are two people, so make has no -s." },
+        { "ok": "My cousins and my kuya live in Cavite.", "w1": "My cousins and my kuya lives in Cavite.", "m1": "singular-with-and", "w2": "My cousins and my kuya is living in Cavite.", "m2": "singular-with-and", "why": "My cousins and my kuya are more than one, so live has no -s." },
+        { "ok": "Lyka fried the fish and served it with rice.", "w1": "Lyka fried the fish and serve it with rice.", "m1": "mixed-forms", "w2": "Lyka fry the fish and served it with rice.", "m2": "mixed-forms", "why": "Both verbs are in the past: fried and served." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Every Saturday, Bea and her brother sells taho.", "r1": "Every Saturday, Bea and her brother sell taho.", "r2": "Every Saturday Bea and her brother sell taho.", "why": "Bea and her brother are two people, so sell has no -s." },
+        { "wrong": "Kuya Jomar fixes phones and charge them.", "r1": "Kuya Jomar fixes phones and charges them.", "r2": "Kuya Jomar fixes the phones and charges them.", "why": "Fixes has -s, so the second verb takes -s too: charges." },
+        { "wrong": "Me and Carlo are cousins.", "r1": "Carlo and I are cousins.", "r2": "I and Carlo are cousins.", "why": "The subject needs I, not me: Carlo and I." }
+      ] }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "id": "s0-sentence-types",
+  "stage": 0,
+  "order": 6,
+  "title": "Four kinds of sentences",
+  "deped": "Grade 2: identify and write telling, asking, command and exclaiming sentences",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Barangay Finals",
+    "text": "Our team plays in the barangay finals tonight. Carlo is nervous. \"Are you ready?\" Coach Ramon asks. \"Yes, Coach!\" we shout.\nCoach gives us one rule. \"Pass the ball to Nico.\" The game is close. Nico shoots from far away. The ball goes in! \"We won!\" Carlo yells.\nAfter the game, Lola hands out cold buko juice. She says, \"Drink it slowly.\" What a great night!",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What is Coach Ramon's one rule?", "choices": [
+        { "t": "Pass the ball to Nico.", "ok": true },
+        { "t": "Shoot from far away.", "m": "story-detail" },
+        { "t": "Drink the buko juice slowly.", "m": "story-detail" } ],
+        "why": "Coach gives one rule: \"Pass the ball to Nico.\"" },
+      { "kind": "read", "type": "mc", "prompt": "Who shoots the ball from far away?", "choices": [
+        { "t": "Nico", "ok": true },
+        { "t": "Carlo", "m": "story-detail" },
+        { "t": "Coach Ramon", "m": "story-detail" } ],
+        "why": "The story says: \"Nico shoots from far away.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Are you ready?\" What kind of sentence is it?", "choices": [
+        { "t": "asking", "ok": true },
+        { "t": "telling", "m": "ask-type" },
+        { "t": "command", "m": "ask-type" } ],
+        "why": "Coach asks something and wants an answer, so it is an asking sentence. It ends with ?." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Pass the ball to Nico.\" What kind of sentence is it?", "choices": [
+        { "t": "command", "ok": true },
+        { "t": "telling", "m": "command-type" },
+        { "t": "asking", "m": "command-type" } ],
+        "why": "Coach tells the team to do something, so it is a command. It starts with the action word pass." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the action word that starts this command from the story.", "text": "Pass the ball to Nico.", "answer": "Pass",
+        "wrongs": [ { "t": "ball", "m": "not-signal" }, { "t": "Nico", "m": "not-signal" } ],
+        "why": "A command starts with an action word. Pass tells the team what to do." }
+    ]
+  },
+  "lesson": {
+    "rule": "A telling sentence tells something and ends with a period (.). An asking sentence asks something and ends with a question mark (?). A command tells someone to do something and ends with a period (.). An exclaiming sentence shows a strong feeling and ends with an exclamation point (!).",
+    "filipino": "Pasalaysay: nagsasabi ng bagay at nagtatapos sa tuldok (.). Patanong: nagtatanong at nagtatapos sa tandang pananong (?). Pautos: nag-uutos at nagtatapos sa tuldok (.). Padamdam: nagpapakita ng matinding damdamin at nagtatapos sa tandang padamdam (!).",
+    "examples": [
+      "Carlo is nervous*.*",
+      "\"Are you ready*?*\" Coach Ramon asks.",
+      "*Pass* the ball to Nico.",
+      "What a great night*!*"
+    ],
+    "pair": { "right": "Where is the court?", "wrong": "Where is the court.", "note": "It asks something, so it ends with a question mark." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "Which end mark goes at the end? \"Do you like adobo___\"", "choices": [
+        { "t": "?", "ok": true },
+        { "t": ".", "m": "ask-type" } ],
+        "why": "It asks something, so it ends with a question mark." },
+      { "kind": "choose", "type": "mc", "prompt": "What kind of sentence is this? \"Close the door.\"", "choices": [
+        { "t": "command", "ok": true },
+        { "t": "asking", "m": "command-type" } ],
+        "why": "It tells someone to do something, so it is a command." }
+    ]
+  },
+  "mistakes": {
+    "ask-type": { "say": "Look at what the sentence does. It asks something and wants an answer, so it is an asking sentence. It ends with ?.", "stage": 0 },
+    "tell-type": { "say": "Look at what the sentence does. It tells a fact or an idea, so it is a telling sentence. It ends with a period.", "stage": 0 },
+    "command-type": { "say": "Look at the first word. The sentence tells someone to do something, so it is a command. It often starts with an action word or please, and ends with a period.", "stage": 0 },
+    "exclaim-type": { "say": "Look for a strong feeling like joy, surprise or pain (wow, ouch, what a...). A sentence that shows strong feeling is exclaiming. It ends with !.", "stage": 0 },
+    "question-word": { "say": "Look at the answer. A person needs who, a thing needs what, a place needs where, a time needs when, and how old or how you do it needs how.", "stage": 0 },
+    "not-signal": { "say": "Look for the word that shows the kind of sentence: a question word (who, what, where, when, how) or the action word at the start of a command.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? This is {label}: \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "label": "an asking sentence", "x": "Where is my charger?", "note": "It asks something and ends with ?, so it is an asking sentence." },
+        { "label": "a command", "x": "Turn off the electric fan.", "note": "It tells someone to do something, so it is a command." },
+        { "label": "a telling sentence", "x": "Lola sells puto at the plaza.", "note": "It tells a fact and ends with a period, so it is a telling sentence." },
+        { "label": "an exclaiming sentence", "x": "Wow, you got a perfect score!", "note": "It shows a strong feeling and ends with !, so it is an exclaiming sentence." },
+        { "label": "an asking sentence", "x": "Is the canteen open?", "note": "It asks something and ends with ?, so it is an asking sentence." },
+        { "label": "a command", "x": "Please wash your hands.", "note": "It tells someone to do something, so it is a command." },
+        { "label": "a telling sentence", "x": "The jeepney is full.", "note": "It tells a fact and ends with a period, so it is a telling sentence." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? This is {label}: \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "label": "a telling sentence", "x": "Can you lend me a pen?", "m": "ask-type", "note": "It asks something, so it is an asking sentence." },
+        { "label": "an asking sentence", "x": "Sit down, please.", "m": "command-type", "note": "It tells someone to do something, so it is a command." },
+        { "label": "a command", "x": "My kuya drives a tricycle.", "m": "tell-type", "note": "It tells a fact, so it is a telling sentence." },
+        { "label": "a telling sentence", "x": "Oh no, the rice is burning!", "m": "exclaim-type", "note": "It shows a strong feeling and ends with !, so it is an exclaiming sentence." },
+        { "label": "an exclaiming sentence", "x": "Bring your notebook tomorrow.", "m": "command-type", "note": "It tells someone to do something, so it is a command." },
+        { "label": "a command", "x": "Where does Bea live?", "m": "ask-type", "note": "It asks something, so it is an asking sentence." },
+        { "label": "an asking sentence", "x": "The fiesta is on Saturday.", "m": "tell-type", "note": "It tells a fact, so it is a telling sentence." }
+      ] },
+    { "id": "part-command", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the action word that starts the command.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "not-signal" } ],
+      "why": "A command starts with an action word. {a} tells the person what to do.",
+      "vars": [
+        { "text": "Close the gate, please.", "a": "Close", "other": "gate" },
+        { "text": "Bring your umbrella today.", "a": "Bring", "other": "umbrella" },
+        { "text": "Wait for me at the corner.", "a": "Wait", "other": "corner" },
+        { "text": "Feed the chickens before school.", "a": "Feed", "other": "chickens" }
+      ] },
+    { "id": "part-ask", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the question word.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "not-signal" } ],
+      "why": "{a} is a question word. It shows that the sentence asks something.",
+      "vars": [
+        { "text": "Where is the bus terminal?", "a": "Where", "other": "terminal" },
+        { "text": "Who is your crush?", "a": "Who", "other": "crush" },
+        { "text": "When is the fiesta?", "a": "When", "other": "fiesta" },
+        { "text": "What is your favorite food?", "a": "What", "other": "food" }
+      ] },
+    { "id": "sort-ask-tell", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the sentences: asking or telling?",
+      "groups": ["asking", "telling"],
+      "cards": [
+        { "t": "Is Bea home?", "g": 0 },
+        { "t": "Bea is home.", "g": 1 },
+        { "t": "Do you have load?", "g": 0 },
+        { "t": "I have no load.", "g": 1 },
+        { "t": "Where is Lolo?", "g": 0 },
+        { "t": "Lolo is at the farm.", "g": 1 }
+      ],
+      "why": "An asking sentence asks something and ends with ?. A telling sentence tells something and ends with a period." },
+    { "id": "sort-command-exclaim", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the sentences: command or exclaiming?",
+      "groups": ["command", "exclaiming"],
+      "cards": [
+        { "t": "Sweep the floor.", "g": 0 },
+        { "t": "What a big house!", "g": 1 },
+        { "t": "Turn on the light.", "g": 0 },
+        { "t": "Wow, it is so hot!", "g": 1 },
+        { "t": "Come here, Nico.", "g": 0 },
+        { "t": "We are the champions!", "g": 1 }
+      ],
+      "why": "A command tells someone to do something. An exclaiming sentence shows a strong feeling and ends with !." },
+    { "id": "choose-ask", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "What kind of sentence is this? \"{x}\"",
+      "choices": [ { "t": "asking", "ok": true }, { "t": "telling", "m": "ask-type" }, { "t": "command", "m": "ask-type" }, { "t": "exclaiming", "m": "ask-type" } ],
+      "why": "It asks something and wants an answer, so it is an asking sentence.",
+      "vars": [
+        { "x": "Did you eat breakfast?" },
+        { "x": "How old is your lola?" },
+        { "x": "Can I borrow your charger?" }
+      ] },
+    { "id": "choose-tell", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "What kind of sentence is this? \"{x}\"",
+      "choices": [ { "t": "telling", "ok": true }, { "t": "asking", "m": "tell-type" }, { "t": "command", "m": "tell-type" }, { "t": "exclaiming", "m": "tell-type" } ],
+      "why": "It tells a fact, so it is a telling sentence.",
+      "vars": [
+        { "x": "My tita lives in Iloilo." },
+        { "x": "The bell rings at seven." },
+        { "x": "Nico plays the drums." }
+      ] },
+    { "id": "choose-command", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "What kind of sentence is this? \"{x}\"",
+      "choices": [ { "t": "command", "ok": true }, { "t": "telling", "m": "command-type" }, { "t": "asking", "m": "command-type" }, { "t": "exclaiming", "m": "command-type" } ],
+      "why": "It tells someone to do something, so it is a command.",
+      "vars": [
+        { "x": "Open your books to page ten." },
+        { "x": "Throw your trash in the bin." },
+        { "x": "Please call me tonight." }
+      ] },
+    { "id": "choose-exclaim", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "What kind of sentence is this? \"{x}\"",
+      "choices": [ { "t": "exclaiming", "ok": true }, { "t": "telling", "m": "exclaim-type" }, { "t": "asking", "m": "exclaim-type" }, { "t": "command", "m": "exclaim-type" } ],
+      "why": "It shows a strong feeling and ends with !, so it is an exclaiming sentence.",
+      "vars": [
+        { "x": "What a beautiful sunset!" },
+        { "x": "Ouch, the soup is so hot!" },
+        { "x": "Hooray, there are no classes today!" }
+      ] },
+    { "id": "choose-mark-ask", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which end mark goes at the end? \"{s}___\"",
+      "choices": [ { "t": "?", "ok": true }, { "t": ".", "m": "ask-type" }, { "t": "!", "m": "ask-type" } ],
+      "why": "It asks something, so it ends with a question mark.",
+      "vars": [
+        { "s": "Who ate my baon" },
+        { "s": "Is your kuya home" },
+        { "s": "When does the jeepney leave" }
+      ] },
+    { "id": "choose-mark-feel", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Which end mark goes at the end? \"{s}___\"",
+      "choices": [ { "t": "!", "ok": true }, { "t": "?", "m": "exclaim-type" }, { "t": ".", "m": "exclaim-type" } ],
+      "why": "It shows a strong feeling, so it ends with an exclamation point.",
+      "vars": [
+        { "s": "What a big fish" },
+        { "s": "Wow, you dance so well" },
+        { "s": "Ouch, a bee stung me" }
+      ] },
+    { "id": "order-ask", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make an asking sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "An asking sentence often starts with is, do, can or a question word, and ends with ?: \"{a} {b} {c} {d}\"",
+      "vars": [
+        { "a": "Is", "b": "Carlo", "c": "at", "d": "the court?" },
+        { "a": "Do", "b": "you", "c": "like", "d": "siomai?" },
+        { "a": "Where", "b": "is", "c": "the", "d": "terminal?" },
+        { "a": "Can", "b": "we", "c": "go", "d": "home now?" }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make {label}.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "{note} \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "label": "a command", "a": "Please", "b": "turn off", "c": "the", "d": "electric", "e": "fan.", "note": "A command tells someone to do something:" },
+        { "label": "an asking sentence", "a": "Where", "b": "does", "c": "your", "d": "tita", "e": "work?", "note": "An asking sentence starts with a question word or a helping word and ends with ?:" },
+        { "label": "an exclaiming sentence", "a": "What", "b": "a", "c": "loud", "d": "karaoke", "e": "night!", "note": "An exclaiming sentence shows a strong feeling and ends with !:" },
+        { "label": "a telling sentence", "a": "My kuya", "b": "sells", "c": "fishball", "d": "near", "e": "the school.", "note": "A telling sentence tells who does what and ends with a period:" },
+        { "label": "an asking sentence", "a": "Did", "b": "you", "c": "finish", "d": "your", "e": "project?", "note": "An asking sentence starts with a helping word or a question word and ends with ?:" },
+        { "label": "a command", "a": "Wash", "b": "the", "c": "dishes", "d": "after", "e": "lunch.", "note": "A command starts with an action word:" },
+        { "label": "an exclaiming sentence", "a": "Wow,", "b": "you", "c": "look", "d": "so", "e": "good!", "note": "An exclaiming sentence shows a strong feeling and ends with !:" }
+      ] },
+    { "id": "fill-qword", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the question word (who, what, where, when or how). Look at the answer first. Question: \"{q}\" Answer: \"{a}\"",
+      "accept": ["{w}"],
+      "wrongs": [ { "t": "{x}", "m": "question-word" } ],
+      "why": "{note}",
+      "vars": [
+        { "q": "___ is the fiesta?", "a": "It is on May 15.", "w": "When", "x": "Where", "note": "The answer is a time, so the question word is when." },
+        { "q": "___ do you live?", "a": "I live in Tagum.", "w": "Where", "x": "When", "note": "The answer is a place, so the question word is where." },
+        { "q": "___ is your best friend?", "a": "My best friend is Bea.", "w": "Who", "x": "What", "note": "The answer is a person, so the question word is who." },
+        { "q": "___ is in your bag?", "a": "My phone and my notebook.", "w": "What", "x": "Who", "note": "The answer is things, so the question word is what." },
+        { "q": "___ old is your lolo?", "a": "He is seventy.", "w": "How", "x": "What", "note": "To ask about age, use how old." },
+        { "q": "___ is your birthday?", "a": "It is in March.", "w": "When", "x": "Where", "note": "The answer is a time, so the question word is when." },
+        { "q": "___ cooks the adobo?", "a": "Lola cooks it.", "w": "Who", "x": "What", "note": "The answer is a person, so the question word is who." },
+        { "q": "___ does the jeepney stop?", "a": "It stops at the plaza.", "w": "Where", "x": "When", "note": "The answer is a place, so the question word is where." },
+        { "q": "___ do you go to school?", "a": "I ride a jeepney.", "w": "How", "x": "Where", "note": "The answer tells the way you do it, so the question word is how." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "What kind of sentence is this? \"{x}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m}" }, { "t": "{w2}", "m": "{m}" } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Please pass the patis.", "ok": "command", "w1": "asking", "w2": "telling", "m": "command-type", "note": "It politely tells someone to do something, so it is a command." },
+        { "x": "You are my best friend.", "ok": "telling", "w1": "command", "w2": "asking", "m": "tell-type", "note": "It starts with you, but it tells a fact, so it is a telling sentence." },
+        { "x": "How tall you are!", "ok": "exclaiming", "w1": "asking", "w2": "telling", "m": "exclaim-type", "note": "It starts with how, but it shows surprise and ends with !, so it is an exclaiming sentence." },
+        { "x": "Are the jeepneys full today?", "ok": "asking", "w1": "telling", "w2": "exclaiming", "m": "ask-type", "note": "It asks something and ends with ?, so it is an asking sentence." }
+      ] },
+    { "id": "ch-order", "level": 3, "pool": "challenge", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make {label}.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "{note} \"{a} {b} {c} {d} {e}\"",
+      "vars": [
+        { "label": "an asking sentence", "a": "Why", "b": "is", "c": "the", "d": "road", "e": "closed?", "note": "Why is a question word, and the sentence ends with ?:" },
+        { "label": "a command", "a": "Please", "b": "bring", "c": "your", "d": "PE uniform", "e": "tomorrow.", "note": "Please and an action word start the command:" }
+      ] }
+  ]
+}

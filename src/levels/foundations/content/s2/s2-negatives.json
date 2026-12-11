@@ -1,0 +1,217 @@
+{
+  "id": "s2-negatives",
+  "stage": 2,
+  "order": 7,
+  "title": "don't, doesn't, didn't",
+  "deped": "Grade 4: form negative sentences in the simple present and simple past",
+  "status": "ai-draft",
+  "story": {
+    "title": "The Missing Baon",
+    "text": "Jomar doesn't eat breakfast at home. His mother works early at the palengke, and she doesn't have time to cook. So every morning, she leaves fifty pesos on the table for his baon.\nLast Monday, the money wasn't there. Jomar looked under the plates, but he didn't find it. \"I don't understand,\" he said. \"Mama never forgets.\"\nAt school, he didn't buy anything at recess. His friends Bea and Nico noticed. \"You don't look okay,\" Bea said. They shared their turon and banana cue with him.\nThat night, his mother laughed. \"I didn't forget! I put the money in your bag, in the small pocket.\" Jomar checked. The money was there all day.\n\"Bea and Nico don't need to know,\" he said, but he was smiling. The next day, he bought turon for everyone.",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "Why doesn't Jomar eat breakfast at home?", "choices": [
+        { "t": "His mother works early and has no time to cook.", "ok": true },
+        { "t": "He doesn't like his mother's cooking.", "m": "story-detail" },
+        { "t": "He eats breakfast at Bea's house.", "m": "story-detail" } ],
+        "why": "The story says his mother works early at the palengke and doesn't have time to cook." },
+      { "kind": "read", "type": "mc", "prompt": "Where was the money on Monday?", "choices": [
+        { "t": "In the small pocket of Jomar's bag.", "ok": true },
+        { "t": "Under the plates on the table.", "m": "story-detail" },
+        { "t": "In his mother's wallet at the palengke.", "m": "story-detail" } ],
+        "why": "His mother says she put the money in the small pocket of his bag." }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"His mother works early at the palengke, and she ___ have time to cook.\"", "choices": [
+        { "t": "doesn't", "ok": true }, { "t": "don't", "m": "dont-with-he" }, { "t": "not", "m": "no-helper" } ],
+        "why": "She is one person, so use doesn't: she doesn't have." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Jomar looked under the plates, but he ___ find it.\"", "choices": [
+        { "t": "didn't", "ok": true }, { "t": "doesn't", "m": "wrong-time" }, { "t": "no", "m": "no-for-not" } ],
+        "why": "Looked tells us this happened in the past, so use didn't: he didn't find it." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"At school, he didn't ___ anything at recess.\"", "choices": [
+        { "t": "buy", "ok": true }, { "t": "bought", "m": "past-after-didnt" }, { "t": "buys", "m": "s-after-doesnt" } ],
+        "why": "Didn't already shows the past, so the verb stays in base form: didn't buy." }
+    ]
+  },
+  "lesson": {
+    "rule": "To say that someone does not do an action, put don't (with I, you, we, they) or doesn't (with he, she, it, one person) before the verb. For the past, use didn't with everyone. After don't, doesn't and didn't, the verb stays in its base form: doesn't eat, didn't go.",
+    "filipino": "Para sabihing hindi ginagawa ang kilos, ilagay ang don't (sa I, you, we, they) o doesn't (sa he, she, it, isang tao) bago ang pandiwa. Para sa nakaraan, didn't sa lahat. Pagkatapos ng don't, doesn't at didn't, payak na anyo ang pandiwa: doesn't eat, didn't go.",
+    "examples": [
+      "Jomar *doesn't* eat breakfast at home.",
+      "Jomar looked under the plates, but he *didn't* find it.",
+      "\"I *don't* understand,\" he said.",
+      "\"Bea and Nico *don't* need to know,\" he said."
+    ],
+    "pair": { "right": "He doesn't eat breakfast.", "wrong": "He don't eat breakfast.", "note": "He is one person, so use doesn't." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "My kuya ___ drink coffee.", "choices": [
+        { "t": "doesn't", "ok": true }, { "t": "don't", "m": "dont-with-he" } ],
+        "why": "My kuya is one person, so use doesn't." },
+      { "kind": "choose", "type": "mc", "prompt": "I ___ go to school yesterday.", "choices": [
+        { "t": "didn't", "ok": true }, { "t": "don't", "m": "wrong-time" } ],
+        "why": "Yesterday tells the past, so use didn't." }
+    ]
+  },
+  "mistakes": {
+    "dont-with-he": { "say": "Look at the subject. He, she, it or one person or thing takes doesn't, not don't.", "stage": 1 },
+    "doesnt-with-plural": { "say": "Look at the subject. I, you, we, they or more than one take don't, not doesn't.", "stage": 2 },
+    "s-after-doesnt": { "say": "Look at the verb after don't or doesn't. It stays in its base form with no -s: doesn't like, not doesn't likes.", "stage": 2 },
+    "past-after-didnt": { "say": "Look at the verb after didn't. Didn't already shows the past, so the verb stays in its base form: didn't go, not didn't went.", "stage": 2 },
+    "no-for-not": { "say": "In English, say no to an action with don't, doesn't or didn't, not with no: I don't like, not I no like.", "stage": 0 },
+    "no-helper": { "say": "Not cannot stand alone before an action verb. Add do, does or did: I don't go, she doesn't go, they didn't go.", "stage": 1 },
+    "wrong-time": { "say": "Look for time words. Yesterday, last night and ago tell the past, so use didn't. Every day and always tell the present, so use don't or doesn't.", "stage": 2 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "My lola doesn't use Facebook.", "why": "My lola is one person, so doesn't is right, and use stays in base form." },
+        { "s": "We don't have classes on Saturday.", "why": "We takes don't, and have stays in base form." },
+        { "s": "Carlo didn't join the game last night.", "why": "Last night is the past, so didn't is right, and join stays in base form." },
+        { "s": "They don't sell load at that store.", "why": "They takes don't, and sell stays in base form." },
+        { "s": "The jeepney doesn't stop here.", "why": "The jeepney is one thing, so doesn't is right, and stop has no -s." },
+        { "s": "I didn't see the text from Ate.", "why": "Didn't is used for the past, and see stays in base form." },
+        { "s": "You don't need a ticket for the plaza concert.", "why": "You takes don't, and need stays in base form." },
+        { "s": "Mika didn't bring her baon yesterday.", "why": "Yesterday is the past, so didn't is right, and bring stays in base form." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{s}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{why}",
+      "vars": [
+        { "s": "He don't play mobile games.", "m": "dont-with-he", "why": "He is one person, so use doesn't: He doesn't play mobile games." },
+        { "s": "She doesn't likes spicy food.", "m": "s-after-doesnt", "why": "After doesn't, the verb has no -s: She doesn't like spicy food." },
+        { "s": "We didn't went to the fiesta.", "m": "past-after-didnt", "why": "After didn't, the verb stays in base form: We didn't go to the fiesta." },
+        { "s": "I no like ampalaya.", "m": "no-for-not", "why": "Use don't, not no: I don't like ampalaya." },
+        { "s": "Nico not go to school on Fridays.", "m": "no-helper", "why": "Not needs a helper. Nico is one person, so: Nico doesn't go to school on Fridays." },
+        { "s": "My friends doesn't eat pork.", "m": "doesnt-with-plural", "why": "My friends are more than one, so use don't: My friends don't eat pork." },
+        { "s": "The baby didn't slept last night.", "m": "past-after-didnt", "why": "After didn't, the verb stays in base form: The baby didn't sleep last night." },
+        { "s": "It don't rain much in March.", "m": "dont-with-he", "why": "It takes doesn't: It doesn't rain much in March." }
+      ] },
+    { "id": "error-tap", "level": 1, "pool": "drill", "kind": "error", "type": "tap",
+      "prompt": "Find the error. Tap the wrong word.",
+      "text": "{s}", "answer": "{w}",
+      "why": "{why}",
+      "vars": [
+        { "s": "Kuya doesn't watches the news.", "w": "watches", "why": "After doesn't, the verb has no -s: doesn't watch." },
+        { "s": "They didn't ate lunch at school.", "w": "ate", "why": "After didn't, the verb stays in base form: didn't eat." },
+        { "s": "My tita don't work on Sundays.", "w": "don't", "why": "My tita is one person, so use doesn't." },
+        { "s": "We not want to go home yet.", "w": "not", "why": "Not needs a helper: We don't want to go home yet." },
+        { "s": "The store doesn't opens at night.", "w": "opens", "why": "After doesn't, the verb has no -s: doesn't open." },
+        { "s": "Bea and Lyka doesn't take the bus.", "w": "doesn't", "why": "Bea and Lyka are two people, so use don't." }
+      ] },
+    { "id": "choose-helper", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the right word: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "My brother", "b": "like vegetables.", "v": "doesn't", "w1": "don't", "m1": "dont-with-he", "w2": "no", "m2": "no-for-not", "why": "My brother is one person, so use doesn't." },
+        { "a": "My parents", "b": "work on Sundays.", "v": "don't", "w1": "doesn't", "m1": "doesnt-with-plural", "w2": "not", "m2": "no-helper", "why": "My parents are more than one, so use don't." },
+        { "a": "Lyka", "b": "come to practice yesterday.", "v": "didn't", "w1": "doesn't", "m1": "wrong-time", "w2": "don't", "m2": "wrong-time", "why": "Yesterday tells the past, so use didn't." },
+        { "a": "I", "b": "have load right now.", "v": "don't", "w1": "doesn't", "m1": "doesnt-with-plural", "w2": "no", "m2": "no-for-not", "why": "I takes don't: I don't have load." },
+        { "a": "The tricycle driver", "b": "charge extra at night.", "v": "doesn't", "w1": "don't", "m1": "dont-with-he", "w2": "not", "m2": "no-helper", "why": "The tricycle driver is one person, so use doesn't." },
+        { "a": "We", "b": "win the game last Friday.", "v": "didn't", "w1": "don't", "m1": "wrong-time", "w2": "not", "m2": "no-helper", "why": "Last Friday tells the past, so use didn't." },
+        { "a": "Our dog", "b": "bark at our neighbors.", "v": "doesn't", "w1": "don't", "m1": "dont-with-he", "w2": "no", "m2": "no-for-not", "why": "Our dog is one animal, so use doesn't." },
+        { "a": "You", "b": "need to pay for the Wi-Fi here.", "v": "don't", "w1": "doesn't", "m1": "doesnt-with-plural", "w2": "no", "m2": "no-for-not", "why": "You takes don't." }
+      ] },
+    { "id": "choose-verb-doesnt", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the verb: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{vs}", "m": "s-after-doesnt" } ],
+      "why": "After doesn't, the verb stays in base form: doesn't {v}.",
+      "vars": [
+        { "a": "Kuya Ben doesn't", "b": "on Sundays.", "v": "work", "vs": "works" },
+        { "a": "The Wi-Fi signal doesn't", "b": "our room.", "v": "reach", "vs": "reaches" },
+        { "a": "My lola doesn't", "b": "TikTok videos.", "v": "watch", "vs": "watches" },
+        { "a": "This tricycle doesn't", "b": "to the mall.", "v": "go", "vs": "goes" }
+      ] },
+    { "id": "choose-verb-didnt", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "Choose the verb: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{v}", "ok": true }, { "t": "{past}", "m": "past-after-didnt" } ],
+      "why": "Didn't already shows the past, so the verb stays in base form: didn't {v}.",
+      "vars": [
+        { "a": "We didn't", "b": "the jeepney this morning.", "v": "catch", "past": "caught" },
+        { "a": "Nico didn't", "b": "his phone to school.", "v": "bring", "past": "brought" },
+        { "a": "I didn't", "b": "the answer to number five.", "v": "know", "past": "knew" },
+        { "a": "They didn't", "b": "the dishes last night.", "v": "wash", "past": "washed" }
+      ] },
+    { "id": "why-neg", "level": 2, "pool": "drill", "kind": "why", "type": "why",
+      "prompt": "Choose the word, then choose the reason: \"{a} ___ {b}\"",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w}", "m": "{m}" } ],
+      "reasons": [ { "t": "{r}", "ok": true }, { "t": "{wr}", "m": "{m}" } ],
+      "why": "{r}",
+      "vars": [
+        { "a": "Mika", "b": "eat meat.", "ok": "doesn't", "w": "don't", "m": "dont-with-he", "r": "Mika is one person.", "wr": "Don't goes with everyone." },
+        { "a": "My cousins", "b": "live in Manila.", "ok": "don't", "w": "doesn't", "m": "doesnt-with-plural", "r": "My cousins are more than one.", "wr": "Doesn't goes with everyone." },
+        { "a": "He", "b": "text me last night.", "ok": "didn't", "w": "doesn't", "m": "wrong-time", "r": "Last night tells the past.", "wr": "He is one person, so it is always doesn't." },
+        { "a": "She didn't", "b": "the bus.", "ok": "miss", "w": "missed", "m": "past-after-didnt", "r": "Didn't already shows the past, so the verb stays in base form.", "wr": "It happened before, so the verb needs -ed." },
+        { "a": "The jeepney doesn't", "b": "here.", "ok": "stop", "w": "stops", "m": "s-after-doesnt", "r": "Doesn't already has the -s, so the verb stays in base form.", "wr": "The jeepney is one thing, so the verb needs -s." }
+      ] },
+    { "id": "fix-mc", "level": 3, "pool": "drill", "kind": "fix", "type": "mc",
+      "prompt": "Pick the fixed version of: \"{wrong}\"",
+      "choices": [ { "t": "{right}", "ok": true }, { "t": "{wrong}", "m": "missed-error" }, { "t": "{other}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "He don't like math.", "right": "He doesn't like math.", "other": "He doesn't likes math.", "m": "s-after-doesnt", "why": "He takes doesn't, and like stays in base form." },
+        { "wrong": "We didn't went to the beach.", "right": "We didn't go to the beach.", "other": "We doesn't go to the beach.", "m": "doesnt-with-plural", "why": "After didn't, the verb stays in base form: didn't go." },
+        { "wrong": "I no understand the lesson.", "right": "I don't understand the lesson.", "other": "I not understand the lesson.", "m": "no-helper", "why": "Use don't before the verb: I don't understand." },
+        { "wrong": "My sister doesn't cooks rice.", "right": "My sister doesn't cook rice.", "other": "My sister don't cook rice.", "m": "dont-with-he", "why": "My sister takes doesn't, and cook stays in base form." },
+        { "wrong": "They doesn't play volleyball.", "right": "They don't play volleyball.", "other": "They don't plays volleyball.", "m": "s-after-doesnt", "why": "They takes don't, and play stays in base form." },
+        { "wrong": "Lola didn't heard the doorbell.", "right": "Lola didn't hear the doorbell.", "other": "Lola not hear the doorbell.", "m": "no-helper", "why": "After didn't, the verb stays in base form: didn't hear." }
+      ] },
+    { "id": "fix-type", "level": 3, "pool": "drill", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "Carlo don't have a bike.", "r1": "Carlo doesn't have a bike.", "r2": "Carlo does not have a bike.", "why": "Carlo is one person, so use doesn't." },
+        { "wrong": "She doesn't knows the answer.", "r1": "She doesn't know the answer.", "r2": "She does not know the answer.", "why": "After doesn't, the verb has no -s: doesn't know." },
+        { "wrong": "We didn't saw the fireworks.", "r1": "We didn't see the fireworks.", "r2": "We did not see the fireworks.", "why": "After didn't, the verb stays in base form: didn't see." },
+        { "wrong": "I no eat breakfast.", "r1": "I don't eat breakfast.", "r2": "I do not eat breakfast.", "why": "Use don't, not no: I don't eat breakfast." },
+        { "wrong": "The twins doesn't share their phone.", "r1": "The twins don't share their phone.", "r2": "The twins do not share their phone.", "why": "The twins are two people, so use don't." },
+        { "wrong": "My tito not drink soda.", "r1": "My tito doesn't drink soda.", "r2": "My tito does not drink soda.", "why": "Not needs a helper. My tito is one person, so use doesn't." }
+      ] },
+    { "id": "fill-helper", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type don't, doesn't or didn't: \"{a} ___ {b}\"",
+      "accept": ["{v}", "{full}"], "wrongs": [ { "t": "{w}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "Bea", "b": "ride the jeepney every day.", "v": "doesn't", "full": "does not", "w": "don't", "m": "dont-with-he", "why": "Bea is one person, and every day is the present, so use doesn't." },
+        { "a": "My classmates", "b": "like the new rule.", "v": "don't", "full": "do not", "w": "doesn't", "m": "doesnt-with-plural", "why": "My classmates are more than one, so use don't." },
+        { "a": "I", "b": "sleep well last night.", "v": "didn't", "full": "did not", "w": "don't", "m": "wrong-time", "why": "Last night tells the past, so use didn't." },
+        { "a": "The electric fan", "b": "work anymore.", "v": "doesn't", "full": "does not", "w": "don't", "m": "dont-with-he", "why": "The electric fan is one thing, so use doesn't." },
+        { "a": "We", "b": "hear the bell yesterday.", "v": "didn't", "full": "did not", "w": "don't", "m": "wrong-time", "why": "Yesterday tells the past, so use didn't." },
+        { "a": "You", "b": "need to shout.", "v": "don't", "full": "do not", "w": "doesn't", "m": "doesnt-with-plural", "why": "You takes don't." }
+      ] },
+    { "id": "fill-verb", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the verb in brackets in the right form: \"{a} ___ ({v}) {b}\"",
+      "accept": ["{v}"], "wrongs": [ { "t": "{w}", "m": "{m}" } ],
+      "why": "{why}",
+      "vars": [
+        { "a": "My kuya didn't", "v": "go", "b": "to work yesterday.", "w": "went", "m": "past-after-didnt", "why": "After didn't, the verb stays in base form: didn't go." },
+        { "a": "Lyka doesn't", "v": "want", "b": "rice for dinner.", "w": "wants", "m": "s-after-doesnt", "why": "After doesn't, the verb has no -s: doesn't want." },
+        { "a": "They didn't", "v": "buy", "b": "any load.", "w": "bought", "m": "past-after-didnt", "why": "After didn't, the verb stays in base form: didn't buy." },
+        { "a": "The vendor doesn't", "v": "sell", "b": "ice candy.", "w": "sells", "m": "s-after-doesnt", "why": "After doesn't, the verb has no -s: doesn't sell." },
+        { "a": "Jun didn't", "v": "take", "b": "the quiz.", "w": "took", "m": "past-after-didnt", "why": "After didn't, the verb stays in base form: didn't take." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "Which sentence is right?",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{why}",
+      "vars": [
+        { "ok": "Nico doesn't watch anime.", "w1": "Nico don't watch anime.", "m1": "dont-with-he", "w2": "Nico doesn't watches anime.", "m2": "s-after-doesnt", "why": "Nico is one person: doesn't, and watch stays in base form." },
+        { "ok": "My parents didn't buy a new TV.", "w1": "My parents didn't bought a new TV.", "m1": "past-after-didnt", "w2": "My parents no buy a new TV.", "m2": "no-for-not", "why": "Didn't comes before the verb, and buy stays in base form." },
+        { "ok": "Lyka doesn't drink coffee.", "w1": "Lyka not drink coffee.", "m1": "no-helper", "w2": "Lyka doesn't drinks coffee.", "m2": "s-after-doesnt", "why": "Lyka is one person: doesn't, and drink stays in base form." }
+      ] },
+    { "id": "ch-fix", "level": 3, "pool": "challenge", "kind": "fix", "type": "short",
+      "prompt": "Fix the sentence. Type the whole sentence correctly: \"{wrong}\"",
+      "accept": ["{r1}", "{r2}"], "wrongs": [ { "t": "{wrong}", "m": "missed-error" } ],
+      "why": "{why}",
+      "vars": [
+        { "wrong": "My friends and I doesn't go home early.", "r1": "My friends and I don't go home early.", "r2": "My friends and I do not go home early.", "why": "My friends and I are more than one, so use don't." },
+        { "wrong": "The coach didn't gave us water last night.", "r1": "The coach didn't give us water last night.", "r2": "The coach did not give us water last night.", "why": "After didn't, the verb stays in base form: didn't give." },
+        { "wrong": "Ate no want to cook today.", "r1": "Ate doesn't want to cook today.", "r2": "Ate does not want to cook today.", "why": "Use doesn't, not no. Ate is one person: Ate doesn't want." }
+      ] }
+  ]
+}

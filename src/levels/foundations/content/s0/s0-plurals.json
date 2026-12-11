@@ -1,0 +1,222 @@
+{
+  "id": "s0-plurals",
+  "stage": 0,
+  "order": 4,
+  "title": "Regular plurals",
+  "deped": "Grade 2: form and use regular plural nouns (-s, -es, -ies)",
+  "status": "ai-draft",
+  "story": {
+    "title": "Saturday at the Palengke",
+    "text": "Every Saturday, Lyka helps Tita Nena at the palengke. They sell bananas, eggplants and onions. Lyka carries two big boxes to the stall. She stacks the eggs in trays.\nMany buyers come early. Two ladies buy five kilos of onions. A mother with two babies buys candies for her kids. Lyka counts the coins and the bills.\nAt noon, they eat sandwiches on a bench. It is a good day!",
+    "questions": [
+      { "kind": "read", "type": "mc", "prompt": "What does Lyka carry to the stall?", "choices": [
+        { "t": "Two big boxes", "ok": true },
+        { "t": "Five kilos of eggs", "m": "story-detail" },
+        { "t": "A bag of candies", "m": "story-detail" } ],
+        "why": "The story says: \"Lyka carries two big boxes to the stall.\"" },
+      { "kind": "read", "type": "mc", "prompt": "What do Lyka and Tita Nena eat at noon?", "choices": [
+        { "t": "Sandwiches", "ok": true },
+        { "t": "Candies", "m": "story-detail" },
+        { "t": "Bananas", "m": "story-detail" } ],
+        "why": "The story says: \"At noon, they eat sandwiches on a bench.\"" }
+    ],
+    "grammar": [
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Lyka carries two big ___ to the stall.\"", "choices": [
+        { "t": "boxes", "ok": true },
+        { "t": "boxs", "m": "s-not-es" },
+        { "t": "box", "m": "no-plural" } ],
+        "why": "Two means more than one, and box ends in x, so add -es: boxes." },
+      { "kind": "choose", "type": "mc", "prompt": "From the story: \"Two ___ buy five kilos of onions.\"", "choices": [
+        { "t": "ladies", "ok": true },
+        { "t": "ladys", "m": "y-to-ies" },
+        { "t": "lady", "m": "no-plural" } ],
+        "why": "Two means more than one. Lady ends in a consonant + y, so change y to -ies: ladies." },
+      { "kind": "part", "type": "tap", "prompt": "Tap the word that means more than one.", "text": "At noon, they eat sandwiches on a bench.", "answer": "sandwiches",
+        "wrongs": [ { "t": "bench", "m": "not-plural" }, { "t": "noon", "m": "not-plural" } ],
+        "why": "Sandwiches means more than one sandwich. Sandwich ends in ch, so it takes -es." }
+    ]
+  },
+  "lesson": {
+    "rule": "To show more than one, add -s: ball, balls. Add -es after s, sh, ch or x: box, boxes. If a word ends in a consonant + y, change y to -ies: baby, babies. After a number like two or three, always use the plural.",
+    "filipino": "Para ipakitang higit sa isa, dagdagan ng -s (ball, balls). Kapag nagtatapos sa s, sh, ch o x, dagdagan ng -es (box, boxes). Kapag katinig + y ang dulo, palitan ang y ng -ies (baby, babies). Pagkatapos ng bilang tulad ng two o three, gamitin ang maramihan.",
+    "examples": [
+      "They sell *bananas*, *eggplants* and *onions*.",
+      "Lyka carries two big *boxes* to the stall.",
+      "Two *ladies* buy five kilos of onions.",
+      "At noon, they eat *sandwiches* on a bench."
+    ],
+    "pair": { "right": "I have three balls.", "wrong": "I have three ball.", "note": "Three means more than one, so ball needs -s." },
+    "check": [
+      { "kind": "choose", "type": "mc", "prompt": "I bought two ___.", "choices": [
+        { "t": "pens", "ok": true },
+        { "t": "pen", "m": "no-plural" } ],
+        "why": "Two means more than one, so add -s: pens." },
+      { "kind": "choose", "type": "mc", "prompt": "Our dog has four ___.", "choices": [
+        { "t": "puppies", "ok": true },
+        { "t": "puppys", "m": "y-to-ies" } ],
+        "why": "Puppy ends in a consonant + y, so change y to -ies: puppies." }
+    ]
+  },
+  "mistakes": {
+    "no-plural": { "say": "Look for a number or a word like many or two. More than one thing needs -s or -es: three balls, not three ball.", "stage": 0 },
+    "s-not-es": { "say": "Look at the last letters. Words that end in s, sh, ch or x add -es: buses, dishes, watches, boxes.", "stage": 0 },
+    "y-to-ies": { "say": "Look at the end of the word. When it ends in a consonant + y, change y to i and add -es: baby, babies.", "stage": 0 },
+    "vowel-y": { "say": "Look at the letter before y. If it is a, e, o or u, just add -s: boy, boys; key, keys.", "stage": 0 },
+    "extra-es": { "say": "Most words just add -s. Add -es only after s, sh, ch or x: pens, not penes.", "stage": 0 },
+    "s-on-one": { "say": "Look for a, an or one. One thing does not take -s: a phone, one book.", "stage": 0 },
+    "not-plural": { "say": "Look for the word that names more than one thing. It usually ends in -s or -es. Bus ends in s, but it is only one.", "stage": 0 },
+    "story-detail": { "say": "Go back to the story and find the sentence that answers the question.", "stage": 0 }
+  },
+  "templates": [
+    { "id": "spot-right", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "ok": true }, { "t": "Wrong", "m": "overcorrect" } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "Carlo has three new shirts.", "note": "Three means more than one, so shirts with -s is right." },
+        { "x": "The buses are late today.", "note": "Bus ends in s, so buses with -es is right." },
+        { "x": "My tita sells candies at school.", "note": "Candy ends in a consonant + y, so candies is right." },
+        { "x": "We washed the dishes after dinner.", "note": "Dish ends in sh, so dishes with -es is right." },
+        { "x": "The boys play basketball every day.", "note": "Boy has a vowel before y, so boys with -s is right." },
+        { "x": "Lola has five cats.", "note": "Five means more than one, so cats with -s is right." },
+        { "x": "Our town has two churches.", "note": "Church ends in ch, so churches with -es is right." }
+      ] },
+    { "id": "spot-wrong", "level": 1, "pool": "drill", "kind": "spot", "type": "mc",
+      "prompt": "Right or wrong? \"{x}\"",
+      "choices": [ { "t": "Right", "m": "{m}" }, { "t": "Wrong", "ok": true } ],
+      "why": "{note}",
+      "vars": [
+        { "x": "I have two brother.", "m": "no-plural", "note": "Two means more than one, so add -s: two brothers." },
+        { "x": "Mika bought three boxs of pizza.", "m": "s-not-es", "note": "Box ends in x, so add -es: boxes." },
+        { "x": "The babys are asleep.", "m": "y-to-ies", "note": "Baby ends in a consonant + y, so change y to -ies: babies." },
+        { "x": "We saw three monkies at the zoo.", "m": "vowel-y", "note": "Monkey has a vowel before y, so just add -s: monkeys." },
+        { "x": "She ate two sandwichs.", "m": "s-not-es", "note": "Sandwich ends in ch, so add -es: sandwiches." },
+        { "x": "We need five chair for the party.", "m": "no-plural", "note": "Five means more than one, so add -s: five chairs." },
+        { "x": "My brother has a phones.", "m": "s-on-one", "note": "A means one, so no -s: a phone." }
+      ] },
+    { "id": "part-plural", "level": 1, "pool": "drill", "kind": "part", "type": "tap",
+      "prompt": "Tap the word that means more than one.",
+      "text": "{text}", "answer": "{a}",
+      "wrongs": [ { "t": "{other}", "m": "not-plural" } ],
+      "why": "{note}",
+      "vars": [
+        { "text": "Lola buys six eggs at the store.", "a": "eggs", "other": "store", "note": "Eggs means more than one egg. It ends in -s." },
+        { "text": "The bus stops near the benches.", "a": "benches", "other": "bus", "note": "Benches means more than one bench. Bus ends in s, but it is only one bus." },
+        { "text": "My classmate has two puppies.", "a": "puppies", "other": "classmate", "note": "Puppies means more than one puppy: y changed to -ies." },
+        { "text": "Carlo cleans the glasses on the table.", "a": "glasses", "other": "table", "note": "Glasses means more than one glass. It ends in -es." },
+        { "text": "Five boys wait for the jeepney.", "a": "boys", "other": "jeepney", "note": "Boys means more than one boy. It ends in -s." }
+      ] },
+    { "id": "sort-s-es", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words: add -s or add -es to make more than one?",
+      "groups": ["add -s", "add -es"],
+      "cards": [
+        { "t": "ball", "g": 0 },
+        { "t": "box", "g": 1 },
+        { "t": "jeepney", "g": 0 },
+        { "t": "dish", "g": 1 },
+        { "t": "phone", "g": 0 },
+        { "t": "watch", "g": 1 }
+      ],
+      "why": "Words that end in s, sh, ch or x add -es. Most other words add -s." },
+    { "id": "sort-palengke", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words from the palengke: add -s or add -es?",
+      "groups": ["add -s", "add -es"],
+      "cards": [
+        { "t": "basket", "g": 0 },
+        { "t": "bus", "g": 1 },
+        { "t": "egg", "g": 0 },
+        { "t": "brush", "g": 1 },
+        { "t": "onion", "g": 0 },
+        { "t": "glass", "g": 1 }
+      ],
+      "why": "Bus, brush and glass end in s or sh, so they add -es. Basket, egg and onion just add -s." },
+    { "id": "sort-y", "level": 1, "pool": "drill", "kind": "sort", "type": "sort",
+      "prompt": "Sort the words that end in y: change y to -ies, or just add -s?",
+      "groups": ["change y to -ies", "just add -s"],
+      "cards": [
+        { "t": "baby", "g": 0 },
+        { "t": "boy", "g": 1 },
+        { "t": "candy", "g": 0 },
+        { "t": "key", "g": 1 },
+        { "t": "city", "g": 0 },
+        { "t": "day", "g": 1 }
+      ],
+      "why": "A consonant + y changes to -ies (babies). A vowel + y just adds -s (boys)." },
+    { "id": "choose-plural", "level": 2, "pool": "drill", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Mika has three ___ in her bag.", "ok": "pens", "w1": "pen", "m1": "no-plural", "w2": "penes", "m2": "extra-es", "note": "Three means more than one. Pen just adds -s: pens." },
+        { "s": "We need two ___ for the fiesta food.", "ok": "boxes", "w1": "boxs", "m1": "s-not-es", "w2": "box", "m2": "no-plural", "note": "Box ends in x, so add -es: boxes." },
+        { "s": "Lola cooked for the five ___ in our house.", "ok": "ladies", "w1": "ladys", "m1": "y-to-ies", "w2": "lady", "m2": "no-plural", "note": "Lady ends in a consonant + y, so change y to -ies: ladies." },
+        { "s": "Kuya washed all the ___.", "ok": "dishes", "w1": "dishs", "m1": "s-not-es", "w2": "dish", "m2": "no-plural", "note": "All the means more than one. Dish ends in sh, so add -es: dishes." },
+        { "s": "My cousin collects old ___.", "ok": "keys", "w1": "kies", "m1": "vowel-y", "w2": "key", "m2": "no-plural", "note": "Key has a vowel before y, so just add -s: keys." },
+        { "s": "There are many big ___ in Mindanao.", "ok": "cities", "w1": "citys", "m1": "y-to-ies", "w2": "city", "m2": "no-plural", "note": "City ends in a consonant + y, so change y to -ies: cities." },
+        { "s": "Nico ate two ___ of banana cue.", "ok": "sticks", "w1": "stick", "m1": "no-plural", "w2": "stickes", "m2": "extra-es", "note": "Two means more than one. Stick just adds -s: sticks." },
+        { "s": "The kids play with their ___.", "ok": "toys", "w1": "toies", "m1": "vowel-y", "w2": "toy", "m2": "no-plural", "note": "Toy has a vowel before y, so just add -s: toys." },
+        { "s": "Three ___ ride the tricycle.", "ok": "girls", "w1": "girl", "m1": "no-plural", "w2": "girles", "m2": "extra-es", "note": "Three means more than one. Girl just adds -s: girls." },
+        { "s": "Our dog has four ___.", "ok": "puppies", "w1": "puppys", "m1": "y-to-ies", "w2": "puppy", "m2": "no-plural", "note": "Puppy ends in a consonant + y, so change y to -ies: puppies." }
+      ] },
+    { "id": "order-short", "level": 2, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}"],
+      "why": "\"{a} {b} {c} {d}\" The word that means more than one has -s or -es.",
+      "vars": [
+        { "a": "Lola", "b": "has", "c": "three", "d": "cats." },
+        { "a": "The buses", "b": "are", "c": "very", "d": "full." },
+        { "a": "Mika", "b": "bought", "c": "two", "d": "dresses." },
+        { "a": "We", "b": "have", "c": "five", "d": "classes." },
+        { "a": "The babies", "b": "are", "c": "asleep", "d": "now." },
+        { "a": "Carlo", "b": "fixes", "c": "old", "d": "watches." }
+      ] },
+    { "id": "fill-typed", "level": 3, "pool": "drill", "kind": "fill", "type": "short",
+      "prompt": "Type the word in brackets so it means more than one: \"{s}\" ({w})",
+      "accept": ["{p}"],
+      "wrongs": [ { "t": "{w}", "m": "no-plural" }, { "t": "{x}", "m": "{xm}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Lyka bought three ___ at the mall.", "w": "dress", "p": "dresses", "x": "dresss", "xm": "s-not-es", "note": "Dress ends in s, so add -es: dresses." },
+        { "s": "The two ___ cried all night.", "w": "baby", "p": "babies", "x": "babys", "xm": "y-to-ies", "note": "Baby ends in a consonant + y, so change y to -ies: babies." },
+        { "s": "We have five ___ in our yard.", "w": "bush", "p": "bushes", "x": "bushs", "xm": "s-not-es", "note": "Bush ends in sh, so add -es: bushes." },
+        { "s": "I see many ___ on the road.", "w": "jeepney", "p": "jeepneys", "x": "jeepnies", "xm": "vowel-y", "note": "Jeepney has a vowel (e) before y, so just add -s: jeepneys." },
+        { "s": "Kuya has two ___.", "w": "watch", "p": "watches", "x": "watchs", "xm": "s-not-es", "note": "Watch ends in ch, so add -es: watches." },
+        { "s": "My lola tells funny ___.", "w": "story", "p": "stories", "x": "storys", "xm": "y-to-ies", "note": "Story ends in a consonant + y, so change y to -ies: stories." },
+        { "s": "The kids lost their ___.", "w": "key", "p": "keys", "x": "kies", "xm": "vowel-y", "note": "Key has a vowel before y, so just add -s: keys." },
+        { "s": "Mika has four ___ in her bag.", "w": "book", "p": "books", "x": "bookes", "xm": "extra-es", "note": "Book just adds -s: books." },
+        { "s": "We packed two ___ for the trip.", "w": "lunch", "p": "lunches", "x": "lunchs", "xm": "s-not-es", "note": "Lunch ends in ch, so add -es: lunches." },
+        { "s": "The vendor sold all her ___.", "w": "candy", "p": "candies", "x": "candys", "xm": "y-to-ies", "note": "Candy ends in a consonant + y, so change y to -ies: candies." }
+      ] },
+    { "id": "order-long", "level": 3, "pool": "drill", "kind": "order", "type": "order",
+      "prompt": "Put the words in order to make a sentence.",
+      "words": ["{a}", "{b}", "{c}", "{d}", "{e}"],
+      "why": "\"{a} {b} {c} {d} {e}\" The word that means more than one has -s, -es or -ies.",
+      "vars": [
+        { "a": "Lola", "b": "buys", "c": "two", "d": "dozen", "e": "eggs." },
+        { "a": "The", "b": "boys", "c": "carry", "d": "the", "e": "boxes." },
+        { "a": "My cousins", "b": "visit", "c": "three", "d": "cities", "e": "every summer." },
+        { "a": "We", "b": "wash", "c": "the dishes", "d": "after", "e": "dinner." },
+        { "a": "Bea", "b": "has", "c": "two", "d": "pet", "e": "bunnies." },
+        { "a": "The players", "b": "bring", "c": "their", "d": "own", "e": "water bottles." }
+      ] },
+    { "id": "ch-choose", "level": 2, "pool": "challenge", "kind": "choose", "type": "mc",
+      "prompt": "{s}",
+      "choices": [ { "t": "{ok}", "ok": true }, { "t": "{w1}", "m": "{m1}" }, { "t": "{w2}", "m": "{m2}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "There are many ___ in the jeepney today.", "ok": "passengers", "w1": "passenger", "m1": "no-plural", "w2": "passengeres", "m2": "extra-es", "note": "Many means more than one. Passenger just adds -s: passengers." },
+        { "s": "The ___ of the barangay meet every Monday.", "ok": "ladies", "w1": "ladys", "m1": "y-to-ies", "w2": "lady", "m2": "no-plural", "note": "Meet tells us it is more than one. Lady changes y to -ies: ladies." },
+        { "s": "Two ___ go to Manila every hour.", "ok": "buses", "w1": "bus", "m1": "no-plural", "w2": "buss", "m2": "s-not-es", "note": "Two means more than one. Bus ends in s, so add -es: buses." }
+      ] },
+    { "id": "ch-fill", "level": 3, "pool": "challenge", "kind": "fill", "type": "short",
+      "prompt": "Type the word in brackets so it means more than one: \"{s}\" ({w})",
+      "accept": ["{p}"],
+      "wrongs": [ { "t": "{w}", "m": "no-plural" }, { "t": "{x}", "m": "{xm}" } ],
+      "why": "{note}",
+      "vars": [
+        { "s": "Our team won two ___ this year.", "w": "trophy", "p": "trophies", "x": "trophys", "xm": "y-to-ies", "note": "Trophy ends in a consonant + y, so change y to -ies: trophies." },
+        { "s": "The kids sang at three ___.", "w": "party", "p": "parties", "x": "partys", "xm": "y-to-ies", "note": "Party ends in a consonant + y, so change y to -ies: parties." },
+        { "s": "The fisherman has two ___ of fish.", "w": "box", "p": "boxes", "x": "boxs", "xm": "s-not-es", "note": "Box ends in x, so add -es: boxes." }
+      ] }
+  ]
+}
