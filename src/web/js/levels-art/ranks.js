@@ -34,6 +34,6 @@ export function rankSvg(level, size = 48, locked = false) {
 /** The LEVELS mark: three rising bars and an arrow. */
 export function logoSvg(size = 28) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">
-<rect x="3" y="20" width="6" height="9" rx="1.5" fill="#1f6feb"/><rect x="12" y="13" width="6" height="16" rx="1.5" fill="#1f6feb"/><rect x="21" y="6" width="6" height="23" rx="1.5" fill="#1f6feb"/>
-<path d="M4 11 L13 6 L22 1" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 1 H22 V6" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+<rect x="3" y="20" width="6" height="9" rx="1.5" fill="#2457a6"/><rect x="12" y="13" width="6" height="16" rx="1.5" fill="#2457a6"/><rect x="21" y="6" width="6" height="23" rx="1.5" fill="#2457a6"/>
+<path d="M4 11 L13 6 L22 1" fill="none" stroke="#7f93b3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 1 H22 V6" fill="none" stroke="#7f93b3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }

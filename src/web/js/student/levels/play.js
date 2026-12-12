@@ -49,11 +49,11 @@ export async function playQuest(id, goHome) {
       view.lock();
       view.mark(r.answer, r.correct);
       run = r.correct ? run + 1 : 0;
-      combo.textContent = run >= 2 ? `🔥 ${run} in a row${run >= 3 ? " +5 XP" : ""}` : "";
+      combo.textContent = run >= 2 ? `${run} in a row${run >= 3 ? " (+5 XP)" : ""}` : "";
       combo.className = `combo ${run >= 3 ? "hot" : ""}`;
       view.el.classList.add(r.correct ? "pulse-good" : "shake");
       feedback.className = `feedback ${r.correct ? "good" : "bad"}`;
-      feedback.replaceChildren(h("strong", {}, r.correct ? (run >= 3 ? "On fire! " : "Correct! ") : "Not quite. "), r.why);
+      feedback.replaceChildren(h("strong", {}, r.correct ? "Correct. " : "Not quite. "), r.why);
       check.hidden = true;
       next.hidden = false;
       next.focus();
@@ -82,7 +82,7 @@ export async function playQuest(id, goHome) {
   root.append(h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, q.title)));
   if (q.tip) root.append(tipScreen(q, startReading));
   else root.append(h("div", { class: "card" }, h("h3", {}, `${q.levelName} Challenge`),
-    h("p", {}, "No tips this time. Read carefully, use everything you practised, and score 80% or more to rank up."),
-    h("button", { class: "primary", onclick: startReading }, "Begin challenge")));
+    h("p", {}, "No tips this time. Read carefully and use what you practised. Score 80% or more to move up a level."),
+    h("button", { class: "primary", onclick: startReading }, "Start the Challenge")));
   return root;
 }

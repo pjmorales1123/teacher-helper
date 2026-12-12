@@ -2,9 +2,9 @@
 
 // Hosted demo only: the demo runs on several short-lived servers that do not share
 // data. This browser keeps a journal of its own changes; when a server says it has
-// not seen all of them (409 demo-replay), the journal is sent to it and the request
-// is tried again. The school LAN server never sends x-demo-instance, so none of this
-// runs there.
+// not seen all of them (x-demo-replay: needed), the journal goes to /api/demo/replay
+// together with the request, and that server catches up and answers it. The school
+// LAN server never sends x-demo-instance, so none of this runs there.
 const DEMO_ON = "demo-on";
 const DEMO_JOURNAL = "demo-journal";
 const DEMO_BROWSER = "demo-browser";
@@ -34,13 +34,14 @@ async function demoSend(path, init, method) {
   };
   let res = await send();
   if (!demoOn && res.headers.get("x-demo-instance")) { demoOn = true; localStorage.setItem(DEMO_ON, "1"); }
-  if (res.status === 409 && demoOn) {
-    const d = await res.clone().json().catch(() => ({}));
-    if (d.error === "demo-replay") {
-      const r = await fetch("/api/demo/replay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ browser: browserId(), entries: journal() }) });
-      await r.json().catch(() => null);
-      res = await send();
-    }
+  if (demoOn && res.headers.get("x-demo-replay") === "needed") {
+    // This server has not seen all our changes. Send them with the request itself, so the server that
+    // catches up is the one that answers (the next plain request could reach yet another server).
+    await res.json().catch(() => null); // read the unused answer, so the browser can finish the request
+    let body;
+    try { body = typeof init.body === "string" ? JSON.parse(init.body) : undefined; } catch { body = undefined; }
+    res = await fetch("/api/demo/replay", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ browser: browserId(), entries: journal(), then: { method, path, body } }) });
   }
   const as = res.headers.get("x-demo-as");
   if (demoOn && as && res.ok && method !== "GET") {

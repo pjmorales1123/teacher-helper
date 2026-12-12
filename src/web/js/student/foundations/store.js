@@ -117,7 +117,7 @@ export function keepRow(topicId, row) {
   if (stale) {
     const doing = home.missions[0] ?? home.topics.find((t) => ["learning", "story"].includes(t.state)) ?? home.topics.find((t) => t.state === "new");
     const practising = home.topics.some((t) => t.state === "practice");
-    home.next = doing ? { kind: doing.mission ? "mission" : "topic", topic: doing.id, label: doing.mission ? `Foundation mission: ${doing.title}` : doing.title }
+    home.next = doing ? { kind: doing.mission ? "mission" : "topic", topic: doing.id, label: doing.mission ? `Catch-up topic: ${doing.title}` : doing.title }
       : practising ? { kind: "mixed", label: "Mixed practice" } : { kind: "done", label: "Connect to see what comes next" };
   }
   save(HOME, home);

@@ -21,7 +21,7 @@ export async function renderBank(nav) {
       `Checked so far: ${approved} of ${list.length}.`),
     ...[...stages].map(([s, topics]) => h("div", { class: "card table-wrap" },
       h("h3", { style: "padding:12px 12px 0" }, `Stage ${stageLabel(s)}`),
-      table(["Topic", "Level 1", "Level 2", "Level 3", "Challenge", "All items", "Drill kinds", "Status"], topics.map(row)))),
-    h("p", { class: "muted small" }, "Level 1 spot it, level 2 choose it, level 3 fix or make it. Challenge items are only used in the stage Challenge and Checkpoints. ",
-      "All items also counts the lesson checks and story questions. Stages 3–6 have no written topics yet; their placement uses Grammar Rush questions."));
+      table(["Topic", "Drill 1", "Drill 2", "Drill 3", "Challenge", "All items", "Drill kinds", "Status"], topics.map(row)))),
+    h("p", { class: "muted small" }, "Drill 1 spot it, drill 2 choose it, drill 3 fix or make it. Challenge items are only used in the level Challenge and Checkpoints. ",
+      "All items also counts the lesson checks and story questions. Levels 4–7 have no written topics yet; their placement uses Grammar Rush questions."));
 }

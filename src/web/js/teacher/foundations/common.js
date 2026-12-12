@@ -2,17 +2,17 @@
 import { post } from "../../api.js";
 import { busy, fmtDate, h, toast } from "../../ui.js";
 
-export const STAGE_NAMES = ["Starter", "Warrior", "Elite", "Master", "Grandmaster", "Epic", "Legend", "Beyond Legend"];
-export const stageLabel = (s) => (s === null || s === undefined ? "–" : `${s} ${STAGE_NAMES[s] ?? ""}`.trim());
+export const STAGE_NAMES = ["Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Past Level 7"];
+export const stageLabel = (s) => (s === null || s === undefined ? "–" : (STAGE_NAMES[s] ?? `Level ${s + 1}`));
 
 /** One plain line per signal. A flag is only a signal; nothing happens to the student by itself. */
 export const FLAG_TEXT = {
-  stuck: ["Stuck on a topic", "Missed the same drill level twice. The app showed the lesson again; a short talk may help."],
+  stuck: ["Stuck on a topic", "Missed the same drill twice. The app showed the lesson again; a short talk may help."],
   rapid: ["Answers came very fast", "Many right answers in under 2 seconds each. Maybe guessing, or answers from someone else."],
   "ability-jump": ["Score much higher than their drill work", "Did far better on the test than in daily drills. Worth checking it was their own work."],
   "speed-change": ["Much faster than usual on a test", "Answered the test more than twice as fast as their normal drill speed."],
   "shared-wrong": ["Same wrong answers as a classmate", "Gave the same wrong answers as another student on today's test."],
-  "pass-then-miss": ["Passed, then keeps missing it", "Passed this stage's Challenge but has missed most review items on it since."],
+  "pass-then-miss": ["Passed, then keeps missing it", "Passed this level's Challenge but has missed most review items on it since."],
   checkpoint: ["Forgetting earlier topics", "Missed review items on several earlier topics, so a Checkpoint opened. No action needed unless you want to re-teach."],
 };
 /** Only these come from a Challenge or Checkpoint result, so only these can be re-sat. */
@@ -35,14 +35,14 @@ export function stateChips(t) {
   const chips = [];
   const c = (cls, text, title) => chips.push(h("span", { class: `fchip ${cls}`, title }, text));
   if (t.state === "new") c("new", "new");
-  else if (t.state === "learning") c("learning", `learning L${t.gateLevel}`, "Drill level 1 spot it, 2 choose it, 3 fix or make it");
+  else if (t.state === "learning") c("learning", `learning, drill ${t.gateLevel}`, "Drill 1 spot it, 2 choose it, 3 fix or make it");
   else if (t.state === "story") c("learning", "story", "Back to the story: its grammar questions");
   else if (t.state === "practice") c("learning", `practice ${t.passes} of 3`, "Mixed practice with no tip");
   else if (t.state === "mastered") c("mastered", t.due ? `mastered · review ${t.due}` : "mastered", "Kept with spaced review");
-  else if (t.state === "shaky") c("shaky", "shaky", "Missed two reviews in a row: one short drill set to keep it sharp");
+  else if (t.state === "shaky") c("shaky", "needs review", "Missed two reviews in a row: one short drill set to put it back on track");
   else c("new", t.state);
   if (t.gateMisses >= 2) c("shaky", "stuck");
-  if (t.mission) c("mission", "mission", "Foundation mission: a gap from an earlier stage");
+  if (t.mission) c("mission", "catch-up", "Catch-up topic: a gap from an earlier level");
   if (t.assigned) c("mission", "assigned by you");
   return chips;
 }
@@ -56,7 +56,7 @@ export function flagCard(f, done, opts = {}) {
   const stageName = STAGE_NAMES[f.stage] ?? `stage ${f.stage}`;
   const resit = canResit(f) && h("button", { onclick: () => busy(resit, async () => {
     const ok = confirm(`Ask ${f.name ?? "this student"} to re-sit the ${stageName} grammar Challenge?\n\n`
-      + `They keep their rank. Only the grammar part of that Challenge is cleared, and their grammar stage goes back to ${stageName} until they pass it again.\n\n`
+      + `They keep their reading level. Only the grammar part of that Challenge is cleared, and their grammar goes back to ${stageName} until they pass it again.\n\n`
       + "Best done in class: set a class PIN in Settings and announce it when they are ready.");
     if (!ok) return;
     await post(`/api/levels/foundations/flags/${f.id}/resit`); toast("Re-sit set. The student retakes that grammar Challenge."); done();

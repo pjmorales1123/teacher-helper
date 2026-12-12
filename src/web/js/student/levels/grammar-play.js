@@ -24,12 +24,12 @@ export async function playRush(tier, onFinish, goHome) {
     const ms = Date.now() - started;
     let r; try { r = await post("/api/student/levels/grammar/run/answer", { item: item.id, answer: choice, ms }); } catch (e) { toast(e.message, true); locked = false; return; }
     hearts_ = r.hearts; drawHearts(); xp = r.xpSoFar; xpEl.textContent = `${xp} XP`;
-    streakEl.textContent = r.streak >= 2 ? `🔥 ${r.streak} streak${r.multiplier > 1 ? ` ×${r.multiplier}` : ""}` : "";
+    streakEl.textContent = r.streak >= 2 ? `${r.streak} in a row${r.multiplier > 1 ? ` (×${r.multiplier} XP)` : ""}` : "";
     streakEl.className = `combo ${r.multiplier > 1 ? "hot" : ""}`;
     for (const b of buttons) { b.disabled = true; if (b.dataset.c === r.answer) b.classList.add("correct"); else if (b.dataset.c === choice) b.classList.add("wrong"); }
     const fb = slot.querySelector(".feedback");
     fb.className = `feedback ${r.correct ? "good" : "bad"}`;
-    fb.replaceChildren(h("strong", {}, r.correct ? (r.multiplier > 1 ? "On fire! " : "Correct! ") : choice === null ? "Time's up. " : "Not quite. "), r.why);
+    fb.replaceChildren(h("strong", {}, r.correct ? "Correct. " : choice === null ? "Time's up. " : "Not quite. "), r.why);
     slot.firstChild.classList.add(r.correct ? "pulse-good" : "shake");
     setTimeout(() => { index += 1; r.over ? end() : show(); }, r.correct ? 650 : 1500);
   }
@@ -58,7 +58,7 @@ export async function playRush(tier, onFinish, goHome) {
   document.addEventListener("keydown", onKey);
   root.append(
     h("div", { class: "toolbar" }, h("button", { onclick: () => { clearInterval(tick); document.removeEventListener("keydown", onKey); goHome(); } }, "← Quit"),
-      h("h2", {}, `⚡ ${run.name} Rush`), progress, hearts, streakEl, h("span", { class: "right" }, xpEl)),
+      h("h2", {}, `Grammar Rush · ${run.name}`), progress, hearts, streakEl, h("span", { class: "right" }, xpEl)),
     timer, slot);
   show();
   return root;

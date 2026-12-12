@@ -53,6 +53,7 @@ export function grammarOverview(db: Db, bank: FBank, section?: string) {
     .map((c) => ({ topic: c.topic, title: bank.topic(c.topic)?.title ?? c.topic, code: c.code, say: sayOf(bank, c.topic, c.code), times: c.n, students: c.students.size }));
   return {
     students: rows, weakTopics, commonMistakes: common,
+    answered: [...topicMiss.values()].reduce((n, m) => n + m.total, 0),
     stuck: rows.filter((r) => r.stuck.length).map((r) => ({ id: r.id, name: r.name, topics: r.stuck })),
     flags: flags.map((f) => ({ ...f, name: names.get(f.student_id) ?? f.student_id })),
   };

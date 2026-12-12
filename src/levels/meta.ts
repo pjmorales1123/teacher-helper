@@ -1,4 +1,5 @@
-// Rank names and skill taxonomy. Students see rank names only; teachers also see the grade band.
+// Rank labels and skill taxonomy. Ranks show as plain levels: grammar Level 1 sits below reading rank 1, so rank N is "Level N+1".
+// Students see the label only; teachers also see the grade band.
 export interface LevelMeta {
   level: number;
   name: string;
@@ -7,12 +8,12 @@ export interface LevelMeta {
 }
 
 export const LEVELS: readonly LevelMeta[] = [
-  { level: 1, name: "Warrior", band: "Grade 3", words: "90–130" },
-  { level: 2, name: "Elite", band: "Grade 4", words: "130–170" },
-  { level: 3, name: "Master", band: "Grade 5", words: "170–210" },
-  { level: 4, name: "Grandmaster", band: "Grade 6", words: "210–260" },
-  { level: 5, name: "Epic", band: "Grade 7", words: "250–300" },
-  { level: 6, name: "Legend", band: "Grade 8", words: "290–350" },
+  { level: 1, name: "Level 2", band: "Grade 3", words: "90–130" },
+  { level: 2, name: "Level 3", band: "Grade 4", words: "130–170" },
+  { level: 3, name: "Level 4", band: "Grade 5", words: "170–210" },
+  { level: 4, name: "Level 5", band: "Grade 6", words: "210–260" },
+  { level: 5, name: "Level 6", band: "Grade 7", words: "250–300" },
+  { level: 6, name: "Level 7", band: "Grade 8", words: "290–350" },
 ];
 export const MAX_LEVEL = LEVELS.length;
 

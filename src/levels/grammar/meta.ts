@@ -19,12 +19,12 @@ export const GRAMMAR_TOPICS: Record<string, string> = {
   subjunctive: "Subjunctive & formal forms",
 };
 export const GRAMMAR_TIERS = [
-  { tier: 1, name: "Warrior", topics: ["sva", "pronoun", "article", "plural"] },
-  { tier: 2, name: "Elite", topics: ["sva", "possessive", "tense", "preposition"] },
-  { tier: 3, name: "Master", topics: ["tense", "pronoun", "adjective-adverb", "comparison", "conjunction"] },
-  { tier: 4, name: "Grandmaster", topics: ["tense", "sva", "modal", "pronoun"] },
-  { tier: 5, name: "Epic", topics: ["conditional", "passive", "relative", "reported"] },
-  { tier: 6, name: "Legend", topics: ["subjunctive", "sva", "parallel", "conditional", "modal"] },
+  { tier: 1, name: "Set 1", topics: ["sva", "pronoun", "article", "plural"] },
+  { tier: 2, name: "Set 2", topics: ["sva", "possessive", "tense", "preposition"] },
+  { tier: 3, name: "Set 3", topics: ["tense", "pronoun", "adjective-adverb", "comparison", "conjunction"] },
+  { tier: 4, name: "Set 4", topics: ["tense", "sva", "modal", "pronoun"] },
+  { tier: 5, name: "Set 5", topics: ["conditional", "passive", "relative", "reported"] },
+  { tier: 6, name: "Set 6", topics: ["subjunctive", "sva", "parallel", "conditional", "modal"] },
 ] as const;
 export const MAX_TIER = GRAMMAR_TIERS.length;
 export const RUN_SIZE = 10;

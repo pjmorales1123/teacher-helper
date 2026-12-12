@@ -20,8 +20,8 @@ export async function renderPlacement(onDone, onStep) {
   const finish = async (res) => {
     if (await grammarNext(root, onDone, onStep)) return;
     root.replaceChildren(h("div", { class: "card result passed view-in" },
-      h("h2", {}, `Your rank: ${res.levelName}`),
-      h("p", {}, "Your stories now match where you are. Pass the Challenge to rank up."),
+      h("h2", {}, `You start at ${res.levelName}`),
+      h("p", {}, "Your stories now match your reading. Pass the Challenge to move up a level."),
       h("button", { class: "primary", onclick: onDone }, "Open my LEVELS")));
   };
   async function round() {

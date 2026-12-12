@@ -19,19 +19,19 @@
     </div>
     <div class="field"><label for="section-pick">Section</label><select id="section-pick"><option value="">All sections</option></select></div>
     <nav class="tabs" id="tabs">
-      <button data-tab="overview" class="active"><span class="ti" aria-hidden="true">🏠</span>Overview</button>
-      <button data-tab="grading"><span class="ti" aria-hidden="true">✅</span>To check</button>
-      <button data-tab="activities"><span class="ti" aria-hidden="true">📝</span>Activities</button>
-      <button data-tab="claims"><span class="ti" aria-hidden="true">✋</span>Effort claims</button>
-      <button data-tab="grades"><span class="ti" aria-hidden="true">📊</span>Grades</button>
-      <button data-tab="students"><span class="ti" aria-hidden="true">👥</span>Students</button>
-      <button data-tab="levels"><span class="ti" aria-hidden="true">🏆</span>LEVELS</button>
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="grading">To check</button>
+      <button data-tab="activities">Activities</button>
+      <button data-tab="claims">Effort claims</button>
+      <button data-tab="grades">Grades</button>
+      <button data-tab="students">Students</button>
+      <button data-tab="levels">LEVELS</button>
     </nav>
     <p class="foot muted small">Teacher view</p>
   </aside>
   <main class="content">
     <div id="notice"></div>
-    <section id="view"></section>
+    <section id="view"><div class="loading">Loading…</div></section>
   </main>
 </div>
 <script type="module" src="/js/teacher/main.js"></script>

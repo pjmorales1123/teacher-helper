@@ -1,6 +1,5 @@
 // Quick review (spaced, up to 5 items) and Mixed practice (no hints, earns topic passes).
 import { h } from "../../ui.js";
-import { celebrate } from "../levels/result.js";
 import { sayFor } from "./items.js";
 import { offlineBanner } from "./lesson.js";
 import { runItems } from "./runner.js";
@@ -41,14 +40,13 @@ export async function playPractice(kind, goHome) {
     const mastered = (server?.mastered ?? []).map(titleOf);
     const shaky = (server?.codes ?? []).filter((c) => c.startsWith("shaky:")).map((c) => titleOf(c.slice(6)));
     const says = [...new Set(out.graded.filter((g) => !g.correct).map((g) => sayFor(pack.mistakes, items.find((it) => it.key === g.key), g.code)).filter(Boolean))];
-    if (correct >= total - 1) celebrate(mastered.length ? 60 : 20);
     body.replaceChildren(h("div", { class: `card result ${correct >= total - 1 ? "passed" : ""}` },
-      h("h2", {}, correct === total ? "All correct!" : correct >= total - 1 ? "Nice work!" : "Good effort — keep going"),
+      h("h2", {}, correct === total ? "All correct" : correct >= total - 1 ? "Practice done" : "Practice done. Some topics need more work"),
       h("div", { class: "row" }, h("span", { class: "stat" }, `${correct} / ${total}`), server ? h("span", { class: "xp-chip" }, `+${server.xp} XP`) : null),
       server ? null : h("p", { class: "small muted" }, "Saved on this phone. It will count when you reconnect."),
-      mastered.length ? h("p", { class: "good-text" }, `Mastered: ${mastered.join(", ")} ★`) : null,
-      shaky.length ? h("p", {}, `Keep it sharp: ${shaky.join(", ")}. A short drill will lock it in again.`) : null,
-      says.length ? h("div", {}, h("strong", { class: "small" }, "Remember:"), h("ul", { class: "lf-says" }, ...says.map((s) => h("li", {}, "💡 ", s)))) : null,
+      mastered.length ? h("p", { class: "good-text" }, `Mastered: ${mastered.join(", ")}`) : null,
+      shaky.length ? h("p", {}, `Needs review: ${shaky.join(", ")}. A short drill will put it back on track.`) : null,
+      says.length ? h("div", {}, h("strong", { class: "small" }, "Remember:"), h("ul", { class: "lf-says" }, ...says.map((s) => h("li", {}, s)))) : null,
       h("button", { class: "primary", onclick: goHome }, "Back to LEVELS")));
   }
   return root;

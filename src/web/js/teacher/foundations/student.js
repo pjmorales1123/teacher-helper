@@ -7,12 +7,12 @@ import { flagsCard, mistakesCard, partsCard, placementText, testsCard } from "./
 const base = (id) => `/api/levels/foundations/students/${id}`;
 
 function controls(d, id, reload) {
-  const stageSel = h("select", {}, ...STAGE_NAMES.map((n, s) => h("option", { value: s, selected: s === d.stage }, `${s} ${n}`)));
+  const stageSel = h("select", {}, ...STAGE_NAMES.map((n, s) => h("option", { value: s, selected: s === d.stage }, n)));
   const setStage = h("button", { onclick: () => busy(setStage, async () => {
     const s = Number(stageSel.value);
-    if (!confirm(`Put ${d.student.name} on grammar stage ${s} ${STAGE_NAMES[s]}? Earlier stages count as passed.`)) return;
-    await put(`${base(id)}/stage`, { stage: s }); toast("Grammar stage set."); reload();
-  }) }, "Set grammar stage");
+    if (!confirm(`Put ${d.student.name} on grammar ${STAGE_NAMES[s]}? Earlier levels count as passed.`)) return;
+    await put(`${base(id)}/stage`, { stage: s }); toast("Grammar level set."); reload();
+  }) }, "Set grammar level");
   const byStage = new Map();
   for (const t of d.topics) byStage.set(t.stage, [...(byStage.get(t.stage) ?? []), t]);
   const topicSel = h("select", {}, ...[...byStage].map(([s, list]) => h("optgroup", { label: stageLabel(s) },
@@ -23,7 +23,7 @@ function controls(d, id, reload) {
     await post(`${base(id)}/assign`, { topic: t.id }); toast("Topic assigned."); reload();
   }) }, "Assign topic");
   const reset = h("button", { onclick: () => busy(reset, async () => {
-    if (!confirm(`Let ${d.student.name} retake the grammar placement? Topics they already have are kept; the placement only sets their stage again.`)) return;
+    if (!confirm(`Let ${d.student.name} retake the grammar placement? Topics they already have are kept; the placement only sets their grammar level again.`)) return;
     await post(`${base(id)}/reset-placement`); toast("They will take the grammar placement next time."); reload();
   }) }, "Retake grammar placement");
   return h("div", { class: "card no-print" }, h("h3", {}, "Your controls"),
@@ -50,14 +50,14 @@ export async function renderStudent(id, nav) {
   return h("div", {},
     h("div", { class: "toolbar no-print" }, h("button", { onclick: nav.class }, "← Class"), h("h2", {}, d.student.name),
       h("span", { class: "muted" }, d.student.section),
-      h("button", { class: "right", onclick: () => nav.readingStudent(id) }, "Reading and rank (change rank)"),
+      h("button", { class: "right", onclick: () => nav.readingStudent(id) }, "Reading level (change it)"),
       h("button", { onclick: () => print() }, "Print")),
     h("div", { class: "grid", style: "margin-bottom:14px" },
       h("div", { class: "card" }, h("div", { class: "stat" }, d.placed ? stageLabel(d.stage) : "Not placed"), h("div", {}, d.placed || !d.stage ? "grammar stage" : `grammar stage (was ${stageLabel(d.stage)})`),
         h("div", { class: "muted small" }, placementText(d)),
         d.checkpoint !== null && d.checkpoint !== undefined && h("div", { class: "small" }, `Checkpoint open for ${stageLabel(d.checkpoint)}`)),
       h("div", { class: "card" }, h("div", { class: "stat" }, `${mastered}/${d.topics.length}`), h("div", {}, "topics mastered"),
-        h("div", { class: "muted small" }, `${d.topics.filter((t) => t.mission).length} Foundation missions · ${d.topics.filter((t) => t.state === "shaky").length} shaky`)),
+        h("div", { class: "muted small" }, `${d.topics.filter((t) => t.mission).length} catch-up topics · ${d.topics.filter((t) => t.state === "shaky").length} shaky`)),
       h("div", { class: "card" }, h("div", { class: "stat" }, d.accuracy === null ? "–" : `${d.accuracy}%`), h("div", {}, "accuracy, last 30 days"),
         h("div", { class: "muted small" }, `${d.answers} answers`))),
     h("div", { class: "split" }, topicsCard(d),

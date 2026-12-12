@@ -3,7 +3,8 @@ import { h } from "../../ui.js";
 import { answerOf, gradeItem } from "./grade.js";
 import { emph, formatAnswer, itemView, sayFor } from "./items.js";
 
-const PRAISE = ["Nice!", "Correct!", "You got it!", "Sharp!", "Yes! That's it."];
+/** Item types the student builds or types; every other type answers with one tap. */
+const TYPED = new Set(["short", "order", "sort", "why"]);
 
 /** Progress dots: one per item, coloured once answered. */
 export function dotsEl(n) {
@@ -14,17 +15,18 @@ export function dotsEl(n) {
 
 /** The feedback box after a practice item. */
 export function feedbackEl(item, given, graded, mistakes) {
-  if (graded.correct) return h("div", { class: "feedback good" }, h("strong", {}, PRAISE[Math.floor(Math.random() * PRAISE.length)]), " ", emph(item.why));
+  if (graded.correct) return h("div", { class: "feedback good" }, h("strong", {}, "Correct."), " ", emph(item.why));
   const say = sayFor(mistakes, item, graded.code);
   return h("div", { class: "feedback bad" },
-    h("strong", {}, "Almost — here's the rule again."),
+    h("strong", {}, "Not quite."),
     h("p", { class: "lf-answer" }, "Right answer: ", h("strong", {}, formatAnswer(item, answerOf(item)))),
     h("p", {}, emph(item.why)),
-    say ? h("p", { class: "lf-say" }, "💡 ", say) : null);
+    say ? h("p", { class: "lf-say" }, say) : null);
 }
 
 /**
- * opts: { practice: boolean, mistakes, heading, onDone({ answers, graded, correct }) }.
+ * opts: { practice: boolean, mistakes, heading, lastLabel, onDone({ answers, graded, correct }) }.
+ * lastLabel names the button after the last item (default "See how you did"), so it says where it goes.
  * answers are [{ key, r, ms }] for the server; graded is the device's own grading (practice only).
  */
 export function runItems(items, opts) {
@@ -44,8 +46,10 @@ export function runItems(items, opts) {
     dots.set(index, "now");
     const fb = h("div");
     const last = index + 1 >= items.length;
-    const nextBtn = h("button", { class: "primary", hidden: true, onclick: advance }, last ? "See how you did" : "Next");
-    const go = h("button", { class: "primary", disabled: true, onclick: () => submit() }, opts.practice ? "Check" : last ? "Finish" : "Next");
+    const nextBtn = h("button", { class: "primary", hidden: true, onclick: advance }, last ? (opts.lastLabel ?? "See how you did") : "Next");
+    // In practice a tap on a choice or a word already checks the answer, so those items need no Check button.
+    const tapChecks = opts.practice && !TYPED.has(item.type);
+    const go = h("button", { class: "primary", disabled: true, hidden: tapChecks, onclick: () => submit() }, opts.practice ? "Check" : last ? "Finish" : "Next");
     const view = itemView(item, (r, how) => {
       response = r;
       go.disabled = r === null;

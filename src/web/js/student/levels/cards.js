@@ -1,6 +1,6 @@
-// Home-screen cards for LEVELS: hero with rank + next up, skills to master, rank path, badges.
+// Home-screen cards for LEVELS: skills to master, the reading levels, badges.
 import { h } from "../../ui.js";
-import { badgeEl, rankEl, strandEl } from "../../levels-art/index.js";
+import { strandEl } from "../../levels-art/index.js";
 
 /** Three text slots per skill; a filled slot is a passed passage, tagged when it was passed without the hint. */
 export function slots(m) {
@@ -12,23 +12,7 @@ export function slots(m) {
   });
   return h("span", { class: `slots ${m.state}` }, ...cells);
 }
-export const stateText = (m) => m.state === "mastered" ? (m.sharp ? "★ sharp" : "✓ mastered") : m.state === "shaky" ? "shaky · 1 more" : `${m.passes}/${m.need} texts`;
-
-export function heroCard(d, play) {
-  const n = d.map.nextUp;
-  const strand = n?.skill ? d.skills[n.skill]?.strand : "comprehension";
-  const open = d.map.skills.some((s) => !s.mastered);
-  const idle = open ? "Nothing new to play today. Come back tomorrow for a fresh text, or train on any story below."
-    : d.map.maxLevel ? "Legend rank, every skill mastered. Train more for sharp stars." : "Every skill mastered.";
-  return h("div", { class: "card hero" },
-    h("div", { class: "hero-rank" }, rankEl(d.level, 72),
-      h("div", {}, h("div", { class: "hero-name" }, d.levelName), h("div", { class: "hero-sub" }, `${d.xp} XP`))),
-    h("div", { class: "next-up" },
-      h("div", { class: "muted small" }, "NEXT UP"),
-      n ? h("div", { class: "row" }, strandEl(strand, 20), h("strong", {}, n.title)) : h("div", { class: "small" }, idle),
-      n && h("div", { class: "small" }, n.reason),
-      n && h("button", { class: "primary", onclick: () => play(n.questId) }, n.skill === null ? "Take the Challenge" : "Play")));
-}
+export const stateText = (m) => m.state === "mastered" ? "mastered" : m.state === "shaky" ? "shaky · 1 more" : `${m.passes}/${m.need} texts`;
 
 export function skillsCard(map, skillsMeta) {
   const done = map.skills.filter((s) => s.mastered).length;
@@ -38,16 +22,16 @@ export function skillsCard(map, skillsMeta) {
       strandEl(skillsMeta[s.skill]?.strand ?? "comprehension", 18), h("span", { class: "skill-name" }, s.label),
       slots(s), h("span", { class: "small skill-state" }, stateText(s)))),
     h("p", { class: "muted small", style: "margin:8px 0 0" },
-      done === map.skills.length ? "All skills locked in. The Challenge is open. Keep training for sharp stars."
+      done === map.skills.length ? "Every skill is mastered. The Challenge is open."
         : `Pass a skill on ${map.skills[0]?.need ?? 3} different texts, one of them without the hint, to master it. Master all ${map.skills.length} to unlock the Challenge.`));
 }
 
 export function rankPath(levels, current) {
   return h("div", { class: "lv-path" }, ...levels.map((l) => h("div", { class: `lv-node ${l.reached ? "reached" : ""} ${l.level === current ? "current" : ""}` },
-    rankEl(l.level, 40, !l.reached), h("div", { class: "small" }, l.name))));
+    h("div", {}, l.name), h("div", { class: "small muted" }, l.level === current ? "you are here" : l.reached ? "done" : ""))));
 }
 
 export function badgeGrid(badges) {
   return h("div", { class: "badge-grid" }, ...badges.map((b) => h("div", { class: `badge-tile ${b.earned ? "earned" : ""}`, title: b.hint },
-    badgeEl(b.id, 44, !b.earned), h("div", { class: "small" }, b.name))));
+    h("div", { class: "small" }, b.name), h("div", { class: "small muted" }, b.earned ? "earned" : "not yet"))));
 }

@@ -8,7 +8,7 @@ export function placementText(d) {
   const rounds = Array.isArray(p.rounds) ? p.rounds : [];
   const path = rounds.map((r) => `${STAGE_NAMES[r.stage] ?? r.stage} ${r.correct}/4`).join(" → ");
   if (!d.placed) return rounds.length ? `Placement in progress: ${path}` : "Takes the grammar placement next time they open LEVELS.";
-  if (!rounds.length) return "Stage set by hand (no placement record).";
+  if (!rounds.length) return "Grammar level set by hand (no placement record).";
   const missed = [...new Set(p.missed ?? [])].map((id) => d.topics.find((t) => t.id === id)?.title).filter(Boolean);
   return `Placement: ${path}.${missed.length ? ` Missed: ${missed.join(", ")}.` : ""}`;
 }
@@ -37,9 +37,9 @@ export function partsCard(d) {
   const ranks = new Map();
   for (const p of d.parts) ranks.set(p.rank, { ...(ranks.get(p.rank) ?? {}), [p.part]: p });
   const cell = (p) => (p ? h("span", { class: "small" }, "✓ ", HOW[p.how] ?? p.how, h("div", { class: "muted" }, p.day)) : h("span", { class: "muted small" }, "not yet"));
-  return card("Rank parts",
-    h("p", { class: "muted small", style: "padding:0 12px" }, "A rank goes up when both parts of its Challenge are done (unless you turn grammar off in Settings)."),
-    table(["Rank Challenge", "Reading", "Grammar"], [...ranks].map(([r, x]) => h("tr", {},
+  return card("Level Challenge parts",
+    h("p", { class: "muted small", style: "padding:0 12px" }, "A student moves up a level when both parts of that level's Challenge are done (unless you turn grammar off in Settings)."),
+    table(["Level Challenge", "Reading", "Grammar"], [...ranks].map(([r, x]) => h("tr", {},
       h("td", {}, STAGE_NAMES[r] ?? r), h("td", {}, cell(x.reading)), h("td", {}, cell(x.grammar)))), "No parts passed yet."));
 }
 

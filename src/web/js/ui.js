@@ -72,3 +72,17 @@ export function fmtDate(iso) {
   const d = new Date(iso.includes("T") ? iso : iso.replace(" ", "T") + "Z");
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
 }
+
+/** A spinner line with a message. */
+export function loadingEl(text = "Loading…") {
+  return h("div", { class: "loading", role: "status" }, text);
+}
+
+/**
+ * Waits for a promise; if it takes longer than a moment, calls showWaiting() first, so a slow
+ * network never leaves a screen looking frozen. Fast answers show no spinner at all.
+ */
+export async function withWaiting(promise, showWaiting, delay = 250) {
+  const t = setTimeout(showWaiting, delay);
+  try { return await promise; } finally { clearTimeout(t); }
+}

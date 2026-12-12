@@ -10,11 +10,11 @@ import { cachedHome, outbox } from "./store.js";
 
 const STATE = {
   new: () => ["○", "New"],
-  learning: (t) => ["◐", `Learning · level ${t.gateLevel} of 3`],
-  story: () => ["📖", "Back to the story"],
-  practice: (t) => ["⟳", `Practising · passes ${t.passes} of 3`],
-  mastered: () => ["★", "Mastered"],
-  shaky: () => ["⚠", "Keep it sharp"],
+  learning: (t) => ["◐", `Learning · drill ${t.gateLevel} of 3`],
+  story: () => ["◐", "Back to the story"],
+  practice: (t) => ["◑", `Practising · ${t.passes} of 3 passes`],
+  mastered: () => ["●", "Mastered"],
+  shaky: () => ["◐", "Needs review"],
 };
 const stateOf = (t) => (STATE[t.state] ?? STATE.new)(t);
 
@@ -33,8 +33,8 @@ const topicBtn = (t, fh, ctx, kind = "topic") => h("button", { class: `lf-node $
 
 /** ctx: { swap, home, levelName, offline } */
 export function grammarCard(fh, ctx) {
-  const head = h("div", { class: "row" }, h("h3", {}, "📘 Grammar path"),
-    fh.placed ? h("span", { class: "chip" }, `Stage: ${fh.stageName}`) : null,
+  const head = h("div", { class: "row" }, h("h3", {}, "Grammar topics"),
+    fh.placed ? h("span", { class: "chip" }, fh.stageName) : null,
     fh.placed ? h("span", { class: "muted small right" }, `${fh.xpToday} grammar XP today`) : null);
   const card = h("div", { class: "card lf-card" }, head, ctx.offline ? offlineBanner() : null);
   const waiting = outbox().length;
@@ -45,17 +45,17 @@ export function grammarCard(fh, ctx) {
     return card;
   }
   const p = fh.parts ?? {};
-  if (p.reading && !p.grammar) card.append(h("div", { class: "notice" }, `Reading part of the ${ctx.levelName ?? ""} Challenge passed. Pass the grammar part to rank up.`));
+  if (p.reading && !p.grammar) card.append(h("div", { class: "notice" }, `Reading part of the ${ctx.levelName ?? ""} Challenge passed. Pass the grammar part to move up a level.`));
   const n = fh.next;
   if (ctx.noNext && n && n.kind !== "done") { /* the LEVELS home shows it in its Up next card */ }
   else card.append(n && n.kind !== "done"
-    ? h("button", { class: "primary lf-big", onclick: () => openStep(n.kind, n.topic, fh, ctx) }, h("span", { class: "muted small lf-next" }, "NEXT UP"), n.label.replace(/\b1 items\b/, "1 item"))
-    : h("p", { class: "small" }, fh.written ? "All grammar here is done for now. Quick reviews will come back to keep it sharp." : "You are past the grammar lessons written so far. Quick reviews keep your skills sharp."));
+    ? h("button", { class: "primary lf-big", onclick: () => openStep(n.kind, n.topic, fh, ctx) }, h("span", { class: "muted small lf-next" }, "Next"), n.label.replace(/\b1 items\b/, "1 item"))
+    : h("p", { class: "small" }, fh.written ? "All grammar topics here are done for now. Short reviews will come back from time to time." : "You are past the grammar lessons written so far. Short reviews will come back from time to time."));
   if (fh.topics.length) card.append(h("div", { class: "lf-path" }, ...fh.topics.map((t) => topicBtn(t, fh, ctx))));
 
   const extras = h("div", { class: "lf-extras" });
-  if (fh.missions.length) extras.append(h("div", {}, h("strong", { class: "small" }, "🛠 Foundation missions"), ...fh.missions.map((t) => topicBtn(t, fh, ctx, "mission"))));
-  if (fh.shaky.length) extras.append(h("div", {}, h("strong", { class: "small" }, "⚠ Keep it sharp"), ...fh.shaky.map((t) => topicBtn(t, fh, ctx, "keep-sharp"))));
+  if (fh.missions.length) extras.append(h("div", {}, h("strong", { class: "small" }, "Catch-up topics"), ...fh.missions.map((t) => topicBtn(t, fh, ctx, "mission"))));
+  if (fh.shaky.length) extras.append(h("div", {}, h("strong", { class: "small" }, "Needs review"), ...fh.shaky.map((t) => topicBtn(t, fh, ctx, "keep-sharp"))));
   const row = h("div", { class: "row lf-actions" });
   if (fh.reviewDue) row.append(h("button", { onclick: () => openStep("review", null, fh, ctx) }, `Review: ${fh.reviewDue} due`));
   if (fh.topics.some((t) => t.state === "practice")) row.append(h("button", { onclick: () => openStep("mixed", null, fh, ctx) }, "Mixed practice"));
@@ -68,10 +68,10 @@ export function grammarCard(fh, ctx) {
 function challengeLine(fh, ctx) {
   const c = fh.challenge;
   if (!fh.written || !c) return null;
-  if (!c.open) return h("p", { class: "small muted" }, `🔒 Master ${c.topicsLeft} more topic${c.topicsLeft === 1 ? "" : "s"} to open the ${fh.stageName} Challenge.`);
-  if (c.triedToday && !fh.pinRequired) return h("p", { class: "small" }, "⚔ You tried the Challenge today. Try again tomorrow, or in class with your teacher's PIN.");
-  return h("div", { class: "row" }, h("span", { class: "small" }, `⚔ The ${fh.stageName} Challenge is open.`),
-    h("button", { class: "primary", onclick: () => openStep("challenge", null, fh, ctx) }, "Take the Challenge"));
+  if (!c.open) return h("p", { class: "small muted" }, `Master ${c.topicsLeft} more topic${c.topicsLeft === 1 ? "" : "s"} to open the ${fh.stageName} Challenge.`);
+  if (c.triedToday && !fh.pinRequired) return h("p", { class: "small" }, "You tried the Challenge today. Try again tomorrow, or in class with your teacher's PIN.");
+  return h("div", { class: "row" }, h("span", { class: "small" }, `The ${fh.stageName} Challenge is open.`),
+    h("button", { class: "primary", onclick: () => openStep("challenge", null, fh, ctx) }, "Start the Challenge"));
 }
 
 /** LEVELS when the server cannot be reached: the cached grammar path so the current topic can go on. */

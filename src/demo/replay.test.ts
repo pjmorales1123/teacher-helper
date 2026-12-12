@@ -40,10 +40,11 @@ function browser() {
         body: body === undefined ? undefined : JSON.stringify(body),
       });
       let res = await send();
-      if (res.status === 409) {
-        const r = await fetch(`${base}/api/demo/replay`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ browser: id, entries: journal }) });
-        assert.equal(r.status, 200);
-        res = await send();
+      if (res.headers.get("x-demo-replay") === "needed") {
+        assert.equal(res.status, 202);
+        await res.json();
+        res = await fetch(`${base}/api/demo/replay`, { method: "POST", headers: { "content-type": "application/json", cookie },
+          body: JSON.stringify({ browser: id, entries: journal, then: { method, path, body } }) });
       }
       const set = res.headers.get("set-cookie");
       if (set) cookie = set.split(";")[0]!;

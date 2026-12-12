@@ -8,16 +8,16 @@ export interface BadgeDef {
 }
 
 export const BADGES: BadgeDef[] = [
-  { id: "first-quest", name: "First Clear", hint: "Finish your first quest." },
-  { id: "perfect-quest", name: "Perfect!", hint: "Get every item right in a quest." },
-  { id: "streak-3", name: "Three-Peat", hint: "Play three days in a row." },
-  { id: "streak-7", name: "Week Warrior", hint: "Play seven days in a row." },
-  { id: "reviewer-10", name: "Word Collector", hint: "Finish ten word reviews." },
-  { id: "word-keeper", name: "Word Keeper", hint: "Master ten words (box 5)." },
-  { id: "flawless-challenge", name: "Flawless", hint: "Score 100% on a Challenge." },
-  { id: "rush-clear", name: "Rush Rookie", hint: "Clear a Grammar Rush tier (8 of 10 with hearts left)." },
-  { id: "rush-flawless", name: "Perfect Rush", hint: "A Grammar Rush run with 10 of 10 and all hearts." },
-  ...LEVELS.slice(1).map((l) => ({ id: `level-${l.level}`, name: `${l.name} Rank`, hint: `Reach ${l.name} rank.` })),
+  { id: "first-quest", name: "First story", hint: "Finish your first story." },
+  { id: "perfect-quest", name: "All correct", hint: "Get every question right in a story." },
+  { id: "streak-3", name: "3 days in a row", hint: "Play three days in a row." },
+  { id: "streak-7", name: "7 days in a row", hint: "Play seven days in a row." },
+  { id: "reviewer-10", name: "10 word reviews", hint: "Finish ten word reviews." },
+  { id: "word-keeper", name: "10 words learned", hint: "Master ten words (box 5)." },
+  { id: "flawless-challenge", name: "100% on a Challenge", hint: "Score 100% on a Challenge." },
+  { id: "rush-clear", name: "Rush set cleared", hint: "Clear a Grammar Rush set (8 of 10 with hearts left)." },
+  { id: "rush-flawless", name: "Rush 10 of 10", hint: "A Grammar Rush run with 10 of 10 and all hearts." },
+  ...LEVELS.slice(1).map((l) => ({ id: `level-${l.level}`, name: `Reached ${l.name}`, hint: `Reach ${l.name}.` })),
 ];
 
 export interface BadgeContext {

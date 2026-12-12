@@ -14,13 +14,8 @@ function installButton() {
   button = document.createElement("button");
   button.type = "button";
   button.textContent = "Install app";
+  button.className = "install-app";
   button.setAttribute("aria-label", "Install this app on your device");
-  Object.assign(button.style, {
-    position: "fixed", right: "14px", bottom: "14px", zIndex: "20", padding: "8px 14px",
-    borderRadius: "999px", border: "1px solid var(--line, #dfe3e8)", background: "var(--card, #fff)",
-    color: "var(--accent, #1f6feb)", font: "inherit", fontSize: ".9rem", fontWeight: "600",
-    boxShadow: "0 2px 8px rgba(0,0,0,.12)", cursor: "pointer",
-  });
   button.addEventListener("click", async () => {
     if (!deferred) return;
     button.hidden = true;
@@ -28,7 +23,9 @@ function installButton() {
     await deferred.userChoice.catch(() => null);
     deferred = null;
   });
-  document.body.append(button);
+  // A page can keep a place for it in its own layout (the sign-in page does), so it covers nothing.
+  const slot = document.querySelector("[data-install-slot]");
+  if (slot) { button.classList.add("in-flow"); slot.append(button); } else document.body.append(button);
   return button;
 }
 

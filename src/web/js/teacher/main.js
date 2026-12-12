@@ -57,12 +57,12 @@ picker.addEventListener("change", () => { setSection(picker.value); show(active)
 
 document.getElementById("logo").replaceWith(logoEl(36));
 await requireRole("teacher");
-const health = await get("/api/health").catch(() => ({}));
+// These two do not depend on each other, so ask for both at once (each request can take a moment on a hosted demo).
+const [health] = await Promise.all([get("/api/health").catch(() => ({})), refreshSections()]);
 document.getElementById("ai-backend").textContent = health.demo ? "Demo class" : `AI: ${health.aiBackend ?? "?"} CLI`;
 if (health.passwordIsDefault) {
   document.getElementById("notice").append(
     h("div", { class: "notice" }, "TEACHER_PASSWORD is not set in .env. Set one before students connect."),
   );
 }
-await refreshSections();
 show(views[location.hash.slice(1)] ? location.hash.slice(1) : "overview");

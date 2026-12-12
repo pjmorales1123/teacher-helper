@@ -40,16 +40,16 @@ export function grammarHome(db: Db, bank: FBank, sid: string) {
 function nextStep(placed: boolean, reviewDue: number, checkpoint: number | null, shaky: { id: string; title: string }[], missions: { id: string; title: string }[],
   topics: { id: string; title: string; state: string }[], practising: boolean, challengeOpen: boolean): NextStep {
   if (!placed) return { kind: "placement", label: "Find your grammar starting point" };
-  if (reviewDue) return { kind: "review", label: `Quick review: ${Math.min(reviewDue, 5)} ${Math.min(reviewDue, 5) === 1 ? "item" : "items"}` };
+  if (reviewDue) return { kind: "review", label: `Review: ${Math.min(reviewDue, 5)} ${Math.min(reviewDue, 5) === 1 ? "item" : "items"}` };
   if (checkpoint !== null) return { kind: "checkpoint", label: `${stageName(checkpoint)} Checkpoint` };
-  if (shaky[0]) return { kind: "keep-sharp", topic: shaky[0].id, label: `Keep it sharp: ${shaky[0].title}` };
-  if (missions[0]) return { kind: "mission", topic: missions[0].id, label: `Foundation mission: ${missions[0].title}` };
+  if (shaky[0]) return { kind: "keep-sharp", topic: shaky[0].id, label: `Review: ${shaky[0].title}` };
+  if (missions[0]) return { kind: "mission", topic: missions[0].id, label: `Catch-up topic: ${missions[0].title}` };
   const doing = topics.find((t) => ["learning", "story"].includes(t.state));
   if (doing) return { kind: "topic", topic: doing.id, label: doing.title };
   if (practising) return { kind: "mixed", label: "Mixed practice" };
   const fresh = topics.find((t) => t.state === "new");
   if (fresh) return { kind: "topic", topic: fresh.id, label: fresh.title };
-  if (challengeOpen) return { kind: "challenge", label: "Stage Challenge" };
+  if (challengeOpen) return { kind: "challenge", label: "Grammar Challenge" };
   return { kind: "done", label: "All grammar here is done for now" };
 }
 
