@@ -1,5 +1,6 @@
 // Result screen after a quest or challenge.
 import { h } from "../../ui.js";
+import { awardEl, celebrate } from "../../levels-art/medals.js";
 import { slots, stateText } from "./cards.js";
 import { starsEl } from "./items.js";
 
@@ -20,6 +21,8 @@ export function renderResult(q, r, goHome, replay, playOther) {
   const pct = Math.round((100 * r.score) / r.total);
   const headline = r.leveledUp ? `You moved up to ${r.levelName}.`
     : r.passed ? (q.kind === "challenge" ? "Challenge passed." : "Story passed.") : "Not passed yet. You can try it again.";
+  const big = r.leveledUp || (q.kind === "challenge" && r.passed) ? awardEl({ kind: "trophy" }, 52) : null;
+  if (big) celebrate(big);
   const reviewRows = q.items.map((item, i) => {
     const rv = r.review[i];
     return h("div", { class: `review-row ${rv.correct ? "good" : "bad"}` },
@@ -28,8 +31,8 @@ export function renderResult(q, r, goHome, replay, playOther) {
   });
   return h("div", {},
     h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, q.title)),
-    h("div", { class: `card result ${r.passed ? "passed" : "failed"}` },
-      h("h2", {}, headline),
+    h("div", { class: `card result ${r.passed ? "passed" : "failed"}${big ? " with-award" : ""}` },
+      big, h("h2", {}, headline),
       h("div", { class: "row" },
         h("span", { class: "stat" }, `${r.score} / ${r.total}`), h("span", { class: "muted" }, `${pct}%`),
         q.kind === "quest" && starsEl(r.stars), h("span", { class: "xp-chip" }, `+${r.xp} XP`)),
@@ -42,7 +45,6 @@ export function renderResult(q, r, goHome, replay, playOther) {
         slots(evidenceView(e)), h("span", { class: "small skill-state" }, e.justMastered ? "mastered" : stateText(evidenceView(e)))))) : null,
       failedFocus(q, r) ? h("div", { class: "card tip reteach" }, h("div", { class: "muted small" }, "Read the strategy again"),
         h("strong", {}, q.tip.title), h("p", { class: "tip-text" }, q.tip.text)) : null,
-      r.newBadges.length ? h("div", { class: "row new-badges" }, ...r.newBadges.map((b) => h("span", { class: "chip" }, `New badge: ${BADGE_NAMES[b] ?? b}`))) : null,
       q.kind === "challenge" && !r.passed && h("p", { class: "small" }, "You need 80% to move up a level. Practise the skills below, then try the Challenge again."),
       r.practice.length ? h("div", { class: "practice" }, ...r.practice.map((p) => h("div", { class: "row small", style: "margin-top:6px" },
         h("span", {}, `${skillLabel(p.skill)} (${p.accuracy}%): try a different story → `),

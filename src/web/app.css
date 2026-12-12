@@ -401,3 +401,25 @@ body.student #view { max-width: 920px; }
 
 /* Nothing on a phone should scroll sideways (animations and confetti included). */
 html, body { overflow-x: clip; }
+
+/* Medals and the short milestone burst */
+.medal-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 12px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: var(--muted); text-align: left; cursor: pointer; box-shadow: none; }
+.medal-row:hover { background: none; color: var(--text); }
+.medal-icons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; }
+.medal-icons .art, .award { display: inline-flex; line-height: 0; }
+.medal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.medal-item { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.medal-item.earned { border-color: #d7e0ee; }
+.medal-item:not(.earned) .medal-name { color: var(--muted); }
+.medal-name { font-weight: 600; }
+.new-medal { display: flex; align-items: center; gap: 14px; }
+.new-medal strong { display: block; margin-top: 2px; }
+.with-award > .award:first-child { display: flex; justify-content: center; margin: 2px 0 8px; }
+.burst { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+.burst i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; opacity: 0; animation: burst .95s cubic-bezier(.15, .7, .3, 1) forwards; }
+@keyframes burst { 0% { transform: translate(0, 0) scale(.5); opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.pop { animation: award-pop .55s ease-out; }
+@keyframes award-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .burst { display: none; } .pop { animation: none; } }
+.with-award > h2, .lf-win.with-award > p { text-align: center; }
+.lf-win.with-award > .row { justify-content: center; }

@@ -1,6 +1,7 @@
 // Grammar Rush: home card (sets + play) and the end-of-run screen.
 import { get } from "../../api.js";
 import { h } from "../../ui.js";
+import { awardEl, celebrate } from "../../levels-art/medals.js";
 import { playRush } from "./grammar-play.js";
 
 export async function rushCard(swap, home) {
@@ -20,16 +21,17 @@ export async function rushCard(swap, home) {
 }
 
 export function rushEnd(r, swap, home, play) {
+  const big = r.cleared && r.firstClear ? awardEl({ tier: "bronze", glyph: "bolt" }, 48) : null;
+  if (big) celebrate(big);
   const headline = r.hearts <= 0 ? "No hearts left. You can try this set again." : r.cleared ? `${r.score} of ${r.total} correct. Set cleared.` : `${r.score} of ${r.total} correct. Score 8 to clear the set.`;
   return h("div", {},
     h("div", { class: "toolbar" }, h("button", { onclick: home }, "← Back"), h("h2", {}, "Grammar Rush")),
-    h("div", { class: `card result ${r.cleared ? "passed" : "failed"}` },
-      h("h2", {}, headline),
+    h("div", { class: `card result ${r.cleared ? "passed" : "failed"}${big ? " with-award" : ""}` },
+      big, h("h2", {}, headline),
       h("div", { class: "row" }, h("span", { class: "stat" }, `${r.score} / ${r.total}`),
         h("span", { class: "hearts" }, "♥".repeat(r.hearts) + "♡".repeat(Math.max(0, 3 - r.hearts))),
         h("span", { class: "xp-chip" }, `+${r.xp} XP`), r.newBest ? h("span", { class: "badge checked" }, "new best") : null),
       h("p", { class: "small muted" }, [r.firstClear && "First clear: +30 XP. ", r.capped && `Daily rush XP cap reached (${r.rawXp} earned, ${r.xp} counted). `, r.unlockedNext && "The next set is open."].filter(Boolean).join("")),
-      r.newBadges.length ? h("div", { class: "row new-badges" }, ...r.newBadges.map((b) => h("span", { class: "chip" }, `New badge: ${b === "rush-clear" ? "Rush set cleared" : "Rush 10 of 10"}`))) : null,
       h("div", { class: "topic-bars" }, ...r.byTopic.map((t) => h("div", { class: "small row" }, h("span", { class: "topic-name" }, t.label), h("span", { class: `heat ${t.accuracy < 60 ? "h0" : t.accuracy < 80 ? "h1" : "h2"}` }, `${t.correct}/${t.total}`)))),
       h("div", { class: "row", style: "margin-top:12px" },
         h("button", { class: "primary", onclick: () => play(r.unlockedNext ? r.tier + 1 : r.tier) }, r.unlockedNext ? "Play the next set" : "Play again"),

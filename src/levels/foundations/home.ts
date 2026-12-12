@@ -29,11 +29,17 @@ export function grammarHome(db: Db, bank: FBank, sid: string) {
   const challenge = challengeStatus(db, bank, sid);
   const parts = partsFor(db, bank, sid, p.level);
   const practising = [...rows.values()].some((r) => r.state === "practice");
+  // Counted from the student's own practice events, so topics credited by placement earn nothing here.
+  const ev = db.prepare(`SELECT
+      (SELECT COUNT(*) FROM lf_events WHERE student_id = ? AND json_extract(result, '$.kind') = 'gate' AND json_extract(result, '$.passed') = 1) AS drills,
+      (SELECT COUNT(DISTINCT m.value) FROM lf_events e, json_each(e.result, '$.mastered') m WHERE e.student_id = ?) AS topics,
+      (SELECT COUNT(*) FROM lf_tests WHERE student_id = ? AND kind = 'challenge' AND passed = 1) AS levels`).get(sid, sid, sid) as { drills: number; topics: number; levels: number };
+  const wins = { drills: ev.drills, topics: ev.topics, levels: ev.levels };
   const next = nextStep(st.placed === 1, reviewDue, st.checkpoint, shaky, missions, stageTopics, practising, challenge.open);
   return {
     placed: st.placed === 1, stage: st.stage, stageName: stageName(st.stage), written: stageTopics.length > 0,
     topics: stageTopics, missions, shaky, reviewDue: Math.min(reviewDue, 5), checkpoint: st.checkpoint === null ? null : { stage: st.checkpoint, stageName: stageName(st.checkpoint) },
-    challenge, pinRequired: classPin(db) !== "", parts, next, xpToday: st.xp_day === today ? st.xp_today : 0,
+    challenge, pinRequired: classPin(db) !== "", parts, next, xpToday: st.xp_day === today ? st.xp_today : 0, wins,
   };
 }
 

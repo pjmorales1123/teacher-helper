@@ -64,9 +64,9 @@ export async function playTopic(id, goHome, mode) {
 
   function afterPass(level, before) {
     if (row.state === "mastered" && before === "shaky") return show(winCard("Review passed", `${t.title} is back on track. It will come back in a later review.`, [homeBtn("Back to LEVELS")]));
-    if (row.state === "mastered" && before !== "mastered") return show(winCard("Topic mastered", `${t.title} is done. It will come back from time to time in short reviews.`, [homeBtn("Back to LEVELS")]));
-    if (row.state === "story") return show(winCard("Drill 3 passed", "Next, go back to the story and use the rule there.", [btn("Back to the story", story)]));
-    if (row.gateLevel === level + 1) return show(winCard(`Drill ${level} passed`, `Next is drill ${level + 1}. The questions are a little harder.`, [btn(`Start drill ${level + 1}`, () => gates(level + 1, 0, 0))]));
+    if (row.state === "mastered" && before !== "mastered") return show(winCard("Topic mastered", `${t.title} is done. It will come back from time to time in short reviews.`, [homeBtn("Back to LEVELS")], { tier: "silver", glyph: "book" }));
+    if (row.state === "story") return show(winCard("Drill 3 passed", "Next, go back to the story and use the rule there.", [btn("Back to the story", story)], { tier: "bronze", glyph: "check" }));
+    if (row.gateLevel === level + 1) return show(winCard(`Drill ${level} passed`, `Next is drill ${level + 1}. The questions are a little harder.`, [btn(`Start drill ${level + 1}`, () => gates(level + 1, 0, 0))], { tier: "bronze", glyph: "check" }));
     show(winCard("Practice done", `Drill ${level} done. You had already passed it, so your place stays the same.`, [homeBtn()]));
   }
 

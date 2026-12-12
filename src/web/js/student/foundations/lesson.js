@@ -1,5 +1,6 @@
 // Screens used inside a grammar topic: the hook story, "Learn it", the "Not yet" screen and the pass screen.
 import { h } from "../../ui.js";
+import { awardEl, celebrate } from "../../levels-art/medals.js";
 import { emph } from "./bits.js";
 
 export const STAGE_NAMES = ["Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7"];
@@ -41,8 +42,10 @@ export function almostCard(codes, sayOf, text, button, onNext) {
 }
 
 /** The screen after a pass: what happened and what to do next. */
-export function winCard(headline, text, buttons) {
-  return h("div", { class: "card result passed lf-win" }, h("h2", {}, headline), text ? h("p", {}, text) : null,
+export function winCard(headline, text, buttons, award = null) {
+  const icon = award ? awardEl(award, 48) : null;
+  if (icon) celebrate(icon);
+  return h("div", { class: `card result passed lf-win${icon ? " with-award" : ""}` }, icon, h("h2", {}, headline), text ? h("p", {}, text) : null,
     h("div", { class: "row", style: "margin-top:10px" }, ...buttons));
 }
 

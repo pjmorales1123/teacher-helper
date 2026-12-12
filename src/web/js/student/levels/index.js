@@ -2,7 +2,8 @@
 import { get } from "../../api.js";
 import { append, h, loadingEl, withWaiting } from "../../ui.js";
 import { strandEl } from "../../levels-art/index.js";
-import { badgeGrid, rankPath, skillsCard } from "./cards.js";
+import { rankPath, skillsCard } from "./cards.js";
+import { earnedMedals, medalList, medalRow, newMedalCard, newMedals } from "./medals.js";
 import { rushCard } from "./grammar.js";
 import { starsEl } from "./items.js";
 import { renderPlacement } from "./placement.js";
@@ -76,6 +77,8 @@ async function renderHome(swap, home) {
   const goalPct = Math.min(100, Math.round((100 * d.todayXp) / d.dailyGoal));
 
   const gStage = grammar?.data?.placed ? grammar.data.stageName : null;
+  const earned = earnedMedals(d, grammar?.data);
+  const fresh = newMedals(d.me, earned);
   const top = h("div", { class: "lv-top" },
     h("div", { class: "lv-levels" },
       h("div", {}, h("div", { class: "lv-label" }, "Reading"), h("div", { class: "lv-level" }, d.levelName)),
@@ -84,7 +87,8 @@ async function renderHome(swap, home) {
       h("div", { class: "lv-goal" }, goalPct >= 100 ? `Today's goal done: ${d.todayXp} XP` : `Today: ${d.todayXp} of ${d.dailyGoal} XP`),
       h("div", { class: "bar", title: "Today's goal" }, h("div", { class: "fill", style: `width:${goalPct}%` })),
       h("div", { class: "lv-stats muted small" },
-        `${d.xp} XP in all · ${d.streak} ${d.streak === 1 ? "day" : "days"} in a row · ${d.wordCount} words`)));
+        `${d.xp} XP in all · ${d.streak} ${d.streak === 1 ? "day" : "days"} in a row · ${d.wordCount} words`)),
+    medalRow(earned, () => { open("trophies"); seg.scrollIntoView({ block: "start", behavior: "smooth" }); }));
 
   const questCard = (q) => h("div", { class: `card quest ${q.passed ? "done" : ""}` },
     h("div", { class: "row" }, h("span", { class: "quest-title" }, q.title), h("span", { class: "right" }, starsEl(q.stars))),
@@ -115,7 +119,7 @@ async function renderHome(swap, home) {
     trophies: async () => [
       h("div", { class: "card" }, h("h3", {}, "Reading levels"), rankPath(d.levels, d.level)),
       board,
-      h("div", { class: "card" }, h("h3", {}, "Badges"), badgeGrid(d.badges))],
+      h("div", { class: "card" }, h("h3", {}, "Medals"), medalList(earned))],
   };
   const body = h("div");
   const seg = h("div", { class: "lv-seg", role: "tablist" });
@@ -130,7 +134,7 @@ async function renderHome(swap, home) {
     }
   };
   for (const [name, label] of SEGMENTS) seg.append(h("button", { "data-seg": name, role: "tab", onclick: () => open(name) }, label));
-  append(root, top, upNextCard(nextSteps(d, grammar, play, swap, home, gctx)), seg, body);
+  append(root, top, fresh.length ? newMedalCard(fresh) : null, upNextCard(nextSteps(d, grammar, play, swap, home, gctx)), seg, body);
   const saved = sessionStorage.getItem(SEG_KEY);
   await open(sections[saved] ? saved : grammar ? "grammar" : "stories");
   return root;

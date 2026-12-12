@@ -1,6 +1,7 @@
 // Checkpoint and stage Challenge: online only, picked and graded on the server, no feedback until the end.
 import { post } from "../../api.js";
 import { h } from "../../ui.js";
+import { awardEl, celebrate } from "../../levels-art/medals.js";
 import { formatAnswer } from "./items.js";
 import { stageLabel } from "./lesson.js";
 import { runItems } from "./runner.js";
@@ -59,9 +60,11 @@ function headline(t, r) {
 
 function testResult(t, r, goHome) {
   const [title, text] = headline(t, r);
+  const big = r.kind === "challenge" && r.passed ? awardEl({ kind: "trophy" }, 52) : null;
+  if (big) celebrate(big);
   const itemOf = (key) => t.items.find((i) => i.key === key) ?? { type: "mc" };
   return [
-    h("div", { class: `card result ${r.passed ? "passed" : ""}` }, h("h2", {}, title), h("p", {}, text),
+    h("div", { class: `card result ${r.passed ? "passed" : ""}${big ? " with-award" : ""}` }, big, h("h2", {}, title), h("p", {}, text),
       h("div", { class: "row" }, h("span", { class: "stat" }, `${r.score} / ${r.total}`), h("span", { class: "muted" }, `pass mark ${t.passMark}`),
         r.xp ? h("span", { class: "xp-chip" }, `+${r.xp} XP`) : null),
       r.missions?.length ? h("div", { class: "lf-missions" }, h("strong", {}, "Catch-up topics:"), h("ul", {}, ...r.missions.map((m) => h("li", {}, m)))) : null,

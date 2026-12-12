@@ -39,7 +39,7 @@ export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks, f
     const board = showBoard ? weeklyLeaderboard(db, student!.section, today) : [];
     const streak = currentStreak(p, today);
     res.json({
-      placed: Boolean(p.placed), level: p.level, levelName: levelMeta(p.level).name, xp: p.xp,
+      me: studentId, placed: Boolean(p.placed), level: p.level, levelName: levelMeta(p.level).name, xp: p.xp,
       streak, streakAtRisk: streak > 0 && p.last_active !== today,
       todayXp: xpOnDay(db, studentId, today), dailyGoal: DAILY_GOAL,
       leaderboard: board.slice(0, 10).map((r) => ({ ...r, me: r.id === studentId })),
