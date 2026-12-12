@@ -2,6 +2,7 @@
 import type { Db } from "../../db/connection.ts";
 import { addDays, todayLocal } from "../dates.ts";
 import { getProgress } from "../repo.ts";
+import { LEVEL_TITLES } from "../meta.ts";
 import type { FBank } from "./bank.ts";
 import { GLOBAL_MISTAKES, stageName } from "./meta.ts";
 import { partsFor } from "./rank.ts";
@@ -37,8 +38,8 @@ export function grammarHome(db: Db, bank: FBank, sid: string) {
   const wins = { drills: ev.drills, topics: ev.topics, levels: ev.levels };
   const next = nextStep(st.placed === 1, reviewDue, st.checkpoint, shaky, missions, stageTopics, practising, challenge.open);
   return {
-    placed: st.placed === 1, stage: st.stage, stageName: stageName(st.stage), written: stageTopics.length > 0,
-    topics: stageTopics, missions, shaky, reviewDue: Math.min(reviewDue, 5), checkpoint: st.checkpoint === null ? null : { stage: st.checkpoint, stageName: stageName(st.checkpoint) },
+    placed: st.placed === 1, stage: st.stage, stageName: stageName(st.stage), stageTitle: LEVEL_TITLES[st.stage] ?? stageName(st.stage), written: stageTopics.length > 0,
+    topics: stageTopics, missions, shaky, reviewDue: Math.min(reviewDue, 5), checkpoint: st.checkpoint === null ? null : { stage: st.checkpoint, stageName: stageName(st.checkpoint), stageTitle: LEVEL_TITLES[st.checkpoint] ?? stageName(st.checkpoint) },
     challenge, pinRequired: classPin(db) !== "", parts, next, xpToday: st.xp_day === today ? st.xp_today : 0, wins,
   };
 }
@@ -47,7 +48,7 @@ function nextStep(placed: boolean, reviewDue: number, checkpoint: number | null,
   topics: { id: string; title: string; state: string }[], practising: boolean, challengeOpen: boolean): NextStep {
   if (!placed) return { kind: "placement", label: "Find your grammar starting point" };
   if (reviewDue) return { kind: "review", label: `Review: ${Math.min(reviewDue, 5)} ${Math.min(reviewDue, 5) === 1 ? "item" : "items"}` };
-  if (checkpoint !== null) return { kind: "checkpoint", label: `${stageName(checkpoint)} Checkpoint` };
+  if (checkpoint !== null) return { kind: "checkpoint", label: `Check-up: ${LEVEL_TITLES[checkpoint] ?? stageName(checkpoint)}` };
   if (shaky[0]) return { kind: "keep-sharp", topic: shaky[0].id, label: `Review: ${shaky[0].title}` };
   if (missions[0]) return { kind: "mission", topic: missions[0].id, label: `Catch-up topic: ${missions[0].title}` };
   const doing = topics.find((t) => ["learning", "story"].includes(t.state));

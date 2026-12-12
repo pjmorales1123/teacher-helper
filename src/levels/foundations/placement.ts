@@ -2,6 +2,7 @@
 import type { Db } from "../../db/connection.ts";
 import { addDays, todayLocal } from "../dates.ts";
 import { MAX_LEVEL, levelMeta } from "../meta.ts";
+import { mainLevelOf } from "./rank.ts";
 import { countAttempts, getProgress, updateProgress } from "../repo.ts";
 import type { FBank } from "./bank.ts";
 import { stageName } from "./meta.ts";
@@ -79,7 +80,7 @@ export function finishPlacement(db: Db, bank: FBank, sid: string, stage: number,
   }
   for (let r = 1; r < Math.min(stage, MAX_LEVEL + 1); r++) addPart(db, sid, r, "grammar", "placement", today);
   const level = getProgress(db, sid).level;
-  return { stage, stageName: stageName(stage), rank: level, rankName: levelMeta(level).name, missions };
+  return { stage, stageName: stageName(stage), rank: level, rankName: levelMeta(level).name, main: mainLevelOf(db, sid), missions };
 }
 
 export function resetGrammarPlacement(db: Db, sid: string): void {

@@ -33,9 +33,8 @@ const topicBtn = (t, fh, ctx, kind = "topic") => h("button", { class: `lf-node $
 
 /** ctx: { swap, home, levelName, offline } */
 export function grammarCard(fh, ctx) {
-  const head = h("div", { class: "row" }, h("h3", {}, "Grammar topics"),
-    fh.placed ? h("span", { class: "chip" }, fh.stageName) : null,
-    fh.placed ? h("span", { class: "muted small right" }, `${fh.xpToday} grammar XP today`) : null);
+  const head = h("div", {}, h("h3", {}, fh.placed ? fh.stageTitle ?? "Grammar topics" : "Grammar topics"),
+    fh.placed && fh.topics.length ? h("p", { class: "muted small", style: "margin:2px 0 0" }, `${fh.topics.filter((t) => t.state === "mastered").length} of ${fh.topics.length} done. Pass 4 of 5 in each drill to move on.`) : null);
   const card = h("div", { class: "card lf-card" }, head, ctx.offline ? offlineBanner() : null);
   const waiting = outbox().length;
   if (waiting && !ctx.offline) card.append(h("p", { class: "muted small" }, `${waiting} saved answer set${waiting > 1 ? "s" : ""} waiting to sync.`));
@@ -45,7 +44,7 @@ export function grammarCard(fh, ctx) {
     return card;
   }
   const p = fh.parts ?? {};
-  if (p.reading && !p.grammar) card.append(h("div", { class: "notice" }, `Reading part of the ${ctx.levelName ?? ""} Challenge passed. Pass the grammar part to move up a level.`));
+  if (p.reading && !p.grammar) card.append(h("div", { class: "notice" }, "Reading Challenge passed. Pass the grammar Challenge too, and you move up a level."));
   const n = fh.next;
   if (ctx.noNext && n && n.kind !== "done") { /* the LEVELS home shows it in its Up next card */ }
   else card.append(n && n.kind !== "done"
@@ -59,7 +58,7 @@ export function grammarCard(fh, ctx) {
   const row = h("div", { class: "row lf-actions" });
   if (fh.reviewDue) row.append(h("button", { onclick: () => openStep("review", null, fh, ctx) }, `Review: ${fh.reviewDue} due`));
   if (fh.topics.some((t) => t.state === "practice")) row.append(h("button", { onclick: () => openStep("mixed", null, fh, ctx) }, "Mixed practice"));
-  if (fh.checkpoint) row.append(h("button", { class: "lf-check", onclick: () => openStep("checkpoint", null, fh, ctx) }, `${fh.checkpoint.stageName} Checkpoint`));
+  if (fh.checkpoint) row.append(h("button", { class: "lf-check", onclick: () => openStep("checkpoint", null, fh, ctx) }, `Check-up: ${fh.checkpoint.stageTitle ?? fh.checkpoint.stageName}`));
   extras.append(row, challengeLine(fh, ctx));
   card.append(extras);
   return card;
@@ -68,9 +67,9 @@ export function grammarCard(fh, ctx) {
 function challengeLine(fh, ctx) {
   const c = fh.challenge;
   if (!fh.written || !c) return null;
-  if (!c.open) return h("p", { class: "small muted" }, `Master ${c.topicsLeft} more topic${c.topicsLeft === 1 ? "" : "s"} to open the ${fh.stageName} Challenge.`);
+  if (!c.open) return h("p", { class: "small muted" }, `Finish ${c.topicsLeft} more topic${c.topicsLeft === 1 ? "" : "s"} to open the grammar Challenge.`);
   if (c.triedToday && !fh.pinRequired) return h("p", { class: "small" }, "You tried the Challenge today. Try again tomorrow, or in class with your teacher's PIN.");
-  return h("div", { class: "row" }, h("span", { class: "small" }, `The ${fh.stageName} Challenge is open.`),
+  return h("div", { class: "row" }, h("span", { class: "small" }, "The grammar Challenge is open."),
     h("button", { class: "primary", onclick: () => openStep("challenge", null, fh, ctx) }, "Start the Challenge"));
 }
 

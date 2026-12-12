@@ -1,6 +1,6 @@
 {
   "tier": 2,
-  "name": "Elite",
+  "name": "Set 2",
   "items": [
     { "id": "g2-001", "topic": "sva", "sentence": "Everyone in our section ___ a group chat for homework.", "choices": ["have", "are", "has", "having"], "answer": 2,
       "why": "Everyone is singular, so use 'has'." },

@@ -46,7 +46,7 @@ export function nextUp(quests: readonly Quest[], challenge: Quest | undefined, m
   }
   if (open.length) return null;
   if (challenge && !bests.get(challenge.id)?.passed) {
-    return { questId: challenge.id, title: challenge.title, skill: null, reason: "Every skill mastered. Take the Challenge to rank up." };
+    return { questId: challenge.id, title: challenge.title, skill: null, reason: "Every skill mastered. Take the Challenge to move up a level." };
   }
   return null;
 }

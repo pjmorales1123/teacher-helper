@@ -11,7 +11,7 @@ const GROUPS = [
   ["drill", 1, "Drill level 1: spot it", "5 items a set, 4 right to pass."],
   ["drill", 2, "Drill level 2: choose it", "5 items a set, 4 right to pass."],
   ["drill", 3, "Drill level 3: fix or make it", "5 items a set, 4 right to pass."],
-  ["challenge", null, "Challenge items", "Only used in the level Challenge and Checkpoints, never in practice."],
+  ["challenge", null, "Challenge items", "Only used in the level Challenge and check-ups, never in practice."],
 ];
 
 function itemGroups(t) {

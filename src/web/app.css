@@ -423,3 +423,35 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .burst { display: none; } .pop { animation: none; } }
 .with-award > h2, .lf-win.with-award > p { text-align: center; }
 .lf-win.with-award > .row { justify-content: center; }
+
+/* LEVELS home: one level, one next step, a short list of places */
+.lv-main { padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.lv-main-name { font-size: 1.6rem; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+.lv-main-title { color: var(--text); margin: 2px 0 10px; }
+.lv-main .bar { height: 6px; margin: 0 0 6px; }
+.lv-main-next { margin: 0; }
+.lf-place-result .lv-main-name { margin: 2px 0 0; }
+.new-medal.quiet { gap: 10px; margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+.more-list { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.more-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 14px 16px; border: 0; border-radius: 0; background: none; color: var(--text); min-height: 52px; }
+.more-row + .more-row { border-top: 1px solid var(--line); }
+.more-row:hover { background: var(--accent-soft); }
+.more-label { font-weight: 600; flex: 1 1 auto; }
+.more-go { color: var(--muted); font-size: 1.3rem; line-height: 1; }
+.lv-ladder { list-style: none; margin: 0; padding: 0; }
+.lv-ladder li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.lv-ladder li:first-child { border-top: 0; }
+.lv-ladder li.done { color: var(--text); }
+.lv-ladder li.current { color: var(--text); font-weight: 600; }
+.lv-ladder li.current .lv-ladder-n { color: var(--accent); }
+.lv-ladder-n { min-width: 64px; font-weight: 600; }
+.story-row .more-label { display: flex; flex-direction: column; font-weight: 600; }
+.story-sub { font-weight: 400; margin-top: 2px; }
+.story-row.done .more-label { color: var(--muted); }
+details.fold { padding: 0; } details.fold > summary { padding: 14px 16px; cursor: pointer; font-weight: 600; }
+details.fold > .card { border: 0; box-shadow: none; margin: 0; padding-top: 0; }
+.medal-more { margin-top: 10px; } .medal-more summary { cursor: pointer; color: var(--muted); padding: 4px 0; }
+.medal-more .medal-list { margin-top: 8px; }
+.help-bits { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+details.ftopic-group > summary { cursor: pointer; padding: 2px 0; }
+details.fold-inline > summary { cursor: pointer; padding: 8px 12px; }

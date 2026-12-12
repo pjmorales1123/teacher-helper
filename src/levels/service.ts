@@ -14,7 +14,8 @@ import { masteryFor } from "./view.ts";
 import { addWords, applyReview, countMastered } from "./words.ts";
 import { logXp } from "./xp-log.ts";
 import type { FBank } from "./foundations/bank.ts";
-import { recordPart } from "./foundations/rank.ts";
+import { mainLevelOf, recordPart } from "./foundations/rank.ts";
+import type { MainLevel } from "./meta.ts";
 import { recordQuestGrammar } from "./foundations/quest-grammar.ts";
 
 export interface QuestFinish extends GradeOutcome {
@@ -26,6 +27,7 @@ export interface QuestFinish extends GradeOutcome {
   grammarPartNeeded: boolean; // passed the reading part of the rank Challenge; the grammar part is still to do
   level: number;
   levelName: string;
+  main: MainLevel; // the one level the student sees
   newBadges: string[];
   review: { id: string; correct: boolean; answer: unknown; why: string }[];
   practice: { skill: string; accuracy: number; quests: { id: string; title: string }[] }[];
@@ -101,7 +103,7 @@ export function finishQuest(db: Db, store: ContentStore, studentId: string, ques
   });
   return {
     ...outcome, stars: quest.kind === "quest" ? stars(outcome.score, outcome.total) : (outcome.passed ? 3 : 0),
-    xp, combo: comboBonus(outcome.results), firstPass, leveledUp, grammarPartNeeded, level, levelName: levelMeta(level).name, newBadges, review, practice,
+    xp, combo: comboBonus(outcome.results), firstPass, leveledUp, grammarPartNeeded, level, levelName: levelMeta(level).name, main: mainLevelOf(db, studentId), newBadges, review, practice,
     practiceRun, evidence, allMastered: masteryAfter.every((m) => m.mastered),
   };
 }

@@ -1,11 +1,11 @@
 # Grammar Foundations
 
-Grammar Foundations is the grammar strand of LEVELS. Students start where the placement puts them, learn one topic at a time (story, explicit rule, three drill levels), and keep topics with spaced review. Rank (Warrior to Legend) is one rank for reading and grammar: a rank goes up only when both parts of its Challenge are passed. Rank never goes down on screen; gaps become Foundation missions.
+Grammar Foundations is the grammar strand of LEVELS. Students start where the placement puts them, learn one topic at a time (story, explicit rule, three drill levels), and keep topics with spaced review. The level (1 to 7) is one level for reading and grammar: a rank goes up only when both parts of its Challenge are passed. Rank never goes down on screen; gaps become Foundation missions.
 
 Code: `src/levels/foundations/`. Content: `src/levels/foundations/content/s0..s2/*.json` (23 topics, all `ai-draft` until the teacher approves them) and `content/story-items.json` (grammar questions inside reading quests). Check content with `node --disable-warning=ExperimentalWarning src/levels/foundations/check-content.ts`.
 
 ## Stages
-Stage 0 Starter (below Warrior), stages 1-6 match ranks 1-6. Only stages 0-2 have written topics. Placement uses Grammar Rush items for stages 3-6. A rank whose grammar stage has no topics (and none between the student's stage and it) needs no grammar part.
+Stage 0 is Level 1 (Sentence basics, below reading rank 1); stage N (1-6) matches reading rank N, shown as Level N+1. Only stages 0-2 have written topics. Placement uses Grammar Rush items for stages 3-6. A rank whose grammar stage has no topics (and none between the student's stage and it) needs no grammar part.
 
 ## Topic flow (per student, `lf_topics.state`)
 `new` -> `learning` (drill gates, `gate_level` 1..3; 5 items, pass 4) -> `story` (back to the story: its grammar items, pass with at most one miss; first mastery pass) -> `practice` (mixed practice with no tip; each pass adds one) -> `mastered` after 3 passes with at least 1 no-tip pass. Then spaced review boxes 1,3,7,14,30 days, at most 5 review items a day, one per due topic. Two review misses in a row -> `shaky` ("Keep it sharp": one level-2 drill set, pass -> mastered). Missing a gate level twice -> `stuck` flag for the teacher and the lesson is shown again. A mission (`mission=1`) starts at gate level 2 and goes straight to review after level 3.

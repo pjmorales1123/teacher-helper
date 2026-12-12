@@ -1,7 +1,7 @@
 // One rank for reading and grammar: a rank goes up only when both parts of its Challenge are passed.
 import { getSetting, type Db } from "../../db/connection.ts";
 import { todayLocal } from "../dates.ts";
-import { MAX_LEVEL } from "../meta.ts";
+import { MAX_LEVEL, mainLevel, type MainLevel } from "../meta.ts";
 import { getProgress, updateProgress } from "../repo.ts";
 import type { FBank } from "./bank.ts";
 import { addPart, getState, hasPart } from "./repo.ts";
@@ -33,4 +33,9 @@ export function recordPart(db: Db, bank: FBank, sid: string, rank: number, part:
     p = getProgress(db, sid);
   }
   return raised;
+}
+
+/** The student's one visible level, from their rank and grammar stage. */
+export function mainLevelOf(db: Db, sid: string): MainLevel {
+  return mainLevel(getProgress(db, sid).level, getState(db, sid).stage);
 }

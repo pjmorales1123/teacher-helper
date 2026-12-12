@@ -87,7 +87,7 @@ function afterReview(db: Db, bank: FBank, sid: string, today: string): void {
     const missed = rows.filter((r) => bank.topic(r.topic)?.stage === s && r.last_miss && r.last_miss >= addDays(today, -CHECKPOINT.window));
     if (missed.length >= 2) {
       setState(db, sid, { checkpoint: s });
-      addFlag(db, sid, "checkpoint", `Missed review items on ${missed.length} ${stageName(s)} topics; a ${stageName(s)} Checkpoint is now open.`, s);
+      addFlag(db, sid, "checkpoint", `Missed review items on ${missed.length} ${stageName(s)} topics; a check-up on them is now open.`, s);
       return;
     }
   }

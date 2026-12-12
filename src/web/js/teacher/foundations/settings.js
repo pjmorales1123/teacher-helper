@@ -1,4 +1,4 @@
-// Grammar Foundations settings: the class PIN for Challenges and Checkpoints, and whether rank needs grammar.
+// Grammar Foundations settings: the class PIN for Challenges and check-ups, and whether rank needs grammar.
 import { get, put } from "../../api.js";
 import { busy, field, h, toast } from "../../ui.js";
 
@@ -17,10 +17,10 @@ export async function renderSettings(nav) {
   }) }, "Save settings");
   const clearPin = h("button", { onclick: () => { pin.value = ""; } }, "Clear PIN");
   return h("div", {},
-    h("div", { class: "card" }, h("h3", {}, "Class PIN for Challenges and Checkpoints"),
+    h("div", { class: "card" }, h("h3", {}, "Class PIN for Challenges and check-ups"),
       h("p", { class: "small" }, s.pin ? `A PIN is set now: ${s.pin}.` : "No PIN is set now."),
       h("p", { class: "small" }, "Without a PIN, a student can take a level Challenge once a day, anywhere (also at home)."),
-      h("p", { class: "small" }, "With a PIN set, a student can only start a Challenge or Checkpoint after you announce the PIN in class, ",
+      h("p", { class: "small" }, "With a PIN set, a student can only start a Challenge or check-up after you announce the PIN in class, ",
         "and they may retake it in class as many times as needed. Use this when you want tests done where you can see them, ",
         "or for a re-sit. Change or clear the PIN after the session so it does not spread."),
       h("div", { class: "row" }, field("PIN (4 to 6 digits, empty = no PIN)", pin), clearPin)),

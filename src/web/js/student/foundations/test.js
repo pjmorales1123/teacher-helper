@@ -3,7 +3,6 @@ import { post } from "../../api.js";
 import { h } from "../../ui.js";
 import { awardEl, celebrate } from "../../levels-art/medals.js";
 import { formatAnswer } from "./items.js";
-import { stageLabel } from "./lesson.js";
 import { runItems } from "./runner.js";
 import { isOffline } from "./store.js";
 
@@ -12,7 +11,7 @@ const OFFLINE = "Tests need a connection. Connect to the class Wi-Fi and try aga
 
 /** kind: "challenge" | "checkpoint". fh is the grammar home (for the PIN rule and names). */
 export function playTest(kind, fh, goHome) {
-  const name = kind === "challenge" ? `${fh.stageName} Challenge` : `${fh.checkpoint?.stageName ?? ""} Checkpoint`;
+  const name = kind === "challenge" ? "Grammar Challenge" : "Grammar check-up";
   const body = h("div");
   const root = h("div", {}, h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, name)), body);
   const msg = h("p", { class: "lf-error" });
@@ -51,9 +50,9 @@ export function playTest(kind, fh, goHome) {
 }
 
 function headline(t, r) {
-  if (r.rankUp) return [`You moved up to ${r.rankName}`, `You passed the ${t.stageName} grammar Challenge. Your grammar is now at ${stageLabel(r.nextStage)}.`];
-  if (r.kind === "challenge" && r.passed) return [`${t.stageName} grammar Challenge passed`, `Your grammar is now at ${stageLabel(r.nextStage)}.${t.stage >= 1 ? " When you also pass the reading Challenge for this level, you move up a level." : ""}`];
-  if (r.passed) return ["Checkpoint passed", "Those topics are on track. They will come back in later reviews."];
+  if (r.levelUp) return [`You moved up to ${r.levelUp.name}`, `Next: ${r.levelUp.title}.`];
+  if (r.kind === "challenge" && r.passed) return ["Grammar Challenge passed", "Pass the reading Challenge too, and you move up a level."];
+  if (r.passed) return ["Check-up passed", "Those topics are on track. They will come back in later reviews."];
   if (r.kind === "checkpoint") return ["Some topics need catch-up", "A few earlier topics need more practice. They are now on your grammar list. Your level stays the same."];
   return ["Not passed yet", `You need ${t.passMark} of ${r.total}. Read the answers below, practise, and try again tomorrow (or in class with the PIN).`];
 }

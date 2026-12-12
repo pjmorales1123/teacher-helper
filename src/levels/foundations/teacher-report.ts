@@ -3,7 +3,7 @@ import type { Db } from "../../db/connection.ts";
 import { listStudents } from "../../features/students/repo.ts";
 import { addDays, todayLocal } from "../dates.ts";
 import { getProgress } from "../repo.ts";
-import { levelMeta } from "../meta.ts";
+import { levelMeta, mainLevel } from "../meta.ts";
 import type { FBank } from "./bank.ts";
 import { GLOBAL_MISTAKES, stageName } from "./meta.ts";
 import { answersSince, getState, topicRows } from "./repo.ts";
@@ -38,7 +38,7 @@ export function grammarOverview(db: Db, bank: FBank, section?: string) {
     const doing = stageTopics.find((t) => ["learning", "story", "practice"].includes(tr.get(t.id)?.state ?? ""));
     const stuck = [...tr.values()].filter((r) => r.gate_misses >= 2).map((r) => bank.topic(r.topic)?.title ?? r.topic);
     return {
-      id: s.id, name: s.name, section: s.section, rank: p.level, rankName: levelMeta(p.level).name, placed: st.placed === 1,
+      id: s.id, name: s.name, section: s.section, rank: p.level, rankName: levelMeta(p.level).name, main: mainLevel(p.level, st.stage), placed: st.placed === 1,
       stage: st.stage, stageName: stageName(st.stage), mastered: stageTopics.filter((t) => tr.get(t.id)?.state === "mastered").length,
       stageTopics: stageTopics.length, doing: doing?.title ?? null,
       missions: [...tr.values()].filter((r) => r.mission || r.assigned).map((r) => bank.topic(r.topic)?.title ?? r.topic),

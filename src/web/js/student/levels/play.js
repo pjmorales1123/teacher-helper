@@ -13,7 +13,7 @@ function passageEl(p) {
 
 function tipScreen(q, onStart) {
   return h("div", { class: "card tip" },
-    h("div", { class: "muted small row" }, strandEl(q.tip.strand, 16), `${q.levelName} · ${q.tip.skillLabel}`),
+    h("div", { class: "muted small row" }, strandEl(q.tip.strand, 16), q.tip.skillLabel),
     h("h2", {}, q.tip.title), h("p", { class: "tip-text" }, q.tip.text),
     q.words.length ? h("div", { class: "words" }, h("strong", {}, "Words to watch for: "),
       ...q.words.map((w) => h("span", { class: "word", title: w.meaning }, w.word))) : null,
@@ -81,8 +81,8 @@ export async function playQuest(id, goHome) {
 
   root.append(h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, q.title)));
   if (q.tip) root.append(tipScreen(q, startReading));
-  else root.append(h("div", { class: "card" }, h("h3", {}, `${q.levelName} Challenge`),
-    h("p", {}, "No tips this time. Read carefully and use what you practised. Score 80% or more to move up a level."),
+  else root.append(h("div", { class: "card" }, h("h3", {}, "Reading Challenge"),
+    h("p", {}, "No tips this time. Read carefully and use what you practised. Score 80% or more to pass."),
     h("button", { class: "primary", onclick: startReading }, "Start the Challenge")));
   return root;
 }

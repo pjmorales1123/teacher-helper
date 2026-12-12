@@ -30,19 +30,21 @@ publishes it.
 | Placement before practice | Short adaptive placement test (3 items per level, stop when a level is failed) |
 | Motivation: autonomy, competence, progress visibility (self-determination theory) | Free choice of quest order, stars, XP, streaks, badges, a visible map |
 
-## Ranks (students see names, teachers see the band)
+## Levels (students see one level and its title, teachers also see the band)
 
-| Level | Rank | ≈ Band | Passage length | Style |
-|---|---|---|---|---|
-| 1 | Warrior | Grade 3 | 90–130 words | short simple sentences, concrete events |
-| 2 | Elite | Grade 4 | 130–170 | compound sentences, simple inference |
-| 3 | Master | Grade 5 | 170–210 | paragraphs with topic sentences, cause/effect |
-| 4 | Grandmaster | Grade 6 | 210–260 | informational + narrative, author's purpose |
-| 5 | Epic | Grade 7 | 250–300 | abstract ideas, point of view, evidence |
-| 6 | Legend | Grade 8 | 290–350 | argument, theme, figurative language |
+Students see one main level, `mainLevel(rank, stage)` in `src/levels/meta.ts`:
+Level 1 is grammar basics (reading rank 1, grammar stage 0), and reading rank N
+is Level N+1 after that. It never goes down. The title names what the level teaches.
 
-Rank names follow the ladder every Filipino teen knows from mobile games, so
-"Warrior" reads as a starting rank, not as "Grade 3".
+| Level | Title | Reading rank | ≈ Band | Passage length | Style |
+|---|---|---|---|---|---|
+| 1 | Sentence basics | 1 (grammar stage 0) | Grade 2–3 | – | grammar basics before the first stories count |
+| 2 | Simple present and past | 1 | Grade 3 | 90–130 words | short simple sentences, concrete events |
+| 3 | Past, future and joining words | 2 | Grade 4 | 130–170 | compound sentences, simple inference |
+| 4 | Continuous tenses and complex sentences | 3 | Grade 5 | 170–210 | paragraphs with topic sentences, cause/effect |
+| 5 | Perfect tenses and commas | 4 | Grade 6 | 210–260 | informational + narrative, author's purpose |
+| 6 | Clauses, passive and reported speech | 5 | Grade 7 | 250–300 | abstract ideas, point of view, evidence |
+| 7 | Conditionals and sentence style | 6 | Grade 8 | 290–350 | argument, theme, figurative language |
 
 A student who holds Level 2 in the app has repeatedly shown Grade-4-band
 comprehension on unseen passages, which is what transfers to real assessments.
@@ -153,13 +155,13 @@ timeout costs one), 15 seconds per sentence, keys 1–4 on a keyboard.
 - Bank: `src/levels/grammar/content/g{1..6}.json`, 40 items per tier,
   validated at startup (`grammar/validate.ts`): one `___` blank, four distinct
   choices, one correct, a one-sentence rule in `why`, topic ids from
-  `grammar/meta.ts`. Tiers reuse the rank names and ladder:
-  Warrior (subject–verb agreement, pronouns, articles, plurals), Elite
+  `grammar/meta.ts`. Tiers are Set 1 to Set 6:
+  Set 1 (subject–verb agreement, pronouns, articles, plurals), Set 2
   (indefinite/compound agreement, possessives and homophones, basic tenses,
-  prepositions), Master (irregular past, pronoun case, adjective vs adverb,
-  comparison, conjunctions), Grandmaster (perfect tenses, tricky agreement,
-  modals, pronoun–antecedent), Epic (conditionals, passive, relative pronouns,
-  reported speech), Legend (subjunctive, advanced agreement, parallel
+  prepositions), Set 3 (irregular past, pronoun case, adjective vs adverb,
+  comparison, conjunctions), Set 4 (perfect tenses, tricky agreement,
+  modals, pronoun–antecedent), Set 5 (conditionals, passive, relative pronouns,
+  reported speech), Set 6 (subjunctive, advanced agreement, parallel
   structure, mixed conditionals, perfect modals).
 - Draw: each run picks 10 items leaning toward the topics the student gets
   wrong (unseen topics count as 60 %), never the same item as the last two
@@ -172,8 +174,8 @@ timeout costs one), 15 seconds per sentence, keys 1–4 on a keyboard.
   scores). Badges: Rush Rookie (first clear), Perfect Rush (10/10, all hearts).
 - Teacher: class topic heatmap, runs per tier, a bank browser by tier and
   topic, and per-student tier/best/topic accuracy on the student page.
-- Grammar Rush is separate from reading rank: a student can be Warrior in
-  reading and Master in grammar.
+- Grammar Rush is separate from reading rank: a student can be at Level 2 in
+  reading and play Set 3.
 
 ## Data model
 

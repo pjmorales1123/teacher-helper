@@ -2,6 +2,7 @@
 import { get, post, put } from "../../api.js";
 import { busy, h, toast } from "../../ui.js";
 import { STAGE_NAMES, stageLabel, stateChips } from "./common.js";
+import { LEVEL_TITLES } from "../../student/levels/level-titles.js";
 import { flagsCard, mistakesCard, partsCard, placementText, testsCard } from "./student-more.js";
 
 const base = (id) => `/api/levels/foundations/students/${id}`;
@@ -36,11 +37,16 @@ function controls(d, id, reload) {
 function topicsCard(d) {
   const groups = new Map();
   for (const t of d.topics) groups.set(t.stage, [...(groups.get(t.stage) ?? []), t]);
+  const rows = (list) => list.map((t) => h("div", { class: "ftopic-row" }, h("span", {}, t.title), h("span", { class: "row" }, ...stateChips(t))));
   return h("div", { class: "card" }, h("h3", {}, "Topics"),
-    ...[...groups].map(([s, list]) => h("div", { class: "ftopic-group" },
-      h("div", { class: "small muted" }, `Stage ${stageLabel(s)} · ${list.filter((t) => t.state === "mastered").length}/${list.length} mastered`),
-      ...list.map((t) => h("div", { class: "ftopic-row" }, h("span", {}, t.title), h("span", { class: "row" }, ...stateChips(t)))))),
-    h("p", { class: "muted small" }, "Each topic: lesson and drill levels 1–3 (L1–L3), back to the story, 3 mixed practice passes, then spaced review."));
+    ...[...groups].map(([s, list]) => {
+      const done = list.filter((t) => t.state === "mastered").length;
+      const label = `${stageLabel(s)}: ${LEVEL_TITLES[s] ?? ""} · ${done} of ${list.length} done`;
+      // A level with every topic done folds away; the open one stays in view.
+      return done === list.length
+        ? h("details", { class: "ftopic-group" }, h("summary", { class: "small muted" }, label), ...rows(list))
+        : h("div", { class: "ftopic-group" }, h("div", { class: "small muted" }, label), ...rows(list));
+    }));
 }
 
 export async function renderStudent(id, nav) {
@@ -53,10 +59,10 @@ export async function renderStudent(id, nav) {
       h("button", { class: "right", onclick: () => nav.readingStudent(id) }, "Reading level (change it)"),
       h("button", { onclick: () => print() }, "Print")),
     h("div", { class: "grid", style: "margin-bottom:14px" },
-      h("div", { class: "card" }, h("div", { class: "stat" }, d.placed ? stageLabel(d.stage) : "Not placed"), h("div", {}, d.placed || !d.stage ? "grammar stage" : `grammar stage (was ${stageLabel(d.stage)})`),
+      h("div", { class: "card" }, h("div", { class: "stat" }, d.placed ? stageLabel(d.stage) : "Not placed"), h("div", {}, d.placed || !d.stage ? `grammar: ${LEVEL_TITLES[d.stage] ?? ""}` : `grammar (was ${stageLabel(d.stage)})`),
         h("div", { class: "muted small" }, placementText(d)),
-        d.checkpoint !== null && d.checkpoint !== undefined && h("div", { class: "small" }, `Checkpoint open for ${stageLabel(d.checkpoint)}`)),
-      h("div", { class: "card" }, h("div", { class: "stat" }, `${mastered}/${d.topics.length}`), h("div", {}, "topics mastered"),
+        d.checkpoint !== null && d.checkpoint !== undefined && h("div", { class: "small" }, `Check-up open: ${LEVEL_TITLES[d.checkpoint] ?? stageLabel(d.checkpoint)}`)),
+      h("div", { class: "card" }, h("div", { class: "stat" }, `${mastered}/${d.topics.length}`), h("div", {}, "topics done"),
         h("div", { class: "muted small" }, `${d.topics.filter((t) => t.mission).length} catch-up topics · ${d.topics.filter((t) => t.state === "shaky").length} shaky`)),
       h("div", { class: "card" }, h("div", { class: "stat" }, d.accuracy === null ? "–" : `${d.accuracy}%`), h("div", {}, "accuracy, last 30 days"),
         h("div", { class: "muted small" }, `${d.answers} answers`))),

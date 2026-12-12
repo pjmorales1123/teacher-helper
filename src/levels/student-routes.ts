@@ -7,7 +7,8 @@ import { BADGES } from "./badges.ts";
 import type { ContentStore } from "./content.ts";
 import { todayLocal } from "./dates.ts";
 import { checkItem, toPublicItem } from "./engine.ts";
-import { DAILY_GOAL, LEVELS, SKILLS, levelMeta } from "./meta.ts";
+import { DAILY_GOAL, LEVELS, SKILLS, levelMeta, mainLevel } from "./meta.ts";
+import { getState as grammarState } from "./foundations/repo.ts";
 import { getSetting } from "../db/connection.ts";
 import { getStudent } from "../features/students/repo.ts";
 import { weeklyLeaderboard, xpOnDay } from "./xp-log.ts";
@@ -39,7 +40,7 @@ export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks, f
     const board = showBoard ? weeklyLeaderboard(db, student!.section, today) : [];
     const streak = currentStreak(p, today);
     res.json({
-      me: studentId, placed: Boolean(p.placed), level: p.level, levelName: levelMeta(p.level).name, xp: p.xp,
+      me: studentId, placed: Boolean(p.placed), level: p.level, levelName: levelMeta(p.level).name, main: mainLevel(p.level, grammarState(db, studentId).stage), xp: p.xp,
       streak, streakAtRisk: streak > 0 && p.last_active !== today,
       todayXp: xpOnDay(db, studentId, today), dailyGoal: DAILY_GOAL,
       leaderboard: board.slice(0, 10).map((r) => ({ ...r, me: r.id === studentId })),

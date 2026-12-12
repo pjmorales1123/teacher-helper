@@ -17,6 +17,25 @@ export const LEVELS: readonly LevelMeta[] = [
 ];
 export const MAX_LEVEL = LEVELS.length;
 
+/** What each level covers, in a teacher's words. Level 1 is grammar basics below the first reading rank; level N+1 matches reading rank N and grammar stage N. */
+export const LEVEL_TITLES = [
+  "Sentence basics",
+  "Simple present and past",
+  "Past, future and joining words",
+  "Continuous tenses and complex sentences",
+  "Perfect tenses and commas",
+  "Clauses, passive and reported speech",
+  "Conditionals and sentence style",
+] as const;
+
+export interface MainLevel { number: number; name: string; title: string }
+
+/** The one level a student sees. Rank 1 with grammar still at the basics (stage 0) shows Level 1; otherwise rank N shows Level N+1. Never goes down, because rank and stage never drop. */
+export function mainLevel(rank: number, stage: number): MainLevel {
+  const n = rank <= 1 && stage <= 0 ? 1 : Math.min(LEVEL_TITLES.length, Math.max(1, rank) + 1);
+  return { number: n, name: `Level ${n}`, title: LEVEL_TITLES[n - 1]! };
+}
+
 export function levelMeta(level: number): LevelMeta {
   return LEVELS[Math.min(Math.max(level, 1), MAX_LEVEL) - 1]!;
 }

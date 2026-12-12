@@ -7,9 +7,8 @@ import { card, day, flagCard, pct, stageLabel, table } from "./common.js";
 const link = (text, onclick) => h("a", { href: "#", onclick: (e) => { e.preventDefault(); onclick(); } }, text);
 
 function needsYou(o, nav) {
-  return h("div", { class: "card" }, h("h3", {}, `Needs you (${o.flags.length})`),
-    h("p", { class: "muted small" }, "These are signals, not verdicts. The app never takes a level, score or XP away on its own. ",
-      "You look, you decide: Dismiss if it is fine, or ask the student to re-sit a grammar Challenge."),
+  return h("div", { class: "card" }, h("h3", {}, `To check (${o.flags.length})`),
+    h("p", { class: "muted small" }, "Signals, not verdicts. The app never takes anything away on its own. Dismiss it, or ask the student to re-sit."),
     o.flags.length ? flagList(o.flags, nav) : h("p", { class: "muted" }, "Nothing to check right now."));
 }
 
@@ -25,16 +24,17 @@ function flagList(flags, nav) {
 
 function studentRow(s, nav) {
   const muted = (t) => h("span", { class: "muted" }, t);
+  const help = [
+    s.flags ? h("span", { class: "badge missing" }, `${s.flags} to check`) : null,
+    s.stuck.length ? h("span", { class: "fchip shaky" }, `stuck: ${s.stuck.join(", ")}`) : null,
+    s.missions.length ? h("span", { class: "small muted" }, `catch-up: ${s.missions.join(", ")}`) : null,
+    s.shaky ? h("span", { class: "small muted" }, `${s.shaky} to review`) : null].filter(Boolean);
   return h("tr", {},
     h("td", {}, link(s.name, () => nav.student(s.id)), h("div", { class: "muted small" }, s.section)),
-    h("td", { class: "nowrap" }, s.rankName),
-    h("td", {}, s.placed ? stageLabel(s.stage) : muted("not placed yet")),
-    h("td", {}, s.stageTopics ? h("span", { class: `heat ${s.mastered === s.stageTopics ? "h2" : s.mastered ? "h1" : "h0"}` }, `${s.mastered}/${s.stageTopics}`) : muted("no topics written")),
+    h("td", {}, s.placed ? [h("span", { class: "nowrap" }, s.main?.name ?? stageLabel(s.stage)), h("div", { class: "muted small" }, s.main?.title ?? "")] : muted("not placed yet")),
+    h("td", {}, s.stageTopics ? h("span", { class: `heat ${s.mastered === s.stageTopics ? "h2" : s.mastered ? "h1" : "h0"}` }, `${s.mastered} of ${s.stageTopics}`) : muted("–")),
     h("td", { class: "small" }, s.doing ?? muted("–")),
-    h("td", { class: "small" }, s.missions.length ? s.missions.join(", ") : muted("–")),
-    h("td", {}, s.shaky || muted("0")),
-    h("td", { class: "small" }, s.stuck.length ? h("span", { class: "fchip shaky" }, s.stuck.join(", ")) : muted("–")),
-    h("td", {}, s.flags ? h("span", { class: "badge missing" }, s.flags) : muted("0")),
+    h("td", { class: "small" }, help.length ? h("div", { class: "help-bits" }, ...help) : muted("–")),
     h("td", { class: "small" }, s.lastActive ? day(s.lastActive) : muted("never")));
 }
 
@@ -42,23 +42,17 @@ export async function renderClass(nav) {
   const o = await get(withSection("/api/levels/foundations/overview"));
   const placed = o.students.filter((s) => s.placed).length;
   return h("div", {},
-    h("p", { class: "muted small" }, `${placed} of ${o.students.length} students have taken the grammar placement. Pick a section in the Section box to see one class.`),
+    h("p", { class: "muted small" }, `${placed} of ${o.students.length} students have taken the grammar starting check.`),
     needsYou(o, nav),
-    h("div", { class: "cols-3" },
-      card("Stuck students",
-        h("p", { class: "muted small", style: "padding:0 12px" }, "Missed the same drill level twice. A few minutes of one-on-one help usually fixes it."),
-        table(["Student", "Topics"], o.stuck.map((s) => h("tr", {}, h("td", {}, link(s.name, () => nav.student(s.id))), h("td", { class: "small" }, s.topics.join(", ")))), "No one is stuck.")),
+    card("Students",
+      table(["Student", "Level", "Topics done", "Learning now", "Needs help", "Last active"],
+        o.students.map((s) => studentRow(s, nav)), "Add students first.")),
+    h("div", { class: "cols-2", style: "margin-top:14px" },
       card("Weakest topics (last 2 weeks)",
-        h("p", { class: "muted small", style: "padding:0 12px" }, "Share of wrong answers, topics with at least 5 answers. Good for whole-class re-teaching."),
+        h("p", { class: "muted small", style: "padding:0 12px" }, "Most wrong answers. Good for re-teaching the class."),
         table(["Topic", "Wrong", "Answers"], o.weakTopics.map((t) => h("tr", {}, h("td", {}, t.title),
           h("td", {}, h("span", { class: `heat ${t.rate >= 0.4 ? "h0" : t.rate >= 0.2 ? "h1" : "h2"}` }, pct(t.rate))), h("td", {}, `${t.wrong}/${t.total}`))), "Not enough answers yet.")),
       card("Common mistakes",
-        h("p", { class: "muted small", style: "padding:0 12px" }, "The same mistake made by many students. The text is what the app tells them."),
         table(["Mistake", "Students"], o.commonMistakes.map((m) => h("tr", {},
-          h("td", { class: "small" }, m.say, h("div", { class: "muted" }, `${m.title} · ${m.times} ${m.times === 1 ? "time" : "times"}`)), h("td", {}, m.students))), "No mistakes recorded yet."))),
-    card("Students",
-      table(["Student", "Reading level", "Grammar level", "Mastered at this level", "Learning now", "Catch-up topics", "Needs review", "Stuck", "Open flags", "Last active"],
-        o.students.map((s) => studentRow(s, nav)), "Add students first.")),
-    h("p", { class: "muted small" }, "Mastered at this level: topics kept in spaced review out of the topics at the student's grammar level. ",
-      "Catch-up topics: gaps from earlier levels the student is fixing. Needs review: topics missed twice in review."));
+          h("td", { class: "small" }, m.say, h("div", { class: "muted" }, `${m.title} · ${m.times} ${m.times === 1 ? "time" : "times"}`)), h("td", {}, m.students))), "No mistakes recorded yet."))));
 }

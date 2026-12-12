@@ -28,11 +28,17 @@ export function medalRow(earned, onOpen) {
 }
 
 /** Full list for the Progress tab. */
+/** Earned medals with their names; the rest folded under one line so the screen stays short. */
 export function medalList(earned) {
   const has = new Set(earned.map((m) => m.id));
-  return h("div", { class: "medal-list" }, ...MEDALS.map((m) => h("div", { class: `medal-item ${has.has(m.id) ? "earned" : ""}` },
-    awardEl(m, 40, !has.has(m.id)),
-    h("div", {}, h("div", { class: "medal-name" }, m.name), h("div", { class: "small muted" }, has.has(m.id) ? "Earned" : m.hint)))));
+  const item = (m, got) => h("div", { class: `medal-item ${got ? "earned" : ""}` }, awardEl(m, 36, !got),
+    h("div", {}, h("div", { class: "medal-name" }, m.name), got ? null : h("div", { class: "small muted" }, m.hint)));
+  const rest = MEDALS.filter((m) => !has.has(m.id));
+  return h("div", {},
+    earned.length ? h("div", { class: "medal-list" }, ...MEDALS.filter((m) => has.has(m.id)).map((m) => item(m, true)))
+      : h("p", { class: "small muted" }, "No medals yet. Pass a drill set to get your first."),
+    rest.length ? h("details", { class: "medal-more" }, h("summary", { class: "small" }, `${rest.length} more to earn`),
+      h("div", { class: "medal-list" }, ...rest.map((m) => item(m, false)))) : null);
 }
 
 /** Medals earned since this device last showed the home screen. The first visit only records them. */

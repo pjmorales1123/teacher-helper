@@ -32,6 +32,6 @@ export async function renderFoundations(levelsNav) {
   }
   await nav.class();
   return h("div", {}, levelsNav,
-    h("div", { class: "toolbar fhead" }, h("h3", {}, "Grammar Foundations"), tabs),
+    h("div", { class: "toolbar fhead" }, h("h3", {}, "Grammar"), tabs),
     body);
 }

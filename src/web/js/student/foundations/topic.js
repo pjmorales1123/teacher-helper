@@ -15,7 +15,7 @@ export async function playTopic(id, goHome, mode) {
   let row = { gateMisses: 0, ...pack.row };
   const body = h("div");
   const root = h("div", {},
-    h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, t.title), h("span", { class: "chip" }, t.stageName)),
+    h("div", { class: "toolbar" }, h("button", { onclick: goHome }, "← Back"), h("h2", {}, t.title)),
     offline ? offlineBanner() : null, body);
   const show = (...nodes) => { body.replaceChildren(...nodes.filter(Boolean)); root.scrollIntoView?.({ block: "start" }); };
   const sayOf = (item) => (code) => sayFor(t.mistakes, item ?? { topic: id }, code);

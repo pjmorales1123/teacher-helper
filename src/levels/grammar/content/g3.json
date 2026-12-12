@@ -1,6 +1,6 @@
 {
   "tier": 3,
-  "name": "Master",
+  "name": "Set 3",
   "items": [
     { "id": "g3-001", "topic": "tense", "sentence": "Last night Jom ___ to the barangay court to play basketball.", "choices": ["go", "went", "gone", "going"], "answer": 1,
       "why": "'Went' is the simple past; 'gone' needs a helper like 'has' or 'had'." },

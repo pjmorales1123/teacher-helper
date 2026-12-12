@@ -1,6 +1,6 @@
 {
   "tier": 1,
-  "name": "Warrior",
+  "name": "Set 1",
   "items": [
     { "id": "g1-001", "topic": "sva", "sentence": "The dogs ___ barking at the tricycle outside our gate.", "choices": ["is", "are", "am", "be"], "answer": 1,
       "why": "The subject 'dogs' is plural, so the verb is 'are'." },

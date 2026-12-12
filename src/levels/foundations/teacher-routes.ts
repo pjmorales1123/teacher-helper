@@ -53,7 +53,7 @@ export function foundationsTeacherRoutes(db: Db, bank: FBank): Router {
     const action = String(req.params.action);
     if (action === "dismiss") db.prepare("UPDATE lf_flags SET status = 'dismissed' WHERE id = ?").run(flag.id);
     else if (action === "resit") {
-      if (flag.stage === null || !TEST_FLAGS.has(flag.kind)) bad("Only a flag about a Challenge or Checkpoint can be re-sat.");
+      if (flag.stage === null || !TEST_FLAGS.has(flag.kind)) bad("Only a flag about a Challenge or check-up can be re-sat.");
       db.prepare("DELETE FROM lf_rank_parts WHERE student_id = ? AND rank = ? AND part = 'grammar' AND how = 'test'").run(flag.student_id, flag.stage);
       if (getState(db, flag.student_id).stage > flag.stage) setState(db, flag.student_id, { stage: flag.stage });
       db.prepare("UPDATE lf_flags SET status = 'resit' WHERE id = ?").run(flag.id);

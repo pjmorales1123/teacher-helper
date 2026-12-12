@@ -27,8 +27,8 @@
   students reading below grade level. Students take a short placement test,
   then play reading quests (tip → passage → questions with instant feedback),
   earn stars, XP, combos, streaks and badges, chase a daily goal and a weekly
-  section leaderboard, review vocabulary on a spaced schedule, and rank up
-  (Warrior → Legend) by passing a Challenge. Six ranks map to Grade 3–8
+  section leaderboard, review vocabulary on a spaced schedule, and move up
+  Levels 1–7 (each named by what it teaches) by passing a Challenge. The levels map to Grade 3–8
   reading bands; passages are teen-interest "hi-lo" texts. Forty-two built-in quests and challenges ship with the
   app; everything is auto-graded locally (no AI tokens). Teachers see a class
   skill heatmap, per-student detail, can override a level, and can write or
@@ -36,10 +36,10 @@
   with a 240-sentence leveled bank, lives on the same screen. See `docs/levels.md`.
 - **Grammar Foundations** (in LEVELS): grammar placement, story-first lessons
   with explicit rules, three drill levels per topic (pass 4 of 5), spaced
-  review, Checkpoints and stage Challenges, one combined rank with reading,
+  review, check-ups and level Challenges, one combined rank with reading,
   offline practice that syncs on reconnect, and a teacher view with weak
   topics, common mistakes, stuck students and integrity flags. Starter bank:
-  23 topics (Starter, Warrior, Elite), AI-drafted for teacher review. See
+  23 topics (Levels 1–3), AI-drafted for teacher review. See
   `docs/foundations.md`. School LAN setup: `docs/lan-setup.md`.
 
 ## Run

@@ -13,9 +13,9 @@ export const FLAG_TEXT = {
   "speed-change": ["Much faster than usual on a test", "Answered the test more than twice as fast as their normal drill speed."],
   "shared-wrong": ["Same wrong answers as a classmate", "Gave the same wrong answers as another student on today's test."],
   "pass-then-miss": ["Passed, then keeps missing it", "Passed this level's Challenge but has missed most review items on it since."],
-  checkpoint: ["Forgetting earlier topics", "Missed review items on several earlier topics, so a Checkpoint opened. No action needed unless you want to re-teach."],
+  checkpoint: ["Forgetting earlier topics", "Missed review items on several earlier topics, so a check-up opened. No action needed unless you want to re-teach."],
 };
-/** Only these come from a Challenge or Checkpoint result, so only these can be re-sat. */
+/** Only these come from a Challenge or check-up result, so only these can be re-sat. */
 const TEST_FLAGS = new Set(["ability-jump", "speed-change", "shared-wrong", "pass-then-miss"]);
 export const canResit = (f) => TEST_FLAGS.has(f.kind) && f.stage !== null && f.stage !== undefined && f.status === "open";
 

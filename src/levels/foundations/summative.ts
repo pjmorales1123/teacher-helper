@@ -9,7 +9,7 @@ import type { FBank } from "./bank.ts";
 import { answerOf } from "./grade.ts";
 import { checkRapid, checkTest } from "./integrity.ts";
 import { GLOBAL_MISTAKES, stageName } from "./meta.ts";
-import { recordPart } from "./rank.ts";
+import { mainLevelOf, recordPart } from "./rank.ts";
 import { getState, saveTopic, seenKeys, setState, topicRow, topicRows } from "./repo.ts";
 import { CHALLENGE, CHECKPOINT, XP_F } from "./rules.ts";
 import { payXp, scoreAnswers, storeAnswers } from "./score.ts";
@@ -41,7 +41,7 @@ export function startTest(db: Db, bank: FBank, sid: string, kind: TestKind, pin:
   let row = open;
   if (!row) {
     const stage = kind === "challenge" ? st.stage : st.checkpoint;
-    if (stage === null) bad("There is no Checkpoint waiting.");
+    if (stage === null) bad("There is no check-up waiting.");
     if (kind === "challenge" && !challengeStatus(db, bank, sid).open) bad("Master every topic of this stage first.");
     if (!inClass && triedToday(db, sid, kind)) bad("You can try again tomorrow, or in class with your teacher's PIN.");
     const seen = seenKeys(db, sid, addDays(todayLocal(), -30));
@@ -75,6 +75,7 @@ export function finishTest(db: Db, bank: FBank, sid: string, id: number, answers
   const passed = row.kind === "challenge" ? score >= Math.ceil(row.total * CHALLENGE.pass) : score >= CHECKPOINT.pass;
   db.prepare("UPDATE lf_tests SET score = ?, passed = ?, finished_at = datetime('now') WHERE id = ?").run(score, passed ? 1 : 0, row.id);
   const today = todayLocal();
+  const before = mainLevelOf(db, sid);
   let rankUp: number | null = null;
   const missions: string[] = [];
   if (row.kind === "challenge" && passed) {
@@ -96,11 +97,12 @@ export function finishTest(db: Db, bank: FBank, sid: string, id: number, answers
   }
   const xp = payXp(db, sid, passed ? (row.kind === "challenge" ? XP_F.challenge : XP_F.checkpoint) : 0);
   checkRapid(db, sid, scored, `the ${stageName(row.stage)} ${row.kind}`);
-  checkTest(db, sid, getStudent(db, sid)?.section ?? "", row.stage, `${stageName(row.stage)} ${row.kind === "challenge" ? "Challenge" : "Checkpoint"}`, scored);
+  checkTest(db, sid, getStudent(db, sid)?.section ?? "", row.stage, `${stageName(row.stage)} ${row.kind === "challenge" ? "Challenge" : "check-up"}`, scored);
   const say = (code: string | null, topic: string) => (code ? bank.topic(topic)?.mistakes[code]?.say ?? GLOBAL_MISTAKES[code]?.say ?? null : null);
   return {
     kind: row.kind, stage: row.stage, stageName: stageName(row.stage), score, total: row.total, passed, xp, missions,
     rankUp, rankName: rankUp ? levelMeta(rankUp).name : null, nextStage: getState(db, sid).stage,
+    main: mainLevelOf(db, sid), levelUp: mainLevelOf(db, sid).number > before.number ? mainLevelOf(db, sid) : null,
     results: [...keys].map((k) => {
       const item = bank.item(k)!;
       const s = scored.find((x) => x.key === k);

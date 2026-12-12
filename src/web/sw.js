@@ -1,6 +1,6 @@
 // Service worker: keeps the student app shell on the phone so it opens offline.
 // API calls always go to the network (never cached); offline GETs get a JSON 503.
-const VERSION = "v5";
+const VERSION = "v6";
 const CACHE = `th-${VERSION}`;
 const SHELL = [
   "/student", "/student.html", "/app.css", "/js/api.js", "/js/ui.js", "/js/student/main.js",

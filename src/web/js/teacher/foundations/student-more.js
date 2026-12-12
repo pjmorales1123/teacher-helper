@@ -15,16 +15,18 @@ export function placementText(d) {
 
 export function mistakesCard(d) {
   return card("Top mistakes (last 30 days)",
-    h("p", { class: "muted small", style: "padding:0 12px" }, "The explanation is what the app shows the student after that mistake."),
-    table(["Mistake", "Times"], d.mistakes.map((m) => h("tr", {},
-      h("td", { class: "small" }, m.say, h("div", { class: "muted" }, m.title)), h("td", {}, m.times))), "No mistakes recorded."));
+    table(["Mistake", "Times"], d.mistakes.slice(0, 5).map((m) => h("tr", {},
+      h("td", { class: "small" }, m.say, h("div", { class: "muted" }, m.title)), h("td", {}, m.times))), "No mistakes recorded."),
+    d.mistakes.length > 5 ? h("details", { class: "fold-inline" }, h("summary", { class: "small muted" }, `${d.mistakes.length - 5} more`),
+      table(["Mistake", "Times"], d.mistakes.slice(5).map((m) => h("tr", {},
+        h("td", { class: "small" }, m.say, h("div", { class: "muted" }, m.title)), h("td", {}, m.times))), "")) : null);
 }
 
 export function testsCard(d) {
-  return card("Recent Challenges and Checkpoints",
+  return card("Recent Challenges and check-ups",
     table(["When", "Test", "Score", ""], d.tests.map((t) => h("tr", {},
       h("td", { class: "small" }, day(t.finished_at ?? t.started_at)),
-      h("td", {}, `${STAGE_NAMES[t.stage] ?? t.stage} ${t.kind === "challenge" ? "Challenge" : "Checkpoint"}`),
+      h("td", {}, `${STAGE_NAMES[t.stage] ?? t.stage} ${t.kind === "challenge" ? "Challenge" : "check-up"}`),
       h("td", {}, t.score === null ? h("span", { class: "muted" }, "not finished") : `${t.score}/${t.total}`),
       h("td", {}, t.passed === null ? "" : h("span", { class: `badge ${t.passed ? "checked" : "missing"}` }, t.passed ? "passed" : "not yet")))),
     "No tests taken yet."));

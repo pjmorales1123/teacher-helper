@@ -1,6 +1,6 @@
 {
   "tier": 4,
-  "name": "Grandmaster",
+  "name": "Set 4",
   "items": [
     { "id": "g4-001", "topic": "tense", "sentence": "Jom ___ in Quezon City since 2020.", "choices": ["has lived", "lived", "lives", "is living"], "answer": 0,
       "why": "'Since 2020' points to a time that continues until now, so use present perfect 'has lived'." },

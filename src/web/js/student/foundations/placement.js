@@ -52,13 +52,9 @@ export function grammarPlacement(goHome, opts = {}) {
 
 export function placementResult(res, goHome) {
   return h("div", { class: "card lf-place-result" },
-    h("h2", {}, "Your starting levels"),
-    h("div", { class: "lv-levels" },
-      h("div", {}, h("div", { class: "lv-label" }, "Reading"), h("div", { class: "lv-level" }, res.rankName)),
-      h("div", {}, h("div", { class: "lv-label" }, "Grammar"), h("div", { class: "lv-level" }, res.stageName))),
-    h("p", { class: "small" }, "To move up a level, pass both the reading and the grammar part of the next Challenge."),
-    res.missions?.length ? h("div", { class: "lf-missions" }, h("strong", {}, "Catch-up topics"),
-      h("p", { class: "small" }, "Earlier topics to practise first. They are on your grammar list."),
-      h("ul", {}, ...res.missions.map((m) => h("li", {}, m)))) : null,
+    h("div", { class: "lv-label" }, "You start at"),
+    h("h2", { class: "lv-main-name" }, res.main?.name ?? res.rankName),
+    h("p", { class: "lv-main-title" }, res.main?.title ?? ""),
+    res.missions?.length ? h("p", { class: "small" }, `First, a little catch-up on ${res.missions.length === 1 ? "one earlier topic" : `${res.missions.length} earlier topics`}. They come up first.`) : null,
     h("div", { class: "q-actions" }, h("button", { class: "primary", onclick: goHome }, "Open my LEVELS")));
 }
