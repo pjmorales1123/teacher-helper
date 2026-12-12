@@ -52,5 +52,5 @@ export function winCard(headline, text, buttons, award = null) {
 /** Drill progress: three steps with the current one highlighted. */
 export function levelSteps(level) {
   return h("div", { class: "lf-steps" }, ...[1, 2, 3].map((n) => h("span", { class: n < level ? "done" : n === level ? "now" : "" }, `Drill ${n}`)),
-    h("span", { class: level > 3 ? "now" : "" }, "Story"));
+    h("span", { class: level > 4 ? "done" : level === 4 ? "now" : "" }, "Story"));
 }

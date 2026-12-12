@@ -25,7 +25,7 @@ function installButton() {
   });
   // A page can keep a place for it in its own layout (the sign-in page does), so it covers nothing.
   const slot = document.querySelector("[data-install-slot]");
-  if (slot) { button.classList.add("in-flow"); slot.append(button); } else document.body.append(button);
+  if (slot) { button.classList.add(slot.dataset.installSlot === "header" ? "in-header" : "in-flow"); slot.append(button); } else document.body.append(button);
   return button;
 }
 

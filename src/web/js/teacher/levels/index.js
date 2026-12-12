@@ -1,6 +1,6 @@
 // Teacher LEVELS tab: class progress (default) and the content manager.
 import { get, put } from "../../api.js";
-import { append, fmtDate, h } from "../../ui.js";
+import { ago, append, h, wrap } from "../../ui.js";
 import { withSection } from "../../section.js";
 import { renderContent } from "./content.js";
 import { renderGrammarTeacher } from "./grammar.js";
@@ -43,12 +43,13 @@ function subnav(active, swap, home) {
 
 const muted = (t) => h("span", { class: "muted" }, t);
 
+
 /** One short "needs help" note per student, most urgent first. */
 function needsHelp(gs) {
   if (!gs) return muted("–");
   const bits = [];
   if (gs.flags) bits.push(h("span", { class: "badge missing" }, `${gs.flags} to check`));
-  if (gs.stuck.length) bits.push(h("span", { class: "fchip shaky" }, `stuck: ${gs.stuck.join(", ")}`));
+  if (gs.stuck.length) bits.push(h("span", { class: "fchip shaky", title: gs.stuck.join(", ") }, gs.stuck.length === 1 ? `stuck: ${gs.stuck[0]}` : `stuck on ${gs.stuck.length} topics`));
   if (gs.missions.length) bits.push(h("span", { class: "small muted" }, `${gs.missions.length} catch-up topic${gs.missions.length === 1 ? "" : "s"}`));
   return bits.length ? h("div", { class: "help-bits" }, ...bits) : muted("–");
 }
@@ -79,13 +80,13 @@ async function renderProgress(swap, home) {
       tile("active this week", o.activeThisWeek, "practised at least once"),
       checkTile),
     h("div", { class: "card table-wrap" },
-      o.students.length ? h("table", {}, h("thead", {}, h("tr", {}, ...["Student", "Level", "Working on", "Needs help", "Last active"].map((t) => h("th", {}, t)))),
+      o.students.length ? h("table", { class: "stack-sm" }, h("thead", {}, h("tr", {}, ...["Student", "Level", "Working on", "Needs help", "Last active"].map((t) => h("th", {}, t)))),
         h("tbody", {}, ...o.students.map((s) => { const gs = byId.get(s.id); return h("tr", {},
-          h("td", {}, h("a", { href: "#", onclick: (e) => { e.preventDefault(); swap(renderLevelsStudent(s.id, home)); } }, s.name), h("div", { class: "muted small" }, s.section)),
-          h("td", {}, level(s, gs)),
-          h("td", { class: "small" }, workingOn(s, gs)),
-          h("td", { class: "small" }, needsHelp(gs)),
-          h("td", { class: "small" }, s.lastActive ? fmtDate(s.lastActive).split(",")[0] : muted("never"))); })))
+          h("td", { class: "cell-head" }, h("a", { href: "#", onclick: (e) => { e.preventDefault(); swap(renderLevelsStudent(s.id, home)); } }, s.name), h("div", { class: "muted small" }, s.section)),
+          h("td", { "data-label": "Level" }, wrap(level(s, gs))),
+          h("td", { class: "small", "data-label": "Working on" }, wrap(workingOn(s, gs))),
+          h("td", { class: "small", "data-label": "Needs help" }, wrap(needsHelp(gs))),
+          h("td", { class: "small", "data-label": "Last active" }, wrap(s.lastActive ? ago(s.lastActive) : muted("never")))); })))
         : h("p", { class: "muted", style: "padding:12px" }, "Add students first.")),
     h("details", { class: "card fold", style: "margin-top:14px" }, h("summary", {}, "Reading skills for the class"),
       o.skills.length ? h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Skill", "Accuracy", "Answers"].map((t) => h("th", {}, t)))),

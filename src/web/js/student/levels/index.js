@@ -32,9 +32,17 @@ function nextStep(d, g, play, swap, home, gctx) {
     const catchUp = fh.next.kind === "mission";
     const review = fh.next.kind === "review";
     const count = review ? Number(fh.next.label.match(/\d+/)?.[0] ?? 0) : 0;
-    return { tag: catchUp ? "Next: catch-up topic" : review ? "Next" : fh.next.kind === "keep-sharp" ? "Next: a topic to review" : fh.next.kind === "checkpoint" ? "Next: check-up" : "Next grammar topic",
+    // A topic already under way says where the student left off.
+    const row = fh.next.kind === "topic" ? (fh.topics ?? []).find((t) => t.id === fh.next.topic) : null;
+    const resume = row && (row.state === "story" || (row.state === "learning" && row.gateLevel > 1));
+    const mixed = fh.next.kind === "mixed";
+    return { tag: resume ? "In progress" : catchUp ? "Next: catch-up topic" : review ? "Next" : mixed ? "Next" : fh.next.kind === "keep-sharp" ? "Next: a topic to review" : fh.next.kind === "checkpoint" ? "Next: check-up" : "Next grammar topic",
       title: review ? "Quick review" : fh.next.label.replace(/^(Catch-up topic|Review): /, ""),
-      text: review ? `${count} question${count === 1 ? "" : "s"} on topics you learned before.` : catchUp ? "An earlier topic to practise first." : null, go: "Start", run: () => openStep(fh.next.kind, fh.next.topic, fh, gctx) };
+      text: resume ? (row.state === "story" ? "Last step: questions about the story." : `Drill ${row.gateLevel} of 3 is next.`)
+        : review ? `${count} question${count === 1 ? "" : "s"} on topics you learned before.`
+          : mixed ? "Questions from the topics you have learned, all mixed together."
+            : catchUp ? "An earlier topic to practise first." : null,
+      go: resume ? "Continue" : "Start", run: () => openStep(fh.next.kind, fh.next.topic, fh, gctx) };
   }
   const n = d.map.nextUp;
   if (n) return { tag: n.skill === null ? "Next: Reading Challenge" : "Next story", title: n.title.replace(/^Reading Challenge: /, ""), text: n.skill === null ? "Score 80% to pass." : null, go: n.skill === null ? "Start the Challenge" : "Read the story", run: () => play(n.questId) };
@@ -57,13 +65,21 @@ function levelProgress(d, fh) {
   const parts = fh?.parts ?? {};
   const gCount = fh?.placed && fh.written && (parts.grammarNeeded ?? true) && !parts.grammar;
   const gTotal = gCount ? fh.topics.length : 0, gDone = gCount ? fh.topics.filter((t) => t.state === "mastered").length : 0;
-  const pct = Math.round((100 * (rDone + gDone)) / Math.max(1, rTotal + gTotal));
+  // A topic in practice is most of the way there, so it moves the bar halfway.
+  const gHalf = gCount ? fh.topics.filter((t) => t.state === "practice").length / 2 : 0;
+  const pct = Math.round((100 * (rDone + gDone + gHalf)) / Math.max(1, rTotal + gTotal));
   const next = `Level ${main.number + 1}`;
   if (main.number === 1) return { text: `Finish ${gTotal - gDone} more grammar topic${gTotal - gDone === 1 ? "" : "s"}, then pass the grammar Challenge to reach ${next}.`, pct };
   const left = [];
   if (rDone < rTotal) left.push(`${rTotal - rDone} reading skill${rTotal - rDone === 1 ? "" : "s"}`);
   if (gDone < gTotal) left.push(`${gTotal - gDone} grammar topic${gTotal - gDone === 1 ? "" : "s"}`);
   return { text: left.length ? `To reach ${next}: ${left.join(" and ")} to go, then the Challenge.` : `Pass the Challenge to reach ${next}.`, pct };
+}
+
+function grammarNote(topics) {
+  const done = topics.filter((t) => t.state === "mastered").length;
+  const practice = topics.filter((t) => t.state === "practice").length;
+  return `${done} of ${topics.length} done${practice ? `, ${practice} in practice` : ""}`;
 }
 
 function quietMedal(list) {
@@ -118,10 +134,9 @@ async function renderHome(swap, home) {
     h("p", { class: "small muted lv-main-next" }, prog.text));
 
   const open = (title, build) => swap(Promise.resolve(build()).then((kids) => subScreen(title, home, ...kids)));
-  const gDone = fh?.placed ? fh.topics.filter((t) => t.state === "mastered").length : 0;
   const sDone = map.quests.filter((q) => q.passed).length;
   const more = h("div", { class: "more-list" },
-    grammar ? moreRow("Grammar", fh?.placed && fh.topics.length ? `${gDone} of ${fh.topics.length} topics` : null, () => open("Grammar", () => [grammarCard(fh, { ...gctx, noNext: false })])) : null,
+    grammar ? moreRow("Grammar", fh?.placed && fh.topics.length ? grammarNote(fh.topics) : null, () => open("Grammar", () => [grammarCard(fh, { ...gctx, noNext: false })])) : null,
     moreRow("Stories", `${sDone} of ${map.quests.length} passed`, () => open("Stories", () => storiesScreen(d, play))),
     d.dueWords ? moreRow("Word review", `${d.dueWords} due`, () => swap(renderReview(home))) : null,
     moreRow("Grammar Rush", "10 timed sentences", () => open("Grammar Rush", async () => [await rushCard(swap, home)])),

@@ -91,8 +91,8 @@ export async function requireRole(role) {
     throw err;
   }
   if (s.role !== role) {
-    location.replace("/");
-    throw new Error("redirecting");
+    location.replace(s.role ? `/?wanted=${role}` : "/");
+    return new Promise(() => {}); // stop here quietly while the page changes
   }
   return s;
 }

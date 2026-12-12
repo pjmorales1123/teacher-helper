@@ -49,7 +49,7 @@ export async function playTopic(id, goHome, mode) {
     const sets = pack.gates?.[level] ?? [];
     const items = setNo < sets.length ? sets[setNo] : shuffle(sets[0] ?? []);
     if (!items.length) return show(h("div", { class: "card" }, h("p", {}, "No drills here yet."), homeBtn()));
-    play(items, `Drill ${level} of 3 · get 4 of 5`, async (out) => {
+    play(items, `Drill ${level}: get 4 of 5 right`, async (out) => {
       const before = row.state;
       const r = await record("gate", out, level);
       if (r.passed) return afterPass(level, before);
@@ -63,21 +63,21 @@ export async function playTopic(id, goHome, mode) {
   }
 
   function afterPass(level, before) {
-    if (row.state === "mastered" && before === "shaky") return show(winCard("Review passed", `${t.title} is back on track. It will come back in a later review.`, [homeBtn("Back to LEVELS")]));
-    if (row.state === "mastered" && before !== "mastered") return show(winCard("Topic mastered", `${t.title} is done. It will come back from time to time in short reviews.`, [homeBtn("Back to LEVELS")], { tier: "silver", glyph: "book" }));
+    if (row.state === "mastered" && before === "shaky") return show(winCard("Review passed", `${t.title} is back on track. It will come back in a later review.`, [btn("Back to LEVELS", goHome)]));
+    if (row.state === "mastered" && before !== "mastered") return show(winCard("Topic mastered", `${t.title} is done. It will come back from time to time in short reviews.`, [btn("Back to LEVELS", goHome)], { tier: "silver", glyph: "book" }));
     if (row.state === "story") return show(winCard("Drill 3 passed", "Next, go back to the story and use the rule there.", [btn("Back to the story", story)], { tier: "bronze", glyph: "check" }));
     if (row.gateLevel === level + 1) return show(winCard(`Drill ${level} passed`, `Next is drill ${level + 1}. The questions are a little harder.`, [btn(`Start drill ${level + 1}`, () => gates(level + 1, 0, 0))], { tier: "bronze", glyph: "check" }));
     show(winCard("Practice done", `Drill ${level} done. You had already passed it, so your place stays the same.`, [homeBtn()]));
   }
 
   function story() {
-    show(storyCard(t, true), h("div", { class: "card" }, h("h3", {}, "Back to the story"),
-      h("p", {}, "These questions use the rule inside the story. Miss at most one."),
+    show(levelSteps(4), h("div", { class: "card" }, h("h3", {}, "Last step: back to the story"),
+      h("p", {}, "These questions use the rule inside the story. You can miss one."),
       btn("Start", () => play(shuffle(pack.story), "Back to the story", async (out) => {
         const r = await record("story", out);
-        if (r.passed) return show(winCard("Story questions passed", "This topic now goes to Mixed practice. Pass it there 2 more times, without hints, to master it.", [homeBtn()]));
+        if (r.passed) return show(levelSteps(5), winCard("Topic learned", `You finished every step of ${t.title}. It will come back in mixed practice. Get it right there 2 more times to master it.`, [btn("Back to LEVELS", goHome)]));
         show(almostCard(r.codes, sayOf(), `You got ${out.correct} of ${out.answers.length}. Read the story again and try once more.`, "Try again", story));
-      }))));
+      }))), storyCard(t, true));
   }
 
   function start() {

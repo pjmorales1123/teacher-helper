@@ -45,7 +45,7 @@ export async function renderPlacement(onDone, onStep) {
       const skip = r.round === 1 && i === 0 && h("button", { onclick: async () => {
         await post("/api/student/levels/placement/skip");
         if (!(await grammarNext(root, onDone, onStep))) onDone();
-      } }, "Skip");
+      } }, "Skip this check");
       root.replaceChildren(h("div", { class: "view-in" },
         h("div", { class: "q-progress" },
           h("div", { class: "bar" }, h("div", { class: "fill", style: `width:${Math.round((100 * (i + 1)) / views.length)}%` })),

@@ -86,3 +86,16 @@ export async function withWaiting(promise, showWaiting, delay = 250) {
   const t = setTimeout(showWaiting, delay);
   try { return await promise; } finally { clearTimeout(t); }
 }
+
+/** "today", "yesterday", "5 days ago" for a YYYY-MM-DD day (or a timestamp). */
+export function ago(day) {
+  if (!day) return null;
+  const d = new Date(`${String(day).slice(0, 10)}T00:00:00`);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const n = Math.round((now - d) / 86400000);
+  if (Number.isNaN(n)) return String(day);
+  return n <= 0 ? "today" : n === 1 ? "yesterday" : n < 14 ? `${n} days ago` : d.toLocaleDateString();
+}
+
+/** One block around a cell's parts, so a stacked phone table keeps them together. */
+export const wrap = (...kids) => h("div", {}, ...kids.flat());

@@ -42,7 +42,7 @@ export function runItems(items, opts) {
     const item = items[index];
     const shown = Date.now();
     let response = null, done = false;
-    counter.textContent = `${index + 1} of ${items.length}`;
+    counter.textContent = `Question ${index + 1} of ${items.length}`;
     dots.set(index, "now");
     const fb = h("div");
     const last = index + 1 >= items.length;

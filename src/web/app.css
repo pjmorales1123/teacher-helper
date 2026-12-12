@@ -349,7 +349,7 @@ button.demo-teacher { width: 100%; margin-top: 10px; }
 .upnext .upnext-tag { font-size: .85rem; color: var(--muted); }
 .upnext h3 { font-size: 1.15rem; margin: 2px 0 4px; }
 .upnext p { color: var(--muted); margin: 0 0 12px; }
-.upnext button.go { width: 100%; padding: 13px; font-size: 1.05rem; }
+.upnext button.go, .rush-card button.go { width: 100%; padding: 13px; font-size: 1.05rem; margin: 4px 0 8px; }
 .lv-seg { display: flex; gap: 6px; overflow-x: auto; margin: 4px 0 12px; padding-bottom: 2px; scrollbar-width: none; }
 .lv-seg button { flex: 0 0 auto; border-radius: 8px; background: #fff; color: var(--muted); padding: 8px 14px; }
 .lv-seg button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -455,3 +455,23 @@ details.fold > .card { border: 0; box-shadow: none; margin: 0; padding-top: 0; }
 .help-bits { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 details.ftopic-group > summary { cursor: pointer; padding: 2px 0; }
 details.fold-inline > summary { cursor: pointer; padding: 8px 12px; }
+.center { text-align: center; }
+.brand-actions { display: flex; align-items: center; gap: 8px; }
+.brand-actions [data-install-slot]:empty { display: none; }
+.install-app.in-header { position: static; box-shadow: none; padding: 7px 12px; }
+@media (min-width: 900px) { .brand-actions { flex-direction: column; align-items: stretch; } .install-app.in-header { width: 100%; } }
+/* On a phone, a wide table reads better as one small card per row. */
+@media (max-width: 600px) {
+  table.stack-sm thead { display: none; }
+  table.stack-sm, table.stack-sm tbody, table.stack-sm tr, table.stack-sm td { display: block; width: 100%; }
+  table.stack-sm tr { padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  table.stack-sm tr:last-child { border-bottom: 0; }
+  table.stack-sm td { border: 0; padding: 2px 12px; }
+  table.stack-sm td[data-label] { display: grid; grid-template-columns: 96px 1fr; gap: 8px; align-items: baseline; }
+  table.stack-sm td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: .8rem; }
+  table.stack-sm td.cell-head { padding-bottom: 6px; font-weight: 600; }
+  table.stack-sm td.cell-head .muted { font-weight: 400; }
+  .tiles-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tiles-3 > .card { padding: 10px; margin: 0; }
+  .tiles-3 .stat { font-size: 1.3rem; }
+}

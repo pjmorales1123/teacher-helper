@@ -23,9 +23,9 @@ export const pct = (rate) => `${Math.round(rate * 100)}%`;
 export const day = (iso) => (iso ? fmtDate(iso).split(",")[0] : "");
 
 /** Simple table, or a muted note when there are no rows. */
-export function table(headers, rows, empty = "Nothing yet.") {
+export function table(headers, rows, empty = "Nothing yet.", cls = "") {
   if (!rows.length) return h("p", { class: "muted", style: "padding:12px" }, empty);
-  return h("table", {}, h("thead", {}, h("tr", {}, ...headers.map((t) => h("th", {}, t)))), h("tbody", {}, ...rows));
+  return h("table", cls ? { class: cls } : {}, h("thead", {}, h("tr", {}, ...headers.map((t) => h("th", {}, t)))), h("tbody", {}, ...rows));
 }
 
 export const card = (title, ...children) => h("div", { class: "card table-wrap" }, h("h3", { style: "padding:12px 12px 0" }, title), ...children);

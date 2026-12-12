@@ -1,8 +1,8 @@
 // Class view: flags that need the teacher, stuck students, weak topics, common mistakes, then every student.
 import { get } from "../../api.js";
-import { h } from "../../ui.js";
+import { ago, h, wrap } from "../../ui.js";
 import { withSection } from "../../section.js";
-import { card, day, flagCard, pct, stageLabel, table } from "./common.js";
+import { card, flagCard, pct, stageLabel, table } from "./common.js";
 
 const link = (text, onclick) => h("a", { href: "#", onclick: (e) => { e.preventDefault(); onclick(); } }, text);
 
@@ -26,16 +26,16 @@ function studentRow(s, nav) {
   const muted = (t) => h("span", { class: "muted" }, t);
   const help = [
     s.flags ? h("span", { class: "badge missing" }, `${s.flags} to check`) : null,
-    s.stuck.length ? h("span", { class: "fchip shaky" }, `stuck: ${s.stuck.join(", ")}`) : null,
+    s.stuck.length ? h("span", { class: "fchip shaky", title: s.stuck.join(", ") }, s.stuck.length === 1 ? `stuck: ${s.stuck[0]}` : `stuck on ${s.stuck.length} topics`) : null,
     s.missions.length ? h("span", { class: "small muted" }, `catch-up: ${s.missions.join(", ")}`) : null,
     s.shaky ? h("span", { class: "small muted" }, `${s.shaky} to review`) : null].filter(Boolean);
   return h("tr", {},
-    h("td", {}, link(s.name, () => nav.student(s.id)), h("div", { class: "muted small" }, s.section)),
-    h("td", {}, s.placed ? [h("span", { class: "nowrap" }, s.main?.name ?? stageLabel(s.stage)), h("div", { class: "muted small" }, s.main?.title ?? "")] : muted("not placed yet")),
-    h("td", {}, s.stageTopics ? h("span", { class: `heat ${s.mastered === s.stageTopics ? "h2" : s.mastered ? "h1" : "h0"}` }, `${s.mastered} of ${s.stageTopics}`) : muted("–")),
-    h("td", { class: "small" }, s.doing ?? muted("–")),
-    h("td", { class: "small" }, help.length ? h("div", { class: "help-bits" }, ...help) : muted("–")),
-    h("td", { class: "small" }, s.lastActive ? day(s.lastActive) : muted("never")));
+    h("td", { class: "cell-head" }, link(s.name, () => nav.student(s.id)), h("div", { class: "muted small" }, s.section)),
+    h("td", { "data-label": "Level" }, wrap(s.placed ? [h("span", { class: "nowrap" }, s.main?.name ?? stageLabel(s.stage)), h("div", { class: "muted small" }, s.main?.title ?? "")] : muted("not placed yet"))),
+    h("td", { "data-label": "Topics done" }, wrap(s.stageTopics ? h("span", { class: `heat ${s.mastered === s.stageTopics ? "h2" : s.mastered ? "h1" : "h0"}` }, `${s.mastered} of ${s.stageTopics}`) : muted("–"))),
+    h("td", { class: "small", "data-label": "Learning now" }, wrap(s.doing ?? muted("–"))),
+    h("td", { class: "small", "data-label": "Needs help" }, wrap(help.length ? h("div", { class: "help-bits" }, ...help) : muted("–"))),
+    h("td", { class: "small", "data-label": "Last active" }, wrap(s.lastActive ? ago(s.lastActive) : muted("never"))));
 }
 
 export async function renderClass(nav) {
@@ -46,7 +46,7 @@ export async function renderClass(nav) {
     needsYou(o, nav),
     card("Students",
       table(["Student", "Level", "Topics done", "Learning now", "Needs help", "Last active"],
-        o.students.map((s) => studentRow(s, nav)), "Add students first.")),
+        o.students.map((s) => studentRow(s, nav)), "Add students first.", "stack-sm")),
     h("div", { class: "cols-2", style: "margin-top:14px" },
       card("Weakest topics (last 2 weeks)",
         h("p", { class: "muted small", style: "padding:0 12px" }, "Most wrong answers. Good for re-teaching the class."),

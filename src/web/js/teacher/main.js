@@ -66,3 +66,8 @@ if (health.passwordIsDefault) {
   );
 }
 show(views[location.hash.slice(1)] ? location.hash.slice(1) : "overview");
+// A link or the browser's Back button can change the hash without a reload.
+window.addEventListener("hashchange", () => {
+  const name = location.hash.slice(1);
+  if (views[name] && name !== active) show(name);
+});

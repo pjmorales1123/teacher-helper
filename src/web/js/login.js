@@ -7,10 +7,24 @@ const forms = { student: document.getElementById("student-form"), teacher: docum
 const tabs = { student: document.getElementById("as-student"), teacher: document.getElementById("as-teacher") };
 document.getElementById("logo").replaceWith(logoEl(64));
 
+// Someone else may still be signed in on a shared device: say so instead of opening their app.
+const wanted = new URLSearchParams(location.search).get("wanted");
 get("/api/auth/session").then((s) => {
-  if (s.role === "teacher") location.replace("/teacher");
-  if (s.role === "student") location.replace("/student");
+  if (!s.role) return;
+  if (wanted && wanted !== s.role) return showSignedIn(s);
+  location.replace(s.role === "teacher" ? "/teacher" : "/student");
 }).catch(() => {});
+
+function showSignedIn(s) {
+  const who = s.role === "teacher" ? "the teacher" : (s.studentId ? `student ${s.studentId}` : "a student");
+  const box = h("div", { class: "card notice signed-in-note" },
+    h("p", {}, `This device is still signed in as ${who}.`),
+    h("div", { class: "row" },
+      h("button", { class: "primary", onclick: async () => { await post("/api/auth/logout").catch(() => {}); location.replace("/"); } }, "Sign out"),
+      h("button", { onclick: () => location.replace(s.role === "teacher" ? "/teacher" : "/student") }, s.role === "teacher" ? "Open teacher view" : "Go back")));
+  document.querySelector(".signin-brand").after(box);
+  if (wanted === "teacher") pick("teacher");
+}
 
 function pick(role) {
   for (const r of ["student", "teacher"]) {
