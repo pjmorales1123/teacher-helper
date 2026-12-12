@@ -1,6 +1,6 @@
 // Cookie sessions. One teacher (password from .env) and students who sign in with
 // their ID and PIN. Sessions are kept in SQLite once initSessions(db) has run.
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
 import type { Db } from "../db/connection.ts";
 import { memoryStore, sqliteStore, type Session, type SessionStore } from "./session-store.ts";
@@ -13,10 +13,46 @@ const HOUR = 60 * 60 * 1000;
 export const SESSION_TTL_MS = { student: 30 * 24 * HOUR, teacher: 12 * HOUR } as const;
 
 let store: SessionStore = memoryStore();
+/** Set in demo mode: sessions are signed tokens in the cookie itself, so any server instance can read them. */
+let signingKey: Buffer | null = null;
 
-/** Keep sessions in the database so restarts do not sign everyone out. */
-export function initSessions(db: Db): void {
+/**
+ * Keep sessions in the database so restarts do not sign everyone out.
+ * With `signedSecret` (the hosted demo), sessions are signed cookies instead: a hosted
+ * demo runs on several short-lived server instances that do not share a database.
+ */
+export function initSessions(db: Db, opts: { signedSecret?: string } = {}): void {
   store = sqliteStore(db);
+  signingKey = opts.signedSecret ? createHmac("sha256", "teacher-helper-session").update(opts.signedSecret).digest() : null;
+}
+
+const b64 = (s: string): string => Buffer.from(s).toString("base64url");
+const sign = (body: string): string => createHmac("sha256", signingKey!).update(body).digest("base64url");
+
+function signToken(s: StoredLike): string {
+  const body = b64(JSON.stringify({ r: s.role, s: s.studentId, e: s.expiresAt }));
+  return `${body}.${sign(body)}`;
+}
+
+interface StoredLike extends Session { expiresAt: number }
+
+/** Reads a signed token; null when it is forged, malformed or expired. */
+export function readSignedToken(token: string, now = Date.now()): StoredLike | null {
+  if (!signingKey) return null;
+  const [body, mac] = token.split(".");
+  if (!body || !mac || !safeEqual(mac, sign(body))) return null;
+  try {
+    const v = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as { r?: unknown; s?: unknown; e?: unknown };
+    if ((v.r !== "teacher" && v.r !== "student") || typeof v.e !== "number" || v.e <= now) return null;
+    return { role: v.r, studentId: typeof v.s === "string" ? v.s : null, expiresAt: v.e };
+  } catch {
+    return null;
+  }
+}
+
+/** The raw session token of this request (demo replay keeps it to sign in again on another instance). */
+export function sessionToken(req: Request): string | null {
+  return readCookie(req);
 }
 
 export function safeEqual(a: string, b: string): boolean {
@@ -43,13 +79,17 @@ function setCookie(res: Response, token: string, maxAgeMs: number): void {
 
 export function currentSession(req: Request): Session | null {
   const token = readCookie(req);
-  const s = token ? store.get(token, Date.now()) : null;
+  const s = token ? (signingKey ? readSignedToken(token) : store.get(token, Date.now())) : null;
   return s ? { role: s.role, studentId: s.studentId } : null;
 }
 
 export function startSession(res: Response, session: Session): void {
-  const token = randomBytes(24).toString("hex");
   const ttl = SESSION_TTL_MS[session.role];
+  if (signingKey) {
+    setCookie(res, signToken({ ...session, expiresAt: Date.now() + ttl }), ttl);
+    return;
+  }
+  const token = randomBytes(24).toString("hex");
   store.put(token, { ...session, expiresAt: Date.now() + ttl });
   setCookie(res, token, ttl);
 }
@@ -61,17 +101,21 @@ export function startSession(res: Response, session: Session): void {
 export function refreshSession(req: Request, res: Response): void {
   const token = readCookie(req);
   const now = Date.now();
-  const s = token ? store.get(token, now) : null;
+  const s = token ? (signingKey ? readSignedToken(token, now) : store.get(token, now)) : null;
   if (!token || !s || s.role !== "student") return;
   const ttl = SESSION_TTL_MS.student;
   if (s.expiresAt - now > ttl / 2) return;
+  if (signingKey) {
+    setCookie(res, signToken({ ...s, expiresAt: now + ttl }), ttl);
+    return;
+  }
   store.touch(token, now + ttl);
   setCookie(res, token, ttl);
 }
 
 export function endSession(req: Request, res: Response): void {
   const token = readCookie(req);
-  if (token) store.remove(token);
+  if (token && !signingKey) store.remove(token);
   setCookie(res, "", 0);
 }
 

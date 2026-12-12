@@ -22,6 +22,8 @@ import { levelsTeacherRoutes } from "./levels/teacher-routes.ts";
 import { loadBanks } from "./levels/grammar/bank.ts";
 import { loadFoundations, withStoryItems } from "./levels/foundations/bank.ts";
 import { initSessions } from "./services/auth.ts";
+import { mountDemoReplay } from "./demo/replay.ts";
+import { demoFlags } from "./demo/flags.ts";
 import { addDemoSeeder, seedDemo } from "./demo/seed.ts";
 import { seedFoundationsDemo } from "./levels/foundations/demo.ts";
 import { setupRoutes } from "./lan/setup-routes.ts";
@@ -40,7 +42,9 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
   const app = express();
   app.disable("x-powered-by");
   if (config.demo) app.set("trust proxy", true); // hosted demo sits behind an HTTPS proxy
-  initSessions(db);
+  // The hosted demo runs on several short-lived servers: sessions there are signed
+  // cookies, so any server can read them (the LAN server keeps its session table).
+  initSessions(db, config.demo ? { signedSecret: process.env.SESSION_SECRET || `levels-demo:${process.env.VERCEL_PROJECT_ID ?? "local"}` } : {});
   app.use(express.json({ limit: "12mb" }));
   const banks = loadBanks();
   const fbank = loadFoundations(banks);
@@ -53,6 +57,10 @@ export function createApp({ config, db, ai, storage }: AppDeps): express.Express
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, aiBackend: config.aiBackend, passwordIsDefault: config.teacherPasswordIsDefault, demo: config.demo });
   });
+  if (config.demo) {
+    demoFlags.lenientKeys = true;
+    mountDemoReplay(app);
+  }
   app.use("/api/auth", authRoutes(db, config));
   app.use("/api/students", studentRoutes(db));
   app.use("/api/activities", activityRoutes(db));

@@ -1,4 +1,5 @@
 // Stage Challenge and Checkpoint: picked and graded on the server, answers never sent before the end.
+import { demoFlags } from "../../demo/flags.ts";
 import { getSetting, type Db } from "../../db/connection.ts";
 import { getStudent } from "../../features/students/repo.ts";
 import { bad } from "../../lib/http.ts";
@@ -55,15 +56,24 @@ export function startTest(db: Db, bank: FBank, sid: string, kind: TestKind, pin:
 }
 
 export function finishTest(db: Db, bank: FBank, sid: string, id: number, answers: unknown) {
-  const row = db.prepare("SELECT * FROM lf_tests WHERE id = ? AND student_id = ?").get(id, sid) as TestRow | undefined;
+  let row = db.prepare("SELECT * FROM lf_tests WHERE id = ? AND student_id = ?").get(id, sid) as TestRow | undefined;
+  if (demoFlags.lenientKeys && (!row || row.finished_at)) {
+    // Hosted demo replay: test ids and questions differ on a fresh demo server.
+    row = db.prepare("SELECT * FROM lf_tests WHERE student_id = ? AND finished_at IS NULL ORDER BY id DESC").get(sid) as TestRow | undefined;
+  }
   if (!row) bad("Test not found.");
   if (row.finished_at) bad("This test is already finished.");
-  const keys = new Set(JSON.parse(row.keys) as string[]);
-  const scored = scoreAnswers(bank, answers).filter((s) => keys.has(s.key));
+  const test = row;
+  let keys = new Set(JSON.parse(row.keys) as string[]);
+  let scored = scoreAnswers(bank, answers).filter((s) => keys.has(s.key));
+  if (demoFlags.lenientKeys && !scored.length) {
+    scored = scoreAnswers(bank, answers).filter((s) => s.item.stage <= test.stage).slice(0, test.total);
+    keys = new Set(scored.map((s) => s.key));
+  }
   storeAnswers(db, sid, row.kind, scored, answers);
   const score = scored.filter((s) => s.correct).length;
   const passed = row.kind === "challenge" ? score >= Math.ceil(row.total * CHALLENGE.pass) : score >= CHECKPOINT.pass;
-  db.prepare("UPDATE lf_tests SET score = ?, passed = ?, finished_at = datetime('now') WHERE id = ?").run(score, passed ? 1 : 0, id);
+  db.prepare("UPDATE lf_tests SET score = ?, passed = ?, finished_at = datetime('now') WHERE id = ?").run(score, passed ? 1 : 0, row.id);
   const today = todayLocal();
   let rankUp: number | null = null;
   const missions: string[] = [];

@@ -1,4 +1,56 @@
 // Tiny fetch wrapper. Every call returns parsed JSON or throws Error(message).
+
+// Hosted demo only: the demo runs on several short-lived servers that do not share
+// data. This browser keeps a journal of its own changes; when a server says it has
+// not seen all of them (409 demo-replay), the journal is sent to it and the request
+// is tried again. The school LAN server never sends x-demo-instance, so none of this
+// runs there.
+const DEMO_ON = "demo-on";
+const DEMO_JOURNAL = "demo-journal";
+const DEMO_BROWSER = "demo-browser";
+let demoOn = localStorage.getItem(DEMO_ON) === "1";
+const journal = () => { try { return JSON.parse(localStorage.getItem(DEMO_JOURNAL) || "[]"); } catch { return []; } };
+function browserId() {
+  let id = localStorage.getItem(DEMO_BROWSER);
+  if (!id) { id = crypto.randomUUID?.() ?? `b${Date.now()}${Math.random().toString(36).slice(2)}`; localStorage.setItem(DEMO_BROWSER, id); }
+  return id;
+}
+let writes = Promise.resolve(); // changes go one at a time so the journal order matches the server's
+
+/** fetch() for /api paths, with the hosted demo's journal kept in step. */
+export function apiFetch(path, init = {}) {
+  const method = (init.method || "GET").toUpperCase();
+  if (method === "GET" || method === "HEAD") return demoSend(path, init, method);
+  const run = writes.then(() => demoSend(path, init, method));
+  writes = run.catch(() => undefined);
+  return run;
+}
+
+async function demoSend(path, init, method) {
+  const send = () => {
+    const headers = { ...(init.headers || {}) };
+    if (demoOn) { headers["x-demo-browser"] = browserId(); headers["x-demo-journal"] = String(journal().length); }
+    return fetch(path, { ...init, headers });
+  };
+  let res = await send();
+  if (!demoOn && res.headers.get("x-demo-instance")) { demoOn = true; localStorage.setItem(DEMO_ON, "1"); }
+  if (res.status === 409 && demoOn) {
+    const d = await res.clone().json().catch(() => ({}));
+    if (d.error === "demo-replay") {
+      await fetch("/api/demo/replay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ browser: browserId(), entries: journal() }) });
+      res = await send();
+    }
+  }
+  const as = res.headers.get("x-demo-as");
+  if (demoOn && as && res.ok && method !== "GET") {
+    const body = typeof init.body === "string" && init.body.length < 100_000 ? JSON.parse(init.body) : undefined;
+    const list = journal();
+    list.push({ method, path, body, as });
+    try { localStorage.setItem(DEMO_JOURNAL, JSON.stringify(list)); } catch { /* storage full: keep going */ }
+  }
+  return res;
+}
+
 export async function api(method, path, body) {
   const init = { method, headers: {} };
   if (body !== undefined) {
@@ -7,7 +59,7 @@ export async function api(method, path, body) {
   }
   let res;
   try {
-    res = await fetch(path, init);
+    res = await apiFetch(path, init);
   } catch {
     throw new Error("Cannot reach the server. Is it still running?");
   }

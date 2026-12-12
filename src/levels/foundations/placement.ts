@@ -6,9 +6,10 @@ import { countAttempts, getProgress, updateProgress } from "../repo.ts";
 import type { FBank } from "./bank.ts";
 import { stageName } from "./meta.ts";
 import { addPart, getState, saveTopic, setState, topicRow } from "./repo.ts";
-import { combineRank, newPlacement, placementNext, type PlacementState } from "./rules.ts";
+import { PLACEMENT, combineRank, newPlacement, placementNext, type PlacementState } from "./rules.ts";
 import { scoreAnswers, storeAnswers } from "./score.ts";
 import { placementRound, toPublic } from "./select.ts";
+import { demoFlags } from "../../demo/flags.ts";
 
 type Live = PlacementState & { keys?: string[]; used?: string[] };
 
@@ -32,7 +33,11 @@ export function placementRoundFor(db: Db, bank: FBank, sid: string) {
 export function answerPlacement(db: Db, bank: FBank, sid: string, answers: unknown) {
   const s = load(db, sid);
   const keys = new Set(s.keys ?? []);
-  const scored = scoreAnswers(bank, answers).filter((x) => keys.has(x.key));
+  let scored = scoreAnswers(bank, answers).filter((x) => keys.has(x.key));
+  if (demoFlags.lenientKeys && !scored.length) {
+    // Hosted demo replay: this server picked other questions than the ones answered.
+    scored = scoreAnswers(bank, answers).filter((x) => x.item.stage === s.stage).slice(0, PLACEMENT.size);
+  }
   storeAnswers(db, sid, "placement", scored, answers);
   for (const x of scored) {
     if (x.code) s.codes[x.code] = (s.codes[x.code] ?? 0) + 1;

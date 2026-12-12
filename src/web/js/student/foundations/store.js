@@ -1,5 +1,5 @@
 // Grammar Foundations on the device: cached home and packs, the offline outbox, sync, and optimistic local state.
-import { get } from "../../api.js";
+import { apiFetch, get } from "../../api.js";
 
 const BASE = "/api/student/levels/foundations";
 const OUTBOX = "lf_outbox";
@@ -59,7 +59,7 @@ async function sendBatch() {
   if (!batch.length) return null;
   let res;
   try {
-    const r = await fetch(`${BASE}/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ events: batch }) });
+    const r = await apiFetch(`${BASE}/sync`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ events: batch }) });
     if (!r.ok) return null;
     res = await r.json();
   } catch {
