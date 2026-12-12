@@ -6,42 +6,53 @@ import { loadHome } from "../foundations/store.js";
 import { itemView } from "./items.js";
 
 /** True (and the grammar placement shown) when grammar still needs placing; the combined result comes at its end. */
-async function grammarNext(root, onDone) {
+async function grammarNext(root, onDone, onStep) {
   const g = await loadHome();
   if (!g || g.offline || g.data.placed) return false;
-  root.replaceChildren(grammarPlacement(onDone, { afterReading: true }));
+  onStep?.(2);
+  root.replaceChildren(grammarPlacement(onDone, { afterReading: true, onStep }));
   return true;
 }
 
-export async function renderPlacement(onDone) {
+/** Reading placement, one question at a time; each round climbs a level while two of three are right. */
+export async function renderPlacement(onDone, onStep) {
   const root = h("div");
+  const finish = async (res) => {
+    if (await grammarNext(root, onDone, onStep)) return;
+    root.replaceChildren(h("div", { class: "card result passed view-in" },
+      h("h2", {}, `Your rank: ${res.levelName}`),
+      h("p", {}, "Your stories now match where you are. Pass the Challenge to rank up."),
+      h("button", { class: "primary", onclick: onDone }, "Open my LEVELS")));
+  };
   async function round() {
     const r = await get("/api/student/levels/placement");
     const views = r.items.map((it) => ({ it, v: itemView(it) }));
-    const submit = h("button", { class: "primary", onclick: () => busy(submit, async () => {
-      const answers = {};
-      for (const { it, v } of views) {
-        const a = v.answer();
-        if (a === null) throw new Error("Answer all three questions first.");
-        answers[it.id] = a;
-      }
-      const res = await post("/api/student/levels/placement", { answers });
-      if (res.done) {
-        if (await grammarNext(root, onDone)) return;
-        root.replaceChildren(h("div", { class: "card result passed" },
-          h("h2", {}, `Rank: ${res.levelName}`),
-          h("p", {}, "This is where the quests match you right now. Pass the Challenge to rank up."),
-          h("button", { class: "primary", onclick: onDone }, "Open my map")));
-      } else {
-        await round();
-      }
-    }) }, "Submit answers");
-    root.replaceChildren(
-      h("div", { class: "card" }, h("h2", {}, "Where do I start?"),
-        h("p", { class: "muted" }, `Round ${r.round}. Answer three quick questions. Get two right to climb to the next round.`)),
-      ...views.map(({ v }) => h("div", { class: "card" }, v.el)),
-      h("div", { class: "row" }, submit,
-        r.round === 1 && h("button", { onclick: async () => { await post("/api/student/levels/placement/skip"); if (!(await grammarNext(root, onDone))) onDone(); } }, "Skip, start at Warrior")));
+    let i = 0;
+    const show = () => {
+      const { v } = views[i];
+      const last = i === views.length - 1;
+      const msg = h("p", { class: "form-msg small" });
+      const next = h("button", { class: "primary", onclick: () => {
+        if (v.answer() === null) { msg.textContent = "Pick an answer first."; return; }
+        if (!last) { i++; show(); return; }
+        busy(next, async () => {
+          const answers = {};
+          for (const x of views) answers[x.it.id] = x.v.answer();
+          const res = await post("/api/student/levels/placement", { answers });
+          if (res.done) await finish(res); else await round();
+        });
+      } }, last ? "Check my answers" : "Next");
+      const skip = r.round === 1 && i === 0 && h("button", { onclick: async () => {
+        await post("/api/student/levels/placement/skip");
+        if (!(await grammarNext(root, onDone, onStep))) onDone();
+      } }, "Skip");
+      root.replaceChildren(h("div", { class: "view-in" },
+        h("div", { class: "q-progress" },
+          h("div", { class: "bar" }, h("div", { class: "fill", style: `width:${Math.round((100 * (i + 1)) / views.length)}%` })),
+          h("span", { class: "q-count" }, `Round ${r.round} · ${i + 1} of ${views.length}`)),
+        h("div", { class: "card q-card" }, v.el, msg, h("div", { class: "q-actions" }, next, skip))));
+    };
+    show();
   }
   await round();
   return root;

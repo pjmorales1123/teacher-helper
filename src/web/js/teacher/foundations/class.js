@@ -11,8 +11,17 @@ function needsYou(o, nav) {
   return h("div", { class: "card" }, h("h3", {}, `Needs you (${o.flags.length})`),
     h("p", { class: "muted small" }, "These are signals, not verdicts. The app never takes a rank, score or XP away on its own. ",
       "You look, you decide: Dismiss if it is fine, or ask the student to re-sit a grammar Challenge."),
-    o.flags.length ? h("div", { class: "fflags" }, ...o.flags.map((f) => flagCard(f, nav.class, { showName: true, open: nav.student })))
-      : h("p", { class: "muted" }, "Nothing to check right now."));
+    o.flags.length ? flagList(o.flags, nav) : h("p", { class: "muted" }, "Nothing to check right now."));
+}
+
+/** The first three flags, with the rest one click away so the class table stays near the top. */
+function flagList(flags, nav) {
+  const el = h("div", { class: "fflags" }, ...flags.slice(0, 3).map((f) => flagCard(f, nav.class, { showName: true, open: nav.student })));
+  if (flags.length > 3) {
+    const more = h("button", { onclick: () => { more.replaceWith(...flags.slice(3).map((f) => flagCard(f, nav.class, { showName: true, open: nav.student }))); } }, `Show ${flags.length - 3} more`);
+    el.append(more);
+  }
+  return el;
 }
 
 function studentRow(s, nav) {

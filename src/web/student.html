@@ -14,18 +14,21 @@
 <meta name="apple-mobile-web-app-title" content="LEVELS">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body>
+<body class="student">
 <div class="shell">
   <aside class="side">
     <div class="brand">
-      <h1 id="who">My work <span class="sub" id="section"></span></h1>
-      <button id="logout">Sign out</button>
+      <div class="st-head">
+        <span class="avatar" id="avatar">·</span>
+        <div><div class="st-name" id="who">Welcome</div><div class="st-sub" id="section"></div></div>
+      </div>
+      <button id="logout" class="icon-btn" title="Sign out">Sign out</button>
     </div>
     <nav class="tabs" id="tabs">
-      <button data-tab="work" class="active">Required work</button>
-      <button data-tab="levels">LEVELS</button>
-      <button data-tab="claims">Effort claims</button>
-      <button data-tab="grades">My grades</button>
+      <button data-tab="levels" class="active"><span class="ti" aria-hidden="true">🏆</span>LEVELS</button>
+      <button data-tab="work"><span class="ti" aria-hidden="true">📝</span>My work</button>
+      <button data-tab="claims"><span class="ti" aria-hidden="true">✋</span>Effort claims</button>
+      <button data-tab="grades"><span class="ti" aria-hidden="true">📊</span>Grades</button>
     </nav>
     <p class="foot muted small">Student view</p>
   </aside>

@@ -9,6 +9,7 @@ import { renderGrading } from "./grading.js";
 import { renderOverview } from "./overview.js";
 import { renderStudents } from "./students.js";
 import { renderLevelsTeacher } from "./levels/index.js";
+import { logoEl } from "../levels-art/index.js";
 
 const views = {
   overview: renderOverview,
@@ -25,9 +26,10 @@ const tabs = document.getElementById("tabs");
 
 async function show(name) {
   for (const b of tabs.querySelectorAll("button")) b.classList.toggle("active", b.dataset.tab === name);
-  clear(view).append(h("p", { class: "muted" }, "Loading…"));
+  clear(view).append(h("div", { class: "loading" }, "Loading…"));
   try {
     const content = await views[name]();
+    content.classList.add("view-in");
     clear(view).append(content);
   } catch (err) {
     clear(view).append(h("p", { class: "muted" }, err.message));
@@ -53,9 +55,10 @@ export async function refreshSections() {
 }
 picker.addEventListener("change", () => { setSection(picker.value); show(active); });
 
+document.getElementById("logo").replaceWith(logoEl(36));
 await requireRole("teacher");
 const health = await get("/api/health").catch(() => ({}));
-document.getElementById("ai-backend").textContent = `AI: ${health.aiBackend ?? "?"} CLI`;
+document.getElementById("ai-backend").textContent = health.demo ? "Demo class" : `AI: ${health.aiBackend ?? "?"} CLI`;
 if (health.passwordIsDefault) {
   document.getElementById("notice").append(
     h("div", { class: "notice" }, "TEACHER_PASSWORD is not set in .env. Set one before students connect."),

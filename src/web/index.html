@@ -14,30 +14,31 @@
 <meta name="apple-mobile-web-app-title" content="LEVELS">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
-<body>
-<main class="login">
-  <h1>Teacher Helper</h1>
-  <p class="muted">Never miss student effort.</p>
-  <section id="demo" class="card notice" hidden></section>
-  <div class="cols-2">
-    <section class="card">
-      <h2>Student sign-in</h2>
-      <form id="student-form">
-        <div class="field"><label for="sid">Student ID</label><input id="sid" name="id" autocomplete="username" required></div>
-        <div class="field"><label for="spin">PIN</label><input id="spin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required></div>
-        <button class="primary" type="submit">Sign in as student</button>
-      </form>
-    </section>
-    <section class="card">
-      <h2>Teacher sign-in</h2>
-      <form id="teacher-form">
-        <div class="field"><label for="tpass">Password</label><input id="tpass" name="password" type="password" autocomplete="current-password" required></div>
-        <button type="submit">Sign in as teacher</button>
-      </form>
-    </section>
+<body class="signin">
+<main class="signin-wrap">
+  <header class="signin-brand">
+    <span id="logo"></span>
+    <h1>LEVELS</h1>
+    <p>Read, practise grammar, and rank up. With Teacher Helper.</p>
+  </header>
+  <div class="seg" role="tablist" aria-label="Who is signing in">
+    <button type="button" role="tab" id="as-student" class="on" aria-selected="true">I'm a student</button>
+    <button type="button" role="tab" id="as-teacher" aria-selected="false">I'm the teacher</button>
   </div>
-  <p id="msg" class="small" role="alert"></p>
-  <p class="small muted"><a href="/setup">Set up this app on a phone or laptop</a></p>
+  <section class="card signin-card">
+    <form id="student-form">
+      <div class="field"><label for="sid">Student ID</label><input id="sid" name="id" autocomplete="username" autocapitalize="characters" placeholder="e.g. 2026-0141" required></div>
+      <div class="field"><label for="spin">PIN</label><input id="spin" class="pin-input" name="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required></div>
+      <button class="primary" type="submit">Start</button>
+    </form>
+    <form id="teacher-form" hidden>
+      <div class="field"><label for="tpass">Teacher password</label><input id="tpass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit">Open teacher view</button>
+    </form>
+    <p id="msg" class="form-msg small" role="alert"></p>
+  </section>
+  <section id="demo" class="demo-box" hidden></section>
+  <p class="signin-foot small muted"><a href="/setup">Install on a phone or laptop</a></p>
 </main>
 <script type="module" src="/js/login.js"></script>
 <script type="module" src="/js/pwa.js"></script>

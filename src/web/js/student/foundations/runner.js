@@ -67,7 +67,7 @@ export function runItems(items, opts) {
       nextBtn.hidden = false;
       nextBtn.focus();
     }
-    slot.replaceChildren(h("div", { class: "card lf-q" }, view.el, fb, h("div", { class: "row", style: "margin-top:10px" }, go, nextBtn)));
+    slot.replaceChildren(h("div", { class: "card lf-q q-card view-in" }, view.el, fb, h("div", { class: "q-actions" }, go, nextBtn)));
   }
 
   function advance() {

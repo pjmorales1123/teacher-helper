@@ -21,7 +21,7 @@ export async function playTopic(id, goHome, mode) {
   const sayOf = (item) => (code) => sayFor(t.mistakes, item ?? { topic: id }, code);
   const homeBtn = (label = "Back to LEVELS") => h("button", { onclick: goHome }, label);
   const btn = (label, fn, primary = true) => h("button", { class: primary ? "primary" : "", onclick: fn }, label);
-  const play = (items, heading, onDone) => show(levelSteps(row.state === "story" ? 4 : row.gateLevel), runItems(items, { practice: true, mistakes: t.mistakes, heading, onDone }));
+  const play = (items, heading, onDone, steps = true) => show(steps ? levelSteps(row.state === "story" ? 4 : row.gateLevel) : null, runItems(items, { practice: true, mistakes: t.mistakes, heading, onDone }));
 
   /** Sends one event (or queues it offline) and moves the local row on. */
   async function record(kind, out, level) {
@@ -35,13 +35,13 @@ export async function playTopic(id, goHome, mode) {
 
   function hook() {
     show(storyCard(t), h("div", { class: "card" }, h("p", {}, "Read the story first. Then answer two quick questions about it."),
-      btn("I read it — ask me", () => play(pack.read, "About the story", async (out) => { if (out.answers.length) await record("read", out); learn(); }))));
+      btn("I read it — ask me", () => play(pack.read, "About the story", async (out) => { if (out.answers.length) await record("read", out); learn(); }, false))));
   }
 
   function learn() {
     show(lessonCard(t), h("div", { class: "card" }, h("p", {}, "Read the rule and the examples. Then check yourself."),
       btn(pack.check?.length ? "Check myself" : `Start level ${row.gateLevel}`, () => (pack.check?.length
-        ? play(pack.check, "Check yourself", async (out) => { await record("check", out); gates(row.gateLevel, 0, row.gateMisses); })
+        ? play(pack.check, "Check yourself", async (out) => { await record("check", out); gates(row.gateLevel, 0, row.gateMisses); }, false)
         : gates(row.gateLevel, 0, row.gateMisses)))));
   }
 

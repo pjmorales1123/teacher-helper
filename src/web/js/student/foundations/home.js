@@ -47,7 +47,8 @@ export function grammarCard(fh, ctx) {
   const p = fh.parts ?? {};
   if (p.reading && !p.grammar) card.append(h("div", { class: "notice" }, `Reading part of the ${ctx.levelName ?? ""} Challenge passed. Pass the grammar part to rank up.`));
   const n = fh.next;
-  card.append(n && n.kind !== "done"
+  if (ctx.noNext && n && n.kind !== "done") { /* the LEVELS home shows it in its Up next card */ }
+  else card.append(n && n.kind !== "done"
     ? h("button", { class: "primary lf-big", onclick: () => openStep(n.kind, n.topic, fh, ctx) }, h("span", { class: "muted small lf-next" }, "NEXT UP"), n.label.replace(/\b1 items\b/, "1 item"))
     : h("p", { class: "small" }, fh.written ? "All grammar here is done for now. Quick reviews will come back to keep it sharp." : "You are past the grammar lessons written so far. Quick reviews keep your skills sharp."));
   if (fh.topics.length) card.append(h("div", { class: "lf-path" }, ...fh.topics.map((t) => topicBtn(t, fh, ctx))));

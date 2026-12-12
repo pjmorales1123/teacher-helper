@@ -37,7 +37,8 @@ async function demoSend(path, init, method) {
   if (res.status === 409 && demoOn) {
     const d = await res.clone().json().catch(() => ({}));
     if (d.error === "demo-replay") {
-      await fetch("/api/demo/replay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ browser: browserId(), entries: journal() }) });
+      const r = await fetch("/api/demo/replay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ browser: browserId(), entries: journal() }) });
+      await r.json().catch(() => null);
       res = await send();
     }
   }

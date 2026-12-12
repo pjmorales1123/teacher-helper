@@ -19,14 +19,14 @@ export function grammarPlacement(goHome, opts = {}) {
     h("div", { class: "row" }, retry(fn), h("button", { onclick: goHome }, "Back"))));
 
   body.append(h("div", { class: "card" },
-    h("h2", {}, opts.afterReading ? "Reading part done! Now grammar." : "Find your grammar starting point"),
-    h("p", {}, "About 5 minutes. Rounds of 4 quick questions. No hints — just do your best. When you do well, the next round gets harder."),
-    h("button", { class: "primary", onclick: () => round() }, "Start")));
+    h("h2", {}, opts.afterReading ? "Reading part done! 🎉" : "Find your grammar starting point"),
+    h("p", {}, opts.afterReading ? "Now a few grammar questions, one at a time. No hints, just do your best." : "About 5 minutes. Rounds of 4 quick questions. No hints, just do your best. When you do well, the next round gets harder."),
+    h("div", { class: "q-actions" }, h("button", { class: "primary", onclick: () => round() }, opts.afterReading ? "Start grammar" : "Start"))));
 
   async function round() {
     let r;
     try { r = await get(BASE); } catch (e) { return problem(e, round); }
-    body.replaceChildren(h("div", { class: "card" }, h("h3", {}, `Round ${r.round}`), h("p", { class: "muted small" }, "Answer all four. Your answers are checked at the end of the round.")),
+    body.replaceChildren(h("p", { class: "muted small" }, "Answer all four. Your answers are checked at the end of the round."),
       runItems(r.items, { practice: false, heading: `Round ${r.round}`, onDone: (out) => send(out.answers) }));
   }
 
@@ -34,10 +34,11 @@ export function grammarPlacement(goHome, opts = {}) {
     let res;
     try { res = await post(BASE, { answers }); } catch (e) { return problem(e, () => send(answers)); }
     if (!res.done) {
-      body.replaceChildren(h("div", { class: "card" }, h("h3", {}, "Round done ✓"), h("p", {}, "Nice. Here comes the next round."),
-        h("button", { class: "primary", onclick: () => round() }, "Next round")));
+      body.replaceChildren(h("div", { class: "card view-in" }, h("h3", {}, "Round done ✓"), h("p", {}, "Nice. Here comes the next round."),
+        h("div", { class: "q-actions" }, h("button", { class: "primary", onclick: () => round() }, "Next round"))));
       return;
     }
+    opts.onStep?.(3);
     body.replaceChildren(placementResult(res, goHome));
   }
   return root;
@@ -53,5 +54,5 @@ export function placementResult(res, goHome) {
     res.missions?.length ? h("div", { class: "lf-missions" }, h("strong", {}, "Foundation missions unlocked"),
       h("p", { class: "small" }, "Short tune-ups on earlier skills. They make everything after them easier."),
       h("ul", {}, ...res.missions.map((m) => h("li", {}, m)))) : null,
-    h("button", { class: "primary", style: "margin-top:10px", onclick: goHome }, "Open my map"));
+    h("div", { class: "q-actions" }, h("button", { class: "primary", onclick: goHome }, "Open my LEVELS")));
 }
