@@ -1,4 +1,5 @@
 // Class view: flags that need the teacher, stuck students, weak topics, common mistakes, then every student.
+import { preview } from "../../student/foundations/preview.js";
 import { get } from "../../api.js";
 import { ago, h, wrap } from "../../ui.js";
 import { withSection } from "../../section.js";
@@ -43,6 +44,10 @@ export async function renderClass(nav) {
   const placed = o.students.filter((s) => s.placed).length;
   return h("div", {},
     h("p", { class: "muted small" }, `${placed} of ${o.students.length} students have taken the grammar starting check.`),
+    h("details", { class: "card", ontoggle: (e) => {
+      const panel = e.currentTarget;
+      if (panel.open && panel.childElementCount === 1) panel.append(preview());
+    } }, h("summary", { style: "padding:14px;cursor:pointer" }, "Preview English Foundations · A notebook changes hands")),
     needsYou(o, nav),
     card("Students",
       table(["Student", "Level", "Topics done", "Learning now", "Needs help", "Last active"],
