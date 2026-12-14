@@ -1,7 +1,7 @@
 import { pilot } from "../../student/foundations/pilot.js";
 // Class view: flags that need the teacher, stuck students, weak topics, common mistakes, then every student.
 import { preview } from "../../student/foundations/preview.js";
-import { get } from "../../api.js";
+import { get, post } from "../../api.js";
 import { ago, h, wrap } from "../../ui.js";
 import { withSection } from "../../section.js";
 import { card, flagCard, pct, stageLabel, table } from "./common.js";
@@ -40,6 +40,30 @@ function studentRow(s, nav) {
     h("td", { class: "small", "data-label": "Last active" }, wrap(s.lastActive ? ago(s.lastActive) : muted("never"))));
 }
 
+function writingQueue(){
+  const box=h("div");
+  async function refresh(){
+    try {
+      const rows=await get(withSection("/api/levels/english"));
+      box.replaceChildren(h("p",{},rows.length+" responses awaiting review"),...rows.map(row=>{
+        const decide=(pass)=>h("button",{onclick:async()=>{
+          try {
+            await post("/api/levels/english",{student:row.student,id:row.lesson,task:row.task,version:row.version,pass});
+            await refresh();
+          } catch(e){box.prepend(h("p",{},e.message));}
+        }},pass?"Meets task":"Revise");
+        return h("article",{class:"card"},h("strong",{},row.name+" · "+row.lesson),
+          h("p",{},row.prompt.join(" ")),h("blockquote",{style:"white-space:pre-wrap;overflow-wrap:anywhere"},row.response),
+          decide(true),decide(false));
+      }));
+    } catch(e){box.replaceChildren(h("p",{},e.message));}
+  }
+  return h("details",{class:"card",ontoggle:e=>{if(e.currentTarget.open) refresh();}},
+    h("summary",{},"English practice · Review writing"),
+    h("p",{},"Check meaning, completeness and the target skill. Discuss revisions with the learner."),
+    h("button",{onclick:refresh},"Refresh"),box);
+}
+
 export async function renderClass(nav) {
   const o = await get(withSection("/api/levels/foundations/overview"));
   const placed = o.students.filter((s) => s.placed).length;
@@ -53,6 +77,7 @@ export async function renderClass(nav) {
       const panel = e.currentTarget;
       if (panel.open && panel.childElementCount === 1) panel.append(pilot());
     } }, h("summary", { style: "padding:14px;cursor:pointer" }, "Practice English Foundations · F0–F5, reading and writing")),
+    writingQueue(),
     needsYou(o, nav),
     card("Students",
       table(["Student", "Level", "Topics done", "Learning now", "Needs help", "Last active"],

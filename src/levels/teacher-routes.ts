@@ -1,3 +1,4 @@
+import { queue, review } from "./english.ts";
 // Teacher LEVELS API: class progress, per-student detail, level overrides, content management.
 import { Router } from "express";
 import type { Config } from "../config.ts";
@@ -31,6 +32,11 @@ interface CustomRow {
 export function levelsTeacherRoutes(db: Db, store: ContentStore, config: Config, banks: Banks, fbank?: FBank): Router {
   const r = Router();
   r.use(requireTeacher);
+  r.get("/english", (req,res)=>res.json(queue(db,sectionParam(req.query.section))));
+  r.post("/english", (req,res)=>{
+    if(!review(db,req.body)) bad("Refresh the review list.");
+    res.json({ok:true});
+  });
   r.use("/grammar", grammarTeacherRoutes(db, banks));
   if (fbank) r.use("/foundations", foundationsTeacherRoutes(db, fbank));
 

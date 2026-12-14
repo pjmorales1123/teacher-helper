@@ -24,12 +24,12 @@ function scene(carry) {
     </svg>` });
 }
 
-export function preview() {
+export function preview(student=false) {
   const root = h("section", {class:"card", style:"padding:16px;overflow-wrap:anywhere"});
   let caption, misses, supported;
   function page(step, title, ...body) {
     const heading = h("h3", {tabindex:"-1"}, title);
-    root.replaceChildren(h("small", {}, "Teacher preview · " + step + " of 7 · Nothing saved"), heading, ...body.flat().filter(node => node !== false));
+    root.replaceChildren(h("small", {}, (student?"Warm-up · ":"Teacher preview · ") + step + " of 7 · Nothing saved"), heading, ...body.flat().filter(node => node !== false));
     if (root.isConnected) heading.focus();
   }
   function start() {

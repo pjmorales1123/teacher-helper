@@ -1,3 +1,4 @@
+import { english } from "../foundations/english.js";
 // LEVELS home: one level, one next step, and a short list of other places. Each place is its own screen.
 import { get } from "../../api.js";
 import { append, h, loadingEl, withWaiting } from "../../ui.js";
@@ -109,7 +110,7 @@ async function renderHome(swap, home) {
     const step = h("div", { class: "upnext" }, h("div", { class: "upnext-tag" }, "Step 1 of 2 · about 3 minutes"), h("h3", {}, "A quick reading check"),
       h("p", {}, "A few short questions so your stories match your reading. This is not graded."));
     const intro = h("div", { class: "lv-intro" }, h("h2", {}, "Before you start"), h("p", { class: "muted" }, "Two short checks find your starting level."));
-    append(root,
+    append(root, english(swap,home),
       intro,
       step,
       await renderPlacement(home, (n) => n === 3 ? (step.remove(), intro.remove())
@@ -142,7 +143,7 @@ async function renderHome(swap, home) {
     moreRow("Grammar Rush", "10 timed sentences", () => open("Grammar Rush", async () => [await rushCard(swap, home)])),
     moreRow("My progress", [earned.length ? `${earned.length} medal${earned.length === 1 ? "" : "s"}` : "No medals yet", d.streak > 1 ? `${d.streak} days in a row` : null].filter(Boolean).join(" · "), () => open("My progress", () => progressScreen(d, earned))));
 
-  append(root, levelCard, fresh.length ? quietMedal(fresh) : null, nextCard(nextStep(d, grammar, play, swap, home, gctx)), more);
+  append(root, english(swap,home), levelCard, fresh.length ? quietMedal(fresh) : null, nextCard(nextStep(d, grammar, play, swap, home, gctx)), more);
   return root;
 }
 

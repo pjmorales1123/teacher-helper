@@ -1,3 +1,4 @@
+import { setup, mapFor, attempt } from "./english.ts";
 // Student LEVELS API: home map, placement, word review. Quest play is in student-play.ts.
 import { Router } from "express";
 import type { Db } from "../db/connection.ts";
@@ -29,6 +30,14 @@ export function levelsStudentRoutes(db: Db, store: ContentStore, banks: Banks, f
   const r = Router();
   r.use(requireStudent);
   const sid = (res: { locals: Record<string, unknown> }) => res.locals.studentId as string;
+
+  setup(db);
+  r.get("/english", (_req,res)=>res.json(mapFor(db,sid(res))));
+  r.post("/english", (req,res)=>{
+    const result=attempt(db,sid(res),req.body);
+    if(!result) bad("This task is unavailable or already submitted.");
+    res.json(result);
+  });
 
   r.get("/home", (_req, res) => {
     const studentId = sid(res);
