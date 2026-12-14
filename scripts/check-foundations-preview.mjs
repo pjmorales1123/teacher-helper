@@ -39,3 +39,38 @@ assert.equal(find("blockquote").textContent,"<b>She carries a bag.</b>");
 hit("Try again");
 assert.match(root.textContent,/1 of 7/);
 assert.doesNotMatch(root.textContent,/carries a bag/);
+
+import { pilot } from "../src/web/js/student/foundations/pilot.js";
+import { lessons } from "../src/web/js/student/foundations/pilot-lessons.js";
+const panel = pilot();
+function press(label) {
+  const target = panel.all().find(el=>el.tag==="button" && el.textContent===label);
+  assert.ok(target,label);
+  target.click();
+}
+for (const [name,,...tasks] of lessons) {
+  press(name);
+  for (const [i,[,,choices,key,hint]] of tasks.entries()) {
+    if (choices) {
+      if (i===0) {
+        press(choices[(key+1)%choices.length]);
+        assert.ok(panel.textContent.includes(hint));
+      }
+      press(choices[key]);
+    } else {
+      panel.all().find(el=>el.tag==="textarea").value = "";
+      press("Review writing");
+      assert.match(panel.textContent,/Write your sentences first/);
+      panel.all().find(el=>el.tag==="textarea").value = "I ran. I fell.";
+      press("Review writing");
+      press("Independent");
+    }
+    if (i<2) press("Next task");
+  }
+  press("Lesson list");
+  if (name.startsWith("R1")) assert.match(panel.textContent,/W1 · Write for a reader0\/3/);
+}
+assert.match(panel.textContent,/R1 · Stories and notices2\/3/);
+assert.match(panel.textContent,/W1 · Write for a reader3\/3/);
+press("Clear practice results");
+assert.doesNotMatch(panel.textContent,/3 tried/);
