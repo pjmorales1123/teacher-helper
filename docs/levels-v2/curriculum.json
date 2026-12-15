@@ -1,0 +1,749 @@
+[
+  {
+    "id": "F0",
+    "title": "Sound support · optional",
+    "teach": "Blend sounds then read a new word",
+    "model": "map → mat → sat",
+    "practice": "Read bag, big and bat aloud",
+    "success": "Teacher notes blending separately from pronunciation",
+    "requires": null
+  },
+  {
+    "id": "A01",
+    "title": "People",
+    "teach": "A name can tell who is there.",
+    "model": "Mia helps the driver.",
+    "practice": "Point to the driver and name another person.",
+    "success": "Distinguish a person from what they do",
+    "requires": null
+  },
+  {
+    "id": "A02",
+    "title": "Places",
+    "teach": "A place tells where.",
+    "model": "The team meets at school.",
+    "practice": "Find the market and the clinic on a street map.",
+    "success": "Name two locations",
+    "requires": "A01"
+  },
+  {
+    "id": "A03",
+    "title": "Things and animals",
+    "teach": "A noun can name a thing or an animal.",
+    "model": "The cat sits on a bag.",
+    "practice": "Sort a helmet, hen, dog and key.",
+    "success": "Explain which two are animals",
+    "requires": "A02"
+  },
+  {
+    "id": "A04",
+    "title": "Actions",
+    "teach": "A verb can show what happens.",
+    "model": "Ben lifts a box.",
+    "practice": "Choose lifts, drops or pushes for three clips.",
+    "success": "Use the action in a caption",
+    "requires": "A03"
+  },
+  {
+    "id": "A05",
+    "title": "States",
+    "teach": "Be can link a person to a description.",
+    "model": "I am ready. They are tired.",
+    "practice": "Match I, Jo and the players to am, is and are.",
+    "success": "Describe a still picture without inventing an action",
+    "requires": "A04"
+  },
+  {
+    "id": "A06",
+    "title": "Descriptions",
+    "teach": "An adjective adds detail about a noun.",
+    "model": "The small green bag is mine.",
+    "practice": "Choose one bag among four using two clues.",
+    "success": "Match both size and color using labeled alternatives",
+    "requires": "A05"
+  },
+  {
+    "id": "A07",
+    "title": "Pronouns",
+    "teach": "A pronoun can stand for a name or group.",
+    "model": "Ana and Kit play. They win.",
+    "practice": "Replace a repeated team name.",
+    "success": "Resolve they and it in two sentences",
+    "requires": "A06"
+  },
+  {
+    "id": "A08",
+    "title": "Articles and pointing",
+    "teach": "Use a or an for one new thing. Use the for a known one.",
+    "model": "I see an umbrella. The umbrella is wet.",
+    "practice": "Introduce a book then refer to it again.",
+    "success": "Use the starting sound for a or an",
+    "requires": "A07"
+  },
+  {
+    "id": "A09",
+    "title": "Number",
+    "teach": "One and more than one can change a noun.",
+    "model": "One box, two boxes, three children.",
+    "practice": "Label two shelves with quantities.",
+    "success": "Include a regular and irregular plural",
+    "requires": "A08"
+  },
+  {
+    "id": "A10",
+    "title": "Position",
+    "teach": "Position words tell where things are.",
+    "model": "The key is under the chair.",
+    "practice": "Move a key under, on and beside furniture.",
+    "success": "Describe a new scene without a model",
+    "requires": "A09"
+  },
+  {
+    "id": "A11",
+    "title": "How and when",
+    "teach": "An adverb can tell how or when.",
+    "model": "Lia speaks softly. We leave soon.",
+    "practice": "Match quickly and slowly to two runners.",
+    "success": "Identify how versus when",
+    "requires": "A10"
+  },
+  {
+    "id": "A12",
+    "title": "Joining and reacting",
+    "teach": "And adds, but contrasts, because gives a reason. Oh can show surprise.",
+    "model": "Oh! I ran, but I missed the bus.",
+    "practice": "Connect two events then choose a reaction.",
+    "success": "Tell a connector from an interjection",
+    "requires": "A11"
+  },
+  {
+    "id": "B01",
+    "title": "Who or what",
+    "teach": "A subject can contain several words.",
+    "model": "The tall boy waves.",
+    "practice": "Mark the complete subject in The blue bus stops.",
+    "success": "Include The blue",
+    "requires": "A12"
+  },
+  {
+    "id": "B02",
+    "title": "What is said",
+    "teach": "A predicate tells something about the subject.",
+    "model": "The tall boy waves to us.",
+    "practice": "Split Our new coach arrives today.",
+    "success": "Keep arrives today together",
+    "requires": "B01"
+  },
+  {
+    "id": "B03",
+    "title": "Subject and verb",
+    "teach": "Some actions need no object.",
+    "model": "The baby sleeps.",
+    "practice": "Build The bell rings from tiles.",
+    "success": "Produce an independent example",
+    "requires": "B02"
+  },
+  {
+    "id": "B04",
+    "title": "Objects",
+    "teach": "Ask what or whom after the action.",
+    "model": "Luz opens the gate.",
+    "practice": "Build Jay carries the bag.",
+    "success": "Identify the thing carried",
+    "requires": "B03"
+  },
+  {
+    "id": "B05",
+    "title": "Linking patterns",
+    "teach": "A description can complete the idea.",
+    "model": "The street is quiet.",
+    "practice": "Repair The road wet.",
+    "success": "Include is",
+    "requires": "B04"
+  },
+  {
+    "id": "B06",
+    "title": "Giving",
+    "teach": "Name what changes hands and who gets it.",
+    "model": "Ana gives Ben a notebook.",
+    "practice": "Restate using to Ben.",
+    "success": "Keep giver and receiver distinct",
+    "requires": "B05"
+  },
+  {
+    "id": "B07",
+    "title": "Expansion",
+    "teach": "Add where and when to a short idea.",
+    "model": "We meet at school on Monday.",
+    "practice": "Expand The team plays.",
+    "success": "Preserve the original actor and action",
+    "requires": "B06"
+  },
+  {
+    "id": "B08",
+    "title": "Negatives",
+    "teach": "Use is not for states and does not plus base verb for one actor.",
+    "model": "Jo does not swim.",
+    "practice": "Change Jo runs and Jo is tired.",
+    "success": "Avoid does not runs",
+    "requires": "B07"
+  },
+  {
+    "id": "B09",
+    "title": "Questions",
+    "teach": "Move is or use do or does to ask.",
+    "model": "Does Lia play chess?",
+    "practice": "Ask whether two friends play.",
+    "success": "Use Do and a question mark",
+    "requires": "B08"
+  },
+  {
+    "id": "B10",
+    "title": "Instructions",
+    "teach": "An instruction can start with a verb.",
+    "model": "Open the box. Take one card.",
+    "practice": "Give a partner two ordered steps.",
+    "success": "Partner can follow them",
+    "requires": "B09"
+  },
+  {
+    "id": "B11",
+    "title": "Complete ideas",
+    "teach": "Check who and what happens, or give a clear command.",
+    "model": "The wet shoes → The wet shoes slipped.",
+    "practice": "Repair After lunch and The new student.",
+    "success": "Supply finite predicates",
+    "requires": "B10"
+  },
+  {
+    "id": "B12",
+    "title": "Sentence boundaries",
+    "teach": "Separate complete ideas so readers can follow.",
+    "model": "We ran. We arrived early.",
+    "practice": "Edit we packed we left.",
+    "success": "Two capitals and correct end marks",
+    "requires": "B11"
+  },
+  {
+    "id": "C01",
+    "title": "Classroom",
+    "teach": "Ask to use something and give it back.",
+    "model": "May I borrow your ruler?",
+    "practice": "Role-play a loan and a return.",
+    "success": "Correct object and recipient",
+    "requires": "B12"
+  },
+  {
+    "id": "C02",
+    "title": "Home",
+    "teach": "Put daily tasks in order.",
+    "model": "First wash the cup. Then dry it.",
+    "practice": "Describe a three-step routine.",
+    "success": "Order makes sense",
+    "requires": "C01"
+  },
+  {
+    "id": "C03",
+    "title": "Canteen",
+    "teach": "Ask politely for quantities.",
+    "model": "May I have two rolls, please?",
+    "practice": "Order from a menu.",
+    "success": "Item and quantity clear",
+    "requires": "C02"
+  },
+  {
+    "id": "C04",
+    "title": "Market",
+    "teach": "Compare prices and ask for change.",
+    "model": "The mango costs less than the apple.",
+    "practice": "Explain which item is cheaper from a price card.",
+    "success": "Use the two given prices",
+    "requires": "C03"
+  },
+  {
+    "id": "C05",
+    "title": "Travel",
+    "teach": "Connect places and times.",
+    "model": "The bus leaves at seven.",
+    "practice": "Choose a trip that arrives before class.",
+    "success": "Distinguish departure and arrival",
+    "requires": "C04"
+  },
+  {
+    "id": "C06",
+    "title": "Weather",
+    "teach": "Explain a change of plan.",
+    "model": "It rained, so we moved inside.",
+    "practice": "Announce a change of venue.",
+    "success": "Include reason and new place",
+    "requires": "C05"
+  },
+  {
+    "id": "C07",
+    "title": "Health",
+    "teach": "Describe how you feel and ask for help.",
+    "model": "I feel dizzy. May I visit the clinic?",
+    "practice": "Ask a teacher for help in a fictional scene.",
+    "success": "State need and request",
+    "requires": "C06"
+  },
+  {
+    "id": "C08",
+    "title": "Community",
+    "teach": "Give directions using landmarks.",
+    "model": "Turn left at the bakery.",
+    "practice": "Guide a visitor to the hall.",
+    "success": "Traceable route",
+    "requires": "C07"
+  },
+  {
+    "id": "C09",
+    "title": "Sports",
+    "teach": "Describe team roles and actions.",
+    "model": "Kim passes the ball to Pat.",
+    "practice": "Narrate a three-frame play.",
+    "success": "Actors and order correct",
+    "requires": "C08"
+  },
+  {
+    "id": "C10",
+    "title": "Messages",
+    "teach": "Check who, what and when before replying.",
+    "model": "Can we meet at four instead?",
+    "practice": "Reply to a changed schedule.",
+    "success": "Confirm specific time",
+    "requires": "C09"
+  },
+  {
+    "id": "C11",
+    "title": "Feelings",
+    "teach": "Use clues to explain emotions.",
+    "model": "I felt relieved when I found it.",
+    "practice": "Compare worried and relieved.",
+    "success": "Connect a feeling to an event",
+    "requires": "C10"
+  },
+  {
+    "id": "C12",
+    "title": "School tasks",
+    "teach": "Action words tell what work to do.",
+    "model": "Compare means show similarities and differences.",
+    "practice": "Follow identify, describe and compare prompts.",
+    "success": "Produce three different response types",
+    "requires": "C11"
+  },
+  {
+    "id": "D01",
+    "title": "Picture sequence",
+    "teach": "Follow one actor across frames.",
+    "model": "Jo drops a key. Kit finds it.",
+    "practice": "Order three panels and retell.",
+    "success": "Sequence and actor",
+    "requires": "C12"
+  },
+  {
+    "id": "D02",
+    "title": "Dialogue",
+    "teach": "Track who speaks and what they want.",
+    "model": "“May I join?” “Yes, take a seat.”",
+    "practice": "Match speech bubbles to people.",
+    "success": "Request and reply",
+    "requires": "D01"
+  },
+  {
+    "id": "D03",
+    "title": "Reference",
+    "teach": "Trace a pronoun to its referent.",
+    "model": "Pia sees a bag. She lifts it.",
+    "practice": "Replace both pronouns.",
+    "success": "Pia and the bag",
+    "requires": "D02"
+  },
+  {
+    "id": "D04",
+    "title": "Place and time",
+    "teach": "Look for setting clues.",
+    "model": "At dawn the boats left the shore.",
+    "practice": "Identify when and where.",
+    "success": "Cite both clues",
+    "requires": "D03"
+  },
+  {
+    "id": "D05",
+    "title": "Cause",
+    "teach": "Find what made something change.",
+    "model": "The rain stopped, so we walked home.",
+    "practice": "Explain why the walk began.",
+    "success": "Give the cause rather than the result",
+    "requires": "D04"
+  },
+  {
+    "id": "D06",
+    "title": "Context",
+    "teach": "Use nearby words to infer meaning.",
+    "model": "The empty hall had no people inside.",
+    "practice": "Explain empty from the clue.",
+    "success": "No people",
+    "requires": "D05"
+  },
+  {
+    "id": "D07",
+    "title": "Prediction",
+    "teach": "Choose a likely next event from evidence.",
+    "model": "Jo opens an umbrella as drops fall.",
+    "practice": "Predict and give one clue.",
+    "success": "Accept plausible alternatives",
+    "requires": "D06"
+  },
+  {
+    "id": "D08",
+    "title": "Retelling",
+    "teach": "Keep the problem, response and outcome.",
+    "model": "The pen broke. I borrowed one. I finished.",
+    "practice": "Retell a fresh story without pictures.",
+    "success": "Three accurate ideas",
+    "requires": "D07"
+  },
+  {
+    "id": "E01",
+    "title": "Captions",
+    "teach": "Describe only what is visible.",
+    "model": "Two students carry a box.",
+    "practice": "Caption a new image.",
+    "success": "Complete accurate idea",
+    "requires": "D08"
+  },
+  {
+    "id": "E02",
+    "title": "Sentence repair",
+    "teach": "Restore missing words and order.",
+    "model": "Mia wet is → Mia is wet.",
+    "practice": "Repair three mixed captions.",
+    "success": "Meaning preserved",
+    "requires": "E01"
+  },
+  {
+    "id": "E03",
+    "title": "Details",
+    "teach": "Add a useful detail.",
+    "model": "A dog runs across the court.",
+    "practice": "Expand a caption twice.",
+    "success": "No unsupported detail",
+    "requires": "E02"
+  },
+  {
+    "id": "E04",
+    "title": "Complete replies",
+    "teach": "Answer the question directly.",
+    "model": "Where is it? It is beside the door.",
+    "practice": "Answer where and why prompts.",
+    "success": "Two relevant answers",
+    "requires": "E03"
+  },
+  {
+    "id": "E05",
+    "title": "Conversation",
+    "teach": "Respond to the speaker’s purpose.",
+    "model": "Sorry, I need it now. Try again later.",
+    "practice": "Decline a request politely.",
+    "success": "Clear answer and reason",
+    "requires": "E04"
+  },
+  {
+    "id": "E06",
+    "title": "Personal event",
+    "teach": "Use time words to organize events.",
+    "model": "Yesterday I missed the bus. Then I walked.",
+    "practice": "Write a real or invented event.",
+    "success": "Logical sequence",
+    "requires": "E05"
+  },
+  {
+    "id": "E07",
+    "title": "Connections",
+    "teach": "Make the second idea follow the first.",
+    "model": "I forgot my pen, so I borrowed one.",
+    "practice": "Explain a problem and response.",
+    "success": "Clear link",
+    "requires": "E06"
+  },
+  {
+    "id": "E08",
+    "title": "Mini paragraph",
+    "teach": "Keep related sentences together.",
+    "model": "The court was wet. We waited. Then we played.",
+    "practice": "Write three connected sentences from a new scene.",
+    "success": "Accurate sequence and clear references",
+    "requires": "E07"
+  },
+  {
+    "id": "R01",
+    "title": "Find details",
+    "teach": "Scan for who, what, where and when.",
+    "storyTitle": "The last ride",
+    "story": "Nico reached the gate at four. His sister waved from the blue tricycle beside the bakery. He put his bag on the seat and climbed in.",
+    "storyQuestion": "Where was the tricycle?",
+    "storyKey": "beside the bakery",
+    "informationTitle": "Club notice",
+    "information": "Bring a clean bottle to Room 4 on Friday. Write your name on the cap. Leave the bottle on the table near the window.",
+    "informationQuestion": "Where should your name go?",
+    "informationKey": "on the cap",
+    "targetWords": "30–70",
+    "requires": "D08"
+  },
+  {
+    "id": "R02",
+    "title": "Sequence",
+    "teach": "Trace time markers even if events are told out of order.",
+    "storyTitle": "The late bell",
+    "story": "Before Mara joined the line, she tied her shoe. The bell rang while she waited. Only then did she notice her lunch on the bench.",
+    "storyQuestion": "What happened before Mara joined the line?",
+    "storyKey": "She tied her shoe.",
+    "informationTitle": "Seed exchange",
+    "information": "Choose a packet first. Before leaving the desk, write its number in the log. Take the packet home and bring back a photo after the first leaves appear.",
+    "informationQuestion": "What follows choosing a packet?",
+    "informationKey": "Record its number.",
+    "targetWords": "50–90",
+    "requires": "R01"
+  },
+  {
+    "id": "R03",
+    "title": "Main idea",
+    "teach": "Choose a statement that covers the important details.",
+    "storyTitle": "The extra seat",
+    "story": "Every Monday, Jay saved a seat for a new student. He introduced each newcomer to a friend. At lunch he invited them to join the group. By Friday each one had someone to sit with.",
+    "storyQuestion": "What ties Jay’s actions together?",
+    "storyKey": "Helping newcomers feel welcome.",
+    "informationTitle": "Trees at school",
+    "information": "Trees near the gate shade students waiting for rides. Their branches shelter small birds. Fallen leaves go into the compost bin for the garden.",
+    "informationQuestion": "What is this paragraph mainly about?",
+    "informationKey": "Ways trees benefit the school.",
+    "targetWords": "70–120",
+    "requires": "R02"
+  },
+  {
+    "id": "R04",
+    "title": "Cause and effect",
+    "teach": "Separate why something happened from what happened next.",
+    "storyTitle": "Silent rehearsal",
+    "story": "The speakers stopped working minutes before rehearsal. Rather than cancel, the dancers counted aloud. They heard each missed beat and slowed down together. When the music returned, the group stayed in time.",
+    "storyQuestion": "Why did the dancers begin counting?",
+    "storyKey": "The speakers stopped working.",
+    "informationTitle": "Library hours",
+    "information": "The reading room filled before class every day. To make more seats available, the librarian opened a second room. Students can now use both rooms from seven until eight.",
+    "informationQuestion": "What led to the second room opening?",
+    "informationKey": "The first room was full.",
+    "targetWords": "90–150",
+    "requires": "R03"
+  },
+  {
+    "id": "R05",
+    "title": "Inference",
+    "teach": "Combine two clues. Mark guesses that lack support.",
+    "storyTitle": "The folded page",
+    "story": "At the doorway, Tess checked her folded speech for the fifth time. Her hands shook as the announcer called her name. She paused, took a breath and stepped into the light.",
+    "storyQuestion": "How did Tess likely feel before speaking?",
+    "storyKey": "Nervous, shown by shaking and repeated checking.",
+    "informationTitle": "A quiet clue",
+    "information": "At seven, umbrellas dripped into a bucket near the office. Wet shoe prints stretched along the corridor. The windows were closed although the room felt warm.",
+    "informationQuestion": "What probably happened outside?",
+    "informationKey": "Recent rain, suggested by wet umbrellas and tracks.",
+    "targetWords": "110–170",
+    "requires": "R04"
+  },
+  {
+    "id": "R06",
+    "title": "Structure",
+    "teach": "Recognize problem and solution, comparison and sequence.",
+    "storyTitle": "Under the steps",
+    "story": "The team needed a place to practise but the hall was booked. Nica found a dry space beneath the stairs. It was too narrow for a full dance, so the group practised footwork in pairs.",
+    "storyQuestion": "How did the team adapt to limited space?",
+    "storyKey": "Practised in pairs and focused on footwork.",
+    "informationTitle": "Two ways to travel",
+    "information": "Walking to school costs nothing but takes Lia thirty minutes. A ride takes ten minutes and costs fifteen pesos. Both routes end at the same gate.",
+    "informationQuestion": "Give one similarity and one difference.",
+    "informationKey": "Same gate, different time or cost.",
+    "targetWords": "130–200",
+    "requires": "R05"
+  },
+  {
+    "id": "R07",
+    "title": "Purpose and tone",
+    "teach": "Find wording that reveals attitude or an intended response.",
+    "storyTitle": "The captain’s note",
+    "story": "You may think missing one shot lost us the game. I remember the three passes that put us ahead. Come back tomorrow. We still need you on this team.",
+    "storyQuestion": "What is the captain trying to do?",
+    "storyKey": "Encourage a teammate to return.",
+    "informationTitle": "Bring a book",
+    "information": "A good book should travel. Bring one you have finished to the reading corner on Thursday. Take another home and leave a short note for its next reader.",
+    "informationQuestion": "What does the writer want readers to do?",
+    "informationKey": "Join the book exchange.",
+    "targetWords": "150–230",
+    "requires": "R06"
+  },
+  {
+    "id": "R08",
+    "title": "Claims and evidence",
+    "teach": "Match a precise claim to relevant evidence and explain limits.",
+    "storyTitle": "Packed room",
+    "story": "“Everyone loves our new club,” Leo announced. Ina looked down at the attendance list. Twenty people had signed in, but twelve had come to borrow chairs for another event.",
+    "storyQuestion": "Why does Ina doubt Leo’s evidence?",
+    "storyKey": "Attendance included people who came for chairs.",
+    "informationTitle": "Water station",
+    "information": "The student council counted 45 refills on Monday and 72 on Friday. It reported more refills on Friday. A poster claimed that 72 different students used the station on Friday.",
+    "informationQuestion": "Which claim goes beyond the count?",
+    "informationKey": "The number of distinct students is unknown.",
+    "targetWords": "180–260",
+    "requires": "R07"
+  },
+  {
+    "id": "R09",
+    "title": "Compare sources",
+    "teach": "Compare scope, dates and viewpoints before combining claims.",
+    "storyTitle": "Two captains",
+    "story": "The dance captain asked to keep the court free on Friday afternoons. The volleyball captain wanted that time for training. Both asked the principal to fix the lights so groups could practise later.",
+    "storyQuestion": "What shared interest might help resolve the conflict?",
+    "storyKey": "Both want lights repaired for later practice.",
+    "informationTitle": "Two counts",
+    "information": "A survey found thirty students usually cycle to school. A guard counted twenty bicycles at the gate on a rainy Tuesday. A class report calls the figures contradictory.",
+    "informationQuestion": "Explain why both figures could be accurate.",
+    "informationKey": "Usual travel and one rainy day measure different things.",
+    "targetWords": "220–320",
+    "requires": "R08"
+  },
+  {
+    "id": "R10",
+    "title": "Evaluate conclusions",
+    "teach": "Judge sampling, alternative causes and missing information.",
+    "storyTitle": "The winning ribbon",
+    "story": "Since wearing a green ribbon, Ella had won three races. Her coach pointed out that she had also trained every morning. Ella still packed the ribbon for the final. It made her feel ready.",
+    "storyQuestion": "What can we infer about the ribbon and what remains unproved?",
+    "storyKey": "It gives confidence but is not proven to cause wins.",
+    "informationTitle": "Garden trial",
+    "information": "One class moved its seedlings into brighter light and doubled the water. After a week the seedlings grew faster. The class concluded that extra water alone caused the change.",
+    "informationQuestion": "What comparison would make the claim stronger?",
+    "informationKey": "Compare equal light with different water amounts, keeping other conditions similar.",
+    "targetWords": "260–400",
+    "requires": "R09"
+  },
+  {
+    "id": "W01",
+    "title": "Complete sentences",
+    "teach": "Find a complete thought and check its boundaries.",
+    "model": "The team waits outside.",
+    "edit": "after school we walk home",
+    "editKey": "After school we walk home.",
+    "promptA": "Tell an absent friend where and when to meet.",
+    "promptB": "Describe two actions before class.",
+    "success": "Two complete ideas with capitals and end marks",
+    "requires": "E08"
+  },
+  {
+    "id": "W02",
+    "title": "Agreement",
+    "teach": "Find the subject before choosing the verb.",
+    "model": "The boy runs. The boys run.",
+    "edit": "The boxes near the door is heavy.",
+    "editKey": "The boxes near the door are heavy.",
+    "promptA": "Describe one player and then the team members.",
+    "promptB": "Compare what one friend does with what two friends do.",
+    "success": "Correct singular and plural verbs including be",
+    "requires": "W01"
+  },
+  {
+    "id": "W03",
+    "title": "Time",
+    "teach": "Anchor each action to a time word.",
+    "model": "I packed yesterday. I will travel tomorrow.",
+    "edit": "Yesterday we go to the gym.",
+    "editKey": "Yesterday we went to the gym.",
+    "promptA": "Describe a finished event and a plan.",
+    "promptB": "Tell how a routine changed last week.",
+    "success": "Keep time shifts clear and intentional",
+    "requires": "W02"
+  },
+  {
+    "id": "W04",
+    "title": "Detail",
+    "teach": "Add precise modifiers near the words they describe.",
+    "model": "A small boat moved slowly past the pier.",
+    "edit": "The girl with a whistle called the team. Move the whistle to the coach.",
+    "editKey": "The coach with a whistle called the team.",
+    "promptA": "Describe a busy canteen for someone who cannot see it.",
+    "promptB": "Describe a quiet classroom before an exam.",
+    "success": "Use precise nouns, modifiers and locations",
+    "requires": "W03"
+  },
+  {
+    "id": "W05",
+    "title": "Connections",
+    "teach": "Choose a connector for cause, contrast or condition.",
+    "model": "I waited because the rain was heavy.",
+    "edit": "Although I was tired, but I studied.",
+    "editKey": "Although I was tired, I studied.",
+    "promptA": "Explain a cancelled trip and a backup plan.",
+    "promptB": "Explain why two friends made different decisions.",
+    "success": "Complete clauses and two logical links",
+    "requires": "W04"
+  },
+  {
+    "id": "W06",
+    "title": "Reference and accuracy",
+    "teach": "Check who each pronoun refers to and how objects are introduced.",
+    "model": "A dog ran into the yard. The dog hid under a chair.",
+    "edit": "Jo called Kim when she arrived. Make Kim the arrival.",
+    "editKey": "Jo called Kim when Kim arrived.",
+    "promptA": "Describe a lost item passing through two hands.",
+    "promptB": "Give directions involving two people and three landmarks.",
+    "success": "Clear references, articles and prepositions",
+    "requires": "W05"
+  },
+  {
+    "id": "W07",
+    "title": "Paragraph focus",
+    "teach": "Use a topic sentence, relevant details and a closing thought.",
+    "model": "Walking helps me notice my neighborhood. I spot new signs and greet familiar faces. My route feels like home.",
+    "edit": "Remove the unrelated idea. We planted beans. My shoes are black. We watered the soil.",
+    "editKey": "We planted beans. We watered the soil.",
+    "promptA": "Explain a study habit in four sentences.",
+    "promptB": "Describe a helpful school space.",
+    "success": "Every detail supports one focus",
+    "requires": "W06"
+  },
+  {
+    "id": "W08",
+    "title": "Organization",
+    "teach": "Choose time order for a narrative or steps for a process.",
+    "model": "First we planned. Next we rehearsed. Finally we performed.",
+    "edit": "Order these steps. Serve the fruit. Wash the fruit. Slice it.",
+    "editKey": "Wash the fruit. Slice it. Serve the fruit.",
+    "promptA": "Narrate a setback and how it ended in two paragraphs.",
+    "promptB": "Explain how to organize a book swap.",
+    "success": "Logical sequence, transitions and paragraph breaks",
+    "requires": "W07"
+  },
+  {
+    "id": "W09",
+    "title": "Evidence",
+    "teach": "State a claim, cite the source and explain why the evidence matters.",
+    "model": "Eight of ten respondents wanted shade. A covered bench would help this group.",
+    "edit": "Five classmates agreed, so everyone agrees.",
+    "editKey": "Five classmates agreed. We need more responses to speak for everyone.",
+    "promptA": "Should the library open early? 24 of 30 surveyed students arrive early.",
+    "promptB": "Should the club meet twice? 12 of 20 members missed its only meeting.",
+    "success": "Accurate figures, reasoning and a limitation",
+    "requires": "W08"
+  },
+  {
+    "id": "W10",
+    "title": "Independent composition",
+    "teach": "Plan, draft, consider another view and revise.",
+    "model": "A shared court could work if teams alternate days. Some players need daily practice, so reserve a short shared warm-up.",
+    "edit": "Improve this claim. Everyone must agree because I said so.",
+    "editKey": "A trial schedule could show whether sharing works.",
+    "promptA": "Propose a daily reading period. Ten of 15 respondents support it. Others want homework time.",
+    "promptB": "Propose a garden. Two classes offer help but summer watering remains unresolved.",
+    "success": "Three coherent paragraphs, fair counterpoint, evidence, revision note",
+    "requires": "W09"
+  }
+]

@@ -1,0 +1,39 @@
+# Implementation tickets
+
+Work in order. Each ticket is a small independent commit. Use existing repository scripts, report baseline failures separately and keep the feature default off. No deployment. Each ticket includes a losing case to test before making it pass.
+
+|ID|Work and primary location|Proof required|
+|---|---|---|
+|01|Read scripts/check-english.mjs and src/levels/english.ts. Add a separate in-memory baseline reproduction. Simulate sequential guessing, immediate assisted repeat and reverse tile order through F1–4 and R1–10.|Reproduce the old false completion. Leave old regression checks intact. Capture old results and define the equivalent negative case for v2.|
+|02|Under src/levels/v2 create content types, immutable ID parser, graph validator and a build-time content report. Use curriculum.json as planning input only.|73 core units, no missing edges or cycles. Reject duplicate IDs, empty forms, bad answer IDs and duplicate compiled prompts. Drafts cannot be issued.|
+|03|Create additive database schema and section flag. Initialize via existing migration mechanism.|Run twice on empty and legacy fixtures. Compare old XP, grades, reading ranks and draft bodies byte for byte. Verify section off leaves original home intact.|
+|04|Pure mastery reducer with injected time and policy version. No DOM, database or web imports.|Fail 4/6, fail 5/6 with transfer miss, pass 5/6 with both transfers. Reject repeated slot, help and identical context reuse as new evidence.|
+|05|Implement prerequisite resolution, independent access and placement recommendation.|D08 opens R01 and E01. E08 opens W01. R04/W02 fixture advances one path without changing the other. No bypass by sending a locked ID.|
+|06|Create server form picker, stable shuffling and session resume. Use A10 forms A–C and small test-only fixtures.|Refresh preserves slot and order. No solver-visible keys. No fresh form returns observation option. Reverse tile strategy fails across seeds.|
+|07|Persist attempts, transaction receipts and skill snapshots. Add student endpoints using existing middleware.|Two simultaneous submissions produce one event. Old versions conflict. Cross-account reads and writes fail. Repeat ticket 01 strategy across seeded forms. No automatic pass by retry.|
+|08|Add opt-in student home, map, resume and empty states. Integrate in student/levels/index.js.|At 320 px, one recommended start, keyboard navigation, no second placement prompt. Disabled section unchanged. Server failure keeps class work accessible.|
+|09|Build local scene components and accessible interactions for A10. Create case, chair, desk, key and other named objects as reusable SVG layers.|Show all four spatial relations clearly. Test pointer, tap, keyboard, contrast and reduced motion. Confirm equivalent nonvisual practice.|
+|10|Build shared lesson runner. Use A10 demonstration, contrast, move, fill, order, caption, story and independent forms.|Record full walkthrough, exit and resume, two wrong answers, guided recovery, fresh check, review due and expired form. No hint-to-mastery shortcut.|
+|11|Build reading renderer, paragraphs with stable IDs, supporting-span selection, glossary and return-to-text.|Render R01 and R05 originals. Preserve scroll and selected evidence. A clue in practice cannot silently count as a test.|
+|12|Build writing workspace and server draft revisions with version checks.|Test whitespace, draft restore, network loss, duplicate submission and stale revision. No writing sent to third parties.|
+|13|Implement section-scoped teacher queue, rubric, comments and student revision history.|Use two sections and two learners. Feedback reaches only its author. Reject stale reviews. R remains available throughout.|
+|14|Implement word sense cards, image matching, sentence context and spaced review. Start V01 and V07.|Test 1/3/7/14/30 days with fake time. A failed probe reopens only its sense. Delayed recognition alone cannot certify active use.|
+|15|Implement F0 support and paired placement. Support teacher observation and prior-learning decisions.|Run beginner, strong reader with weak writing, and no-audio scenarios. Placement never copies an old grade into mastery.|
+|16|Teacher skill grid, group filters, missing evidence, on-demand export, overrides and audit history.|Compare aggregate with fixture events. Distinguish absent evidence from failed evidence. Verify filter and authorization on export.|
+|17|Service worker asset versioning, offline messages and reconnect. Test with WAN down and separately with LAN down.|Public practice works as designed. Student B cannot see A’s work on a shared device. No grade on an unsynced practice item.|
+|18|Inventory existing reading quests and grammar lessons. Map by actual skill, readability and context. Keep source ID, review status and content license.|Every imported item has an explicit mapping or an exclusion reason. No duplicate mastery from a legacy replay.|
+|19|Author and validate remaining content in the batches in AUTHORING.md. Reuse renderers. Keep each batch a separate reviewable commit.|Publish only reviewed units with all contexts, answers, feedback, accessibility and transfer checks. Hide unavailable units with honest availability states.|
+|20|Run signed-in staging tests, mobile visual review, backup and rollback exercise. Prepare teacher quick start and anonymized pilot summary.|Pass release matrix below. Keep pilot opt-in until classroom results are reviewed.|
+
+## Release matrix
+
+1. Fresh learner, F0 offered, wrong two checks, receives help, returns next day. Independent probe unlocks the correct unit. No student ID in URLs or public results.
+2. Returning learner with old progress, existing homework, streak and earned medals. Toggle off → on → off. Verify old records, class list and scores remain intact.
+3. Two student accounts and a teacher. Student A submits E08, student B cannot access it, teacher requests revision, A sees feedback and can read while waiting. Teacher marks second sample independently. Verify W01.
+4. No content, all pending, all complete, one expired session, last form exhausted, overdue vocabulary, server restart, duplicate clicks and two open tabs. Each has a clear next action.
+5. Student tries all options in order, always chooses first, uses identical solved text, requests help, reloads mid-check and repeats an old answer. Test that retries cannot manufacture evidence. Record chance successes separately. Never promise guessing is mathematically impossible.
+6. Check 320, 390, 768 and 1366 px widths, 200% zoom, keyboard, reduced motion and touch. Capture map, picture task, sentence builder, reading, revision and teacher queue. Inspect for clipped controls and answer-revealing art.
+7. Run npm scripts actually present in package.json including typecheck, tests and content checks. Run node scripts/check-english.mjs and node scripts/check-foundations-preview.mjs. Add automated v2 checks to repository CI. Test real login against isolated seeded SQLite. A component screenshot is not an end-to-end test.
+8. Pilot a small voluntary group using anonymous IDs. Before instruction collect a fresh short text and an independent caption. Recheck with equivalent unseen material after a week. Record first attempts, supported attempts, delayed recall, minutes, reading/writing differences and teacher queue time. Compare learner samples with automatic outcomes. Investigate each false advancement and repeated block. No automatic gradebook transfer.
+
+Rollback: disable pilot by section first. Preserve evidence and pending writing. Revert app commit if needed using normal repository review. Never drop new tables, force-push or restore production data as a routine rollback.
