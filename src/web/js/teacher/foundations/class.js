@@ -59,7 +59,7 @@ function writingQueue(){
     } catch(e){box.replaceChildren(h("p",{},e.message));}
   }
   return h("details",{class:"card",ontoggle:e=>{if(e.currentTarget.open) refresh();}},
-    h("summary",{},"English practice · Review writing"),
+    h("summary",{},"English practice · Review writing and explanations"),
     h("p",{},"Check meaning, completeness and the target skill. Discuss revisions with the learner."),
     h("button",{onclick:refresh},"Refresh"),box);
 }

@@ -1,8 +1,12 @@
+import { randomInt } from "node:crypto";
 import type { Db } from "../db/connection.ts";
 type Item = [string,string,string[]?,(number|string)?,string?];
 export const bank: [string,string,...Item[]][] = [
 ["F0 · Sounds and words (optional)","Say the sounds slowly, then blend them. Try /m/ /a/ /p/ → map.",["🎒","Blend /b/ /a/ /g/. Which word fits?",["bat","bag","big"],1,"Listen for the final /g/."],["🖊️","Which word starts like paper?",["pen","ten","hen"],0,"Say the first sound of paper."],["Read the words aloud.","Which word rhymes with hat?",["hot","hit","mat"],2,"Keep the ending sound in hat."]],
-["F1 · What words do","A noun names someone or something. A verb can show action. An adjective describes a noun.",["🚲  A red bike stops.","Which word names a thing?",["red","bike","stops"],1,"What can you ride?"],["🏃  Sam runs home.","Which word shows action?",["runs","Sam","home"],0,"What does Sam do?"],["A heavy box falls.","Which word describes the box?",["box","falls","heavy"],2,"Which word tells you what the box is like?"]],
+["F1 · What words do","A noun names someone or something. A verb can show action. An adjective describes a noun.",["🚲  A red bike stops.","Which word names a thing?",["red","bike","stops"],1,"What can you ride?"],["🏃  Sam runs home.","Which word shows action?",["runs","Sam","home"],0,"What does Sam do?"],["A heavy box falls.","Which word describes the box?",["box","falls","heavy"],2,"Which word tells you what the box is like?"],
+  ["The sky darkens. Vendors cover their baskets.","Which noun names the people in the market?",["Vendors","baskets","cover","sky"],0,"Look for the people who sell things."],
+  ["Rain hits the roof. A cyclist shelters under a tree.","Which verb tells what the cyclist does?",["Rain","hits","cyclist","shelters"],3,"Find the action in the second sentence."],
+  ["The rain stops. A silver jeepney passes the stalls.","Which adjective helps you picture the jeepney?",["passes","silver","stalls","jeepney"],1,"Look for a color word."]],
 ["F2 · Who and what happens","In “Mia smiles,” Mia is the subject. The rest tells us what she does. “Mia is ready” tells us how she is.",["The bus stops outside.","Which words name the subject?",["outside","stops","The bus"],2,"What stops?"],["Two players are tired.","What do we learn about the players?",["are tired","Two","players"],0,"Look for the words that tell how they feel."],["The school gate …","Finish the idea.",["near the road","opens at six","and the fence"],1,"Which ending tells what happens?"],["Ben has a notebook. What happens next?","Arrange the words.",[],"Ben opens the notebook","Start with Ben."]],
 ["F3 · Borrow and return","Borrow means take something with permission for a while. Return means give it back. From tells us the source. To tells us the receiver.",["📚  You need a book for one day.","May I ___ this book?",["keep forever","borrow","return"],1,"You plan to give it back."],["🖊️  You finish using a friend’s pen.","What should you do now?",["return it","borrow it","sell it"],0,"It belongs to your friend."],["I borrowed a ruler from Jay.","I will return it ___ Jay.",["under","from","to"],2,"Jay will receive the ruler."]],
 ["F4 · Short stories","Read once for the event. Read again to find words that support your answer.",["Lina borrows a ball from Kit. After practice, she returns it.","What does she give back?",["A bag","A ball","A book"],1,"Find the thing Lina borrowed."],["Rain starts. Dan borrows an umbrella. He walks home under it.","Why does Dan borrow it?",["To play","To carry books","To stay dry"],2,"What happened just before he borrowed it?"],["Jo finds a pencil. He asks whose it is. Pia raises her hand. Jo returns the pencil to her.","Who receives the pencil?",["Pia","Jo","The teacher"],0,"Who does her refer to?"]],
@@ -29,21 +33,156 @@ export const bank: [string,string,...Item[]][] = [
 ["W10 · Revise an argument","Draft two paragraphs. Consider another view, then revise for clarity and evidence.",["Propose a reading period. Ten of 15 classmates support it. Others need homework time.","Write and revise your response."],["Propose a school garden. Two classes can help but summer watering is unresolved.","Apply the same skill in a new context."]],
 ["V1 · Everyday words","Read the picture, then use the word in context.",["🎒","Choose the matching word.",["bag","desk"],0,"Try bag."],["📗","Choose the matching word.",["bag","book"],1,"Try book."],["🔑","Choose the matching word.",["key","cup"],0,"Try key."],["🌧️","Choose the matching word.",["sun","rain"],1,"Try rain."],["☂️","Choose the matching word.",["umbrella","hat"],0,"Try umbrella."],["🚌","Choose the matching word.",["bike","bus"],1,"Try bus."],["🪑","Choose the matching word.",["chair","table"],0,"Try chair."],["✏️","Choose the matching word.",["pen","pencil"],1,"Try pencil."],["📏","Choose the matching word.",["ruler","paper"],0,"Try ruler."],["🕒","Choose the matching word.",["gate","clock"],1,"Try clock."],["I put my lunch ___ my bag.","Choose the matching word.",["in","from"],0,"Try in."],["I was late ___ the bus broke down.","Choose the matching word.",["but","because"],1,"Try because."]]
 ];
+// A fresh, constructed response after a hint. These answers stay on the server.
+type Check = [scene:string, prompt:string, answer:string];
+const checks:Record<string,Check[]> = {
+  F0:[
+    ["Blend /s/ /a/ /t/.","Type the word.","sat"],
+    ["Sun, hat, bag","Which word starts like sand?","sun"],
+    ["Log, pen, tap","Which word rhymes with dog?","log"]
+  ],
+  F1:[
+    ["A small boat floats.","Type the noun that names a thing.","boat"],
+    ["A bird lands beside us.","Type the action verb.","lands"],
+    ["The narrow path bends.","Which adjective describes the path?","narrow"],
+    ["A whistle blows. Players gather.","Type the noun that names the people.","players"],
+    ["The gate opens. A driver waves.","What does the driver do? Copy the verb.","waves"],
+    ["Two carts arrive. A blue cart stops.","Which word tells the color of the cart?","blue"]
+  ],
+  F2:[
+    ["Children sing outside.","Who sings? Copy the subject.","children"],
+    ["The rooms are empty.","Copy the two words that tell us about the rooms.","are empty"],
+    ["A bell ___ at noon. (rings / near / the)","Type the word that completes the sentence.","rings"],
+    ["school / to / walks / Ana","Write the sentence starting with Ana. Use every word.","Ana walks to school"]
+  ],
+  F3:[
+    ["You need a classmate’s eraser for a minute.","May I ___ your eraser? Use borrow or return.","borrow"],
+    ["You finished reading a library book.","I will ___ it today. Use borrow or return.","return"],
+    ["You lent me a ball.","I gave it back ___ you. Type the missing preposition.","to"]
+  ],
+  F4:[
+    ["Leo borrows a helmet. He wears it on his ride and gives it back.","What did Leo give back? Type one noun.","helmet"],
+    ["The sun is bright. Sol puts on a hat to shade her eyes.","What does she want to shade? Copy one word.","eyes"],
+    ["Nina drops a coin. Roy picks it up and hands it to her.","Who gets the coin back?","Nina"]
+  ],
+  R1:[
+    ["I pack lunch. I lock the door. I wave to Dad.","What do I do last? Copy the verb.","wave"],
+    ["Meeting on Tuesday at noon in the canteen.","Where will we meet? Type one noun.","canteen"],
+    ["Flooding closed the road, so deliveries will arrive late.","What closed the road? Copy one word.","flooding"]
+  ],
+  W2:[
+    ["My brother ___ home. (walk / walks)","Type the correct verb.","walks"],
+    ["The girls ___ volleyball. (play / plays)","Type the correct verb.","play"]
+  ],
+  R2:[
+    ["I switched off the fan after I packed my bag.","What did I pack before switching off the fan? Type one noun.","bag"],
+    ["Wash the fruit. Slice it. Serve it cold.","Copy the final action verb.","serve"]
+  ],
+  R3:[
+    ["Ali checks every figure and reads each line twice.","Which fits both details? Careful or careless?","careful"],
+    ["Walking saves money and keeps us fit.","Type the activity with both benefits.","walking"]
+  ],
+  R4:[
+    ["Smoke filled the hall, so we moved outside.","What filled the hall? Copy the cause in one word.","smoke"],
+    ["The plant wilted because it lacked water.","What did it lack? Type one word.","water"]
+  ],
+  R5:[
+    ["Mia yawns and struggles to keep her eyes open.","How does she probably feel? Tired or angry?","tired"],
+    ["Leaves fly sideways and flags stretch out.","Which fits the clues? Wind or fog?","wind"]
+  ],
+  R6:[
+    ["The river whispered a secret to a talking stone.","Type fantasy or report.","fantasy"],
+    ["To fold a fan, make small folds in opposite directions.","Type instructions or legend.","instructions"]
+  ],
+  R7:[
+    ["Please donate a book to our reading corner!","Copy the verb for the requested action.","donate"],
+    ["The clinic opens at eight on weekdays.","Type inform or persuade.","inform"]
+  ],
+  R8:[
+    ["Attendance improved from 18 to 27 students.","Type the new attendance figure in digits.","27"],
+    ["A rumor says the game moved. The coach posts an updated schedule.","Which should you check? Rumor or schedule?","schedule"]
+  ],
+  R9:[
+    ["Jo wants morning art classes. Rei wants evening art classes.","Which subject do both want? Type one word.","art"],
+    ["One count covers June. Another covers July.","Which differs? Month or location?","month"]
+  ],
+  R10:[
+    ["Three swimmers prefer mangoes. A reporter says every athlete does.","Which group was actually asked? Swimmers or athletes?","swimmers"],
+    ["Scores rose after tutoring began and tests became shorter.","Besides tutoring, what changed? Test length or class size? Type length or size.","length"]
+  ],
+  V1:[
+    ["I carry books in a b__ on my back.","Complete and type the whole word.","bag"],
+    ["I read a b___ with many pages.","Type the whole word.","book"],
+    ["I unlock a door with a k__.","Type the whole word.","key"],
+    ["Drops of water fall from clouds. It is r___.","Type the whole word.","rain"],
+    ["Open an u_______ to stay dry in the rain.","Type the whole word.","umbrella"],
+    ["Many passengers ride the school b__.","Type the whole word.","bus"],
+    ["Pull up a c____ and sit down.","Type the whole word.","chair"],
+    ["I sharpen my p_____ before drawing.","Type the whole word.","pencil"],
+    ["I measure a line with a r____.","Type the whole word.","ruler"],
+    ["The wall c____ shows the time.","Type the whole word.","clock"],
+    ["The coins are inside the box.","The coins are ___ the box. Type a two-letter word.","in"],
+    ["Rain is the reason we stopped.","We stopped ___ it rained. Use because or but.","because"]
+  ]
+};
+function checkFor(id:string, task:number):Check {
+  const form=checks[id]?.[task];
+  if(!form) throw new Error("Missing independent check for "+id+"/"+task);
+  return form;
+}
+function normalized(value:string){
+  return value.trim().toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g," ");
+}
+function shuffled(words:string[]){
+  const result=[...words];
+  for(let i=result.length-1;i>0;i--){
+    const j=randomInt(i+1);
+    [result[i],result[j]]=[result[j]!,result[i]!];
+  }
+  return result;
+}
+function tilesFor(key:string){
+  const words=key.split(" ");
+  const reverse=[...words].reverse().join(" ");
+  const tiles=shuffled(words);
+  if(tiles.join(" ")===key || tiles.join(" ")===reverse) tiles.push(tiles.shift()!);
+  return tiles;
+}
 const catalog = bank.map(([name,tip,...items])=>({id:name.split(" ")[0]!,name,tip,items}));
 export function setup(db:Db){
   db.exec(`CREATE TABLE IF NOT EXISTS english_practice(
     student TEXT REFERENCES students(id) ON DELETE CASCADE ON UPDATE CASCADE,
     lesson TEXT, task INTEGER, state TEXT, response TEXT, version INTEGER, due INTEGER, box INTEGER,
     PRIMARY KEY(student,lesson,task))`);
+  // Preserve existing completions without crediting any new task.
+  if(!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='english_f1_legacy'").get()){
+    db.exec(`SAVEPOINT expand_f1;
+      CREATE TABLE english_f1_legacy(
+        student TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE ON UPDATE CASCADE);
+      INSERT INTO english_f1_legacy SELECT student FROM english_practice
+        WHERE lesson='F1' AND state='passed' AND task BETWEEN 0 AND 2
+        GROUP BY student HAVING COUNT(*)=3;
+      RELEASE expand_f1;`);
+  }
 }
 export function mapFor(db:Db, student:string, now=Date.now()){
   const rows=db.prepare("SELECT * FROM english_practice WHERE student=?").all(student);
+  const prior=db.prepare("SELECT 1 FROM english_f1_legacy WHERE student=?").get(student);
   const list=catalog.map(({id,name,tip,items})=>{
-    const tasks=items.map(([scene,prompt,choices,key],task)=>{
+    const tasks=(id==="F1" && prior ? items.slice(0,3) : items).map(([scene,prompt,choices,key],task)=>{
       const row=rows.find(r=>r.lesson===id && r.task===task);
       const box=Number(row?.box??0);
       const state=String(row?.state ?? "new");
-      return {box,scene,prompt,choices,tiles:typeof key==="string"?key.split(" ").reverse():undefined,
+      // Older retry/practice rows also need a new question. Never expose its key.
+      const fresh=!!choices && ["retry","practice","check"].includes(state);
+      const explain=!!choices && ["explain","pending","revise"].includes(state);
+      if(fresh || explain){
+        [scene,prompt]=checkFor(id,task);
+        if(explain) prompt+=" Give your answer and explain your thinking for your teacher.";
+      }
+      return {box,scene,prompt,fresh,explain,
+        choices:!fresh && !explain && choices ? shuffled(choices) : undefined,
+        tiles:!fresh && !explain && typeof key==="string"?tilesFor(key):undefined,
         task,state,version:Number(row?.version??0),response:String(row?.response??""),
         due:state==="passed" && id.startsWith("V") && Number(row?.due)<=now};
     });
@@ -63,25 +202,36 @@ export function attempt(db:Db,student:string,b:any,now=Date.now()){
     (item.state==="passed" && !item.due)) return null;
   const [, , choices,key,hint]=catalog.find(l=>l.id===lesson.id)!.items[item.task]!;
   const answer=b.answer;
-  if(typeof answer!=="string" || !answer.trim() || answer.length>4000 ||
-     (choices?.length && !choices.includes(answer))) return null;
-  const correct=typeof key==="string"?answer===key:choices?.[Number(key)]===answer;
-  const state=!choices?"pending":!correct?"retry":item.state==="retry"?"practice":"passed";
+  if(typeof answer!=="string" || !answer.trim() || answer.length>4000) return null;
+  let state="pending";
+  if(item.fresh){
+    state=normalized(answer)===normalized(checkFor(lesson.id,item.task)[2]) ? "passed" : "explain";
+  } else if(choices && !item.explain){
+    if(choices.length && !choices.includes(answer)) return null;
+    const correct=typeof key==="string"?answer===key:choices[Number(key)]===answer;
+    state=correct?"passed":"check";
+  }
   const box=state==="passed" ? Math.min(item.box+1,5) : 0;
   const days=[1,1,3,7,14,30][box] ?? 1;
   db.prepare(`INSERT OR REPLACE INTO english_practice VALUES(?,?,?,?,?,?,?,?)`)
-    .run(student,lesson.id,item.task,state,choices?"":answer.trim(),item.version+1,now+days*86400000,box);
-  return {state,hint:state==="retry"?hint:undefined};
+    .run(student,lesson.id,item.task,state,state==="pending"?answer.trim():"",item.version+1,now+days*86400000,box);
+  return {state,hint:state==="check"?hint:undefined};
+}
+function reviewPrompt(id:string,task:number){
+  const original=catalog.find(l=>l.id===id)?.items[task];
+  if(!original?.[2]) return original?.slice(0,2);
+  const [scene,prompt,answer]=checkFor(id,task);
+  return [scene,prompt,"Check the explanation. Expected answer: "+answer];
 }
 export function queue(db:Db,section?:string|null){
   return db.prepare(`SELECT p.*,s.name FROM english_practice p JOIN students s ON s.id=p.student
     WHERE state='pending' AND (?='' OR s.section=?) ORDER BY s.name,lesson,task`).all(section||"",section||"")
-    .map(r=>({...r,prompt:catalog.find(l=>l.id===r.lesson)?.items[Number(r.task)]?.slice(0,2)}));
+    .map(r=>({...r,prompt:reviewPrompt(String(r.lesson),Number(r.task))}));
 }
 export function review(db:Db,b:any){
   if(typeof b?.student!=="string" || typeof b.id!=="string" || !Number.isInteger(b.task) ||
     !Number.isInteger(b.version) || typeof b.pass!=="boolean") return false;
   return !!db.prepare(`UPDATE english_practice SET state=?,version=version+1,due=?
     WHERE student=? AND lesson=? AND task=? AND version=? AND state='pending'`)
-    .run(b.pass?"passed":"revise",Number.MAX_SAFE_INTEGER,b.student,b.id,b.task,b.version).changes;
+    .run(b.pass?"passed":"revise",String(b.id).startsWith("V") ? Date.now()+86400000 : Number.MAX_SAFE_INTEGER,b.student,b.id,b.task,b.version).changes;
 }
